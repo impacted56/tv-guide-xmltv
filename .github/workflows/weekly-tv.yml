@@ -1,0 +1,32 @@
+name: Weekly TV Guide XMLTV
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-xmltv:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Filter XMLTV channels
+        run: python build_filtered_xmltv.py
+
+      - name: Commit updated filtered_tv_guide.xml.gz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add filtered_tv_guide.xml.gz
+          git diff --staged --quiet || git commit -m "Update filtered XMLTV guide"
+          git push
