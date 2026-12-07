@@ -20,6 +20,8 @@
       --fav: #facc15;
       --fav-soft: rgba(250, 204, 21, 0.16);
       --banner-comp: rgba(6, 182, 212, 0.14);
+      --yellow-card: #facc15;
+      --red-card: #ef4444;
       --shadow: none;
     }
 
@@ -38,6 +40,8 @@
       --fav: #eab308;
       --fav-soft: rgba(234, 179, 8, 0.15);
       --banner-comp: rgba(2, 132, 199, 0.11);
+      --yellow-card: #eab308;
+      --red-card: #dc2626;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
     }
 
@@ -56,7 +60,7 @@
       margin: 0 auto;
     }
 
-    /* Barre du haut : Recherche + Scores en direct + Paramètres */
+    /* Barre du haut */
     .top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -146,7 +150,7 @@
       cursor: pointer;
     }
 
-    /* Boutons F1 et UFC */
+    /* Hubs F1 & UFC */
     .hubs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -202,7 +206,7 @@
       border-radius: 999px;
     }
 
-    /* Catégories + Étoile jaune favoris */
+    /* Catégories + Étoile favoris */
     .categories {
       display: flex;
       gap: 8px;
@@ -254,7 +258,7 @@
       box-shadow: 0 0 0 1px var(--fav);
     }
 
-    /* Liste des chaînes (1 ligne compacte par chaîne) */
+    /* Liste des chaînes */
     .channel-list {
       display: flex;
       flex-direction: column;
@@ -360,7 +364,7 @@
       color: var(--text);
     }
 
-    /* Vue détaillée d'une chaîne */
+    /* Programme du jour d'une chaîne */
     .day-panel {
       display: none;
       margin-top: 14px;
@@ -482,7 +486,6 @@
       cursor: pointer;
     }
 
-    /* Calendrier horizontal en haut */
     .calendar-strip {
       display: flex;
       gap: 6px;
@@ -579,7 +582,7 @@
 
     .comp-icon.cup-badge {
       color: #ffffff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.03em;
       border: none;
     }
@@ -606,7 +609,6 @@
       border-radius: 999px;
     }
 
-    /* Détail d'une compétition */
     .comp-detail {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -630,6 +632,7 @@
       gap: 8px;
       padding: 10px 16px;
       border-bottom: 1px solid var(--border);
+      overflow-x: auto;
     }
 
     .subtab-btn {
@@ -641,6 +644,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .subtab-btn.active {
@@ -656,6 +660,11 @@
       gap: 12px;
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .match-row:hover {
+      background: var(--surface-2);
     }
 
     .match-row:last-child {
@@ -663,7 +672,7 @@
     }
 
     .match-status {
-      width: 52px;
+      width: 54px;
       font-size: 0.78rem;
       font-weight: 800;
       color: var(--muted);
@@ -691,6 +700,179 @@
       font-weight: 800;
       color: var(--time-color);
       font-variant-numeric: tabular-nums;
+    }
+
+    /* Panneau Détail d'un Match (Stats, Buteurs, Cartons, Changements, Compositions) */
+    .match-detail {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .match-hero {
+      padding: 16px;
+      background: var(--banner-comp);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .match-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .match-scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .team-box {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .score-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--time-color);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-body {
+      padding: 16px;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--channel-color);
+      margin: 14px 0 8px;
+    }
+
+    .section-label:first-child {
+      margin-top: 0;
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .event-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      font-size: 0.86rem;
+    }
+
+    .event-min {
+      font-weight: 800;
+      color: var(--time-color);
+      min-width: 40px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-dot {
+      display: inline-block;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .card-yellow { background: var(--yellow-card); }
+    .card-red { background: var(--red-card); }
+
+    .stat-row {
+      margin-bottom: 12px;
+    }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stat-bar-home {
+      background: var(--accent);
+      height: 100%;
+      justify-self: end;
+    }
+
+    .stat-bar-away {
+      background: var(--muted);
+      height: 100%;
+      justify-self: start;
+    }
+
+    .lineups-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .lineups-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lineup-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .lineup-title {
+      font-weight: 800;
+      color: var(--channel-color);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .player-line {
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .player-line:last-child {
+      border-bottom: none;
     }
 
     .standings-table {
@@ -735,7 +917,7 @@
 </head>
 <body>
   <div class="app">
-    <!-- Barre du haut : Recherche + Scores en direct + Paramètres -->
+    <!-- Barre du haut -->
     <div class="top-bar">
       <div class="search-box">
         <span>🔍</span>
@@ -756,7 +938,7 @@
       </button>
     </div>
 
-    <!-- Panneau Paramètres (Mode sombre / clair) -->
+    <!-- Panneau Paramètres -->
     <div class="settings-panel" id="settingsPanel">
       <div>
         <strong>Apparence</strong>
@@ -817,10 +999,7 @@
         </button>
       </div>
 
-      <!-- Calendrier horizontal en haut -->
       <div class="calendar-strip" id="calendarStrip"></div>
-
-      <!-- Contenu compétitions / matchs / classement -->
       <div id="scoresContent"></div>
     </div>
   </div>
@@ -841,12 +1020,12 @@
       { id: "rmcsport1", name: "RMC Sport 1", cat: "Sport", short: "RMC", color: "#0369a1" }
     ];
 
-    // Drapeaux pour les championnats + badges dédiés pour les coupes d'Europe et tournois
     const COMPETITIONS = [
       { id: "ucl", name: "Ligue des champions", region: "EUROPE", type: "cup", badge: "UCL", color: "#1d4ed8" },
       { id: "uel", name: "Europa League", region: "EUROPE", type: "cup", badge: "UEL", color: "#ea580c" },
       { id: "uecl", name: "Conference League", region: "EUROPE", type: "cup", badge: "UECL", color: "#059669" },
       { id: "unl", name: "Ligue des nations", region: "INTERNATIONAL", type: "cup", badge: "UNL", color: "#0284c7" },
+      { id: "euro", name: "Championnat d'Europe", region: "EUROPE", type: "cup", badge: "EURO", color: "#0369a1" },
       { id: "wc", name: "Coupe du monde", region: "MONDE", type: "cup", badge: "WC", color: "#0f766e" },
       { id: "l1", name: "Ligue 1", region: "FRANCE", type: "flag", flag: "🇫🇷" },
       { id: "l2", name: "Ligue 2", region: "FRANCE", type: "flag", flag: "🇫🇷" },
@@ -859,47 +1038,134 @@
 
     const SAMPLE_MATCHES = {
       ucl: [
-        { status: "FT", home: "PSG", away: "Arsenal", hScore: "2", aScore: "1" },
-        { status: "LIVE", home: "Real Madrid", away: "Inter Milan", hScore: "1", aScore: "1" }
+        {
+          id: "ucl-1",
+          status: "FT",
+          home: "PSG",
+          away: "Arsenal",
+          hScore: "2",
+          aScore: "1",
+          goals: [
+            { min: "18'", team: "PSG", player: "Dembélé" },
+            { min: "41'", team: "Arsenal", player: "Saka" },
+            { min: "74'", team: "PSG", player: "Vitinhа" }
+          ],
+          cards: [
+            { min: "33'", team: "Arsenal", player: "Rice", card: "yellow" },
+            { min: "68'", team: "PSG", player: "Hakimi", card: "yellow" }
+          ],
+          subs: [
+            { min: "62'", team: "Arsenal", inPlayer: "Trossard", outPlayer: "Martinelli" },
+            { min: "79'", team: "PSG", inPlayer: "Barcola", outPlayer: "Kvaratskhelia" }
+          ],
+          stats: {
+            possession: [56, 44],
+            shots: [14, 10],
+            shotsOnTarget: [6, 4],
+            corners: [7, 5],
+            fouls: [11, 13]
+          },
+          lineups: {
+            home: ["Donnarumma", "Hakimi", "Marquinhos", "Pacho", "Nuno Mendes", "Vitinha", "Zaïre-Emery", "Ruiz", "Dembélé", "Barcola", "Doué"],
+            away: ["Raya", "Timber", "Saliba", "Gabriel", "Calafiori", "Rice", "Odegaard", "Merino", "Saka", "Havertz", "Martinelli"]
+          }
+        },
+        {
+          id: "ucl-2",
+          status: "LIVE",
+          home: "Real Madrid",
+          away: "Inter Milan",
+          hScore: "1",
+          aScore: "1",
+          goals: [
+            { min: "24'", team: "Real Madrid", player: "Vinícius Jr" },
+            { min: "52'", team: "Inter Milan", player: "Lautaro Martínez" }
+          ],
+          cards: [
+            { min: "45'", team: "Inter Milan", player: "Barella", card: "yellow" }
+          ],
+          subs: [
+            { min: "60'", team: "Real Madrid", inPlayer: "Camavinga", outPlayer: "Modrić" }
+          ],
+          stats: {
+            possession: [53, 47],
+            shots: [12, 9],
+            shotsOnTarget: [5, 4],
+            corners: [6, 4],
+            fouls: [9, 10]
+          },
+          lineups: {
+            home: ["Courtois", "Carvajal", "Rüdiger", "Militão", "Mendy", "Tchouaméni", "Valverde", "Bellingham", "Rodrygo", "Mbappé", "Vinícius Jr"],
+            away: ["Sommer", "Pavard", "Acerbi", "Bastoni", "Dumfries", "Barella", "Çalhanoğlu", "Mkhitaryan", "Dimarco", "Lautaro Martínez", "Thuram"]
+          }
+        }
       ],
-      uel: [
-        { status: "FT", home: "Lyon", away: "Ajax", hScore: "3", aScore: "1" }
-      ],
-      uecl: [
-        { status: "20:45", home: "Nice", away: "Fiorentina", hScore: "-", aScore: "-" }
-      ],
-      unl: [
-        { status: "FT", home: "France", away: "Italie", hScore: "2", aScore: "0" }
-      ],
-      wc: [
-        { status: "21:00", home: "Espagne", away: "Allemagne", hScore: "-", aScore: "-" }
+      euro: [
+        {
+          id: "euro-1",
+          status: "FT",
+          home: "France",
+          away: "Espagne",
+          hScore: "2",
+          aScore: "1",
+          goals: [
+            { min: "21'", team: "Espagne", player: "Yamal" },
+            { min: "55'", team: "France", player: "Mbappé" },
+            { min: "81'", team: "France", player: "Griezmann" }
+          ],
+          cards: [
+            { min: "39'", team: "Espagne", player: "Rodri", card: "yellow" }
+          ],
+          subs: [
+            { min: "67'", team: "France", inPlayer: "Kolo Muani", outPlayer: "Thurаm" }
+          ],
+          stats: {
+            possession: [48, 52],
+            shots: [11, 13],
+            shotsOnTarget: [5, 5],
+            corners: [4, 6],
+            fouls: [12, 9]
+          },
+          lineups: {
+            home: ["Maignan", "Koundé", "Saliba", "Upamecano", "Hernandez", "Tchouaméni", "Kanté", "Rabiot", "Dembélé", "Griezmann", "Mbappé"],
+            away: ["Unai Simón", "Carvajal", "Le Normand", "Laporte", "Cucurella", "Rodri", "Fabián Ruiz", "Pedri", "Yamal", "Morata", "Nico Williams"]
+          }
+        }
       ],
       l1: [
-        { status: "FT", home: "Marseille", away: "Monaco", hScore: "2", aScore: "2" },
-        { status: "LIVE", home: "Lille", away: "Rennes", hScore: "1", aScore: "0" }
-      ],
-      l2: [
-        { status: "FT", home: "Lorient", away: "Caen", hScore: "2", aScore: "0" }
-      ],
-      l3: [
-        { status: "19:30", home: "Dijon", away: "Sochaux", hScore: "-", aScore: "-" }
-      ],
-      pl: [
-        { status: "FT", home: "Liverpool", away: "Manchester City", hScore: "2", aScore: "1" }
-      ],
-      bl: [
-        { status: "FT", home: "Augsbourg", away: "FC Cologne", hScore: "2", aScore: "0" },
-        { status: "FT", home: "Bayer Leverkusen", away: "B. Monchengladbach", hScore: "3", aScore: "1" },
-        { status: "FT", home: "Fribourg", away: "Hoffenheim", hScore: "1", aScore: "1" },
-        { status: "FT", home: "RB Leipzig", away: "Mayence", hScore: "1", aScore: "3" },
-        { status: "FT", home: "Union Berlin", away: "Hambourg SV", hScore: "1", aScore: "2" },
-        { status: "FT", home: "Eintracht Francfort", away: "Werder Brême", hScore: "2", aScore: "1" }
-      ],
-      liga: [
-        { status: "FT", home: "FC Barcelone", away: "Atletico Madrid", hScore: "2", aScore: "1" }
-      ],
-      sa: [
-        { status: "FT", home: "AC Milan", away: "Juventus", hScore: "1", aScore: "0" }
+        {
+          id: "l1-1",
+          status: "FT",
+          home: "Marseille",
+          away: "Monaco",
+          hScore: "2",
+          aScore: "2",
+          goals: [
+            { min: "14'", team: "Monaco", player: "Minamino" },
+            { min: "36'", team: "Marseille", player: "Greenwood" },
+            { min: "63'", team: "Monaco", player: "Balogun" },
+            { min: "88'", team: "Marseille", player: "Rabiot" }
+          ],
+          cards: [
+            { min: "71'", team: "Monaco", player: "Zakaria", card: "yellow" },
+            { min: "84'", team: "Marseille", player: "Balerdi", card: "red" }
+          ],
+          subs: [
+            { min: "65'", team: "Marseille", inPlayer: "Wahi", outPlayer: "Maupay" },
+            { min: "75'", team: "Monaco", inPlayer: "Embolo", outPlayer: "Balogun" }
+          ],
+          stats: {
+            possession: [54, 46],
+            shots: [15, 11],
+            shotsOnTarget: [7, 5],
+            corners: [8, 4],
+            fouls: [14, 12]
+          },
+          lineups: {
+            home: ["Rulli", "Murillo", "Balerdi", "Brassier", "Merlin", "Højbjerg", "Harit", "Rabiot", "Greenwood", "Luis Henrique", "Maupay"],
+            away: ["Majecki", "Vanderson", "Kehrer", "Salisu", "Caio Henrique", "Zakaria", "Camara", "Akliouche", "Golovin", "Minamino", "Balogun"]
+          }
+        }
       ]
     };
 
@@ -988,7 +1254,7 @@
     let favorites = JSON.parse(localStorage.getItem("tv_fav_channels") || "[]");
 
     let state = {
-      view: "tv", // "tv" ou "scores"
+      view: "tv",
       category: "Tout",
       onlyFavs: false,
       hubFilter: null,
@@ -997,7 +1263,9 @@
       sport: "football",
       selectedDateOffset: 0,
       selectedCompId: null,
-      compSubtab: "matches" // "matches" ou "standings"
+      compSubtab: "matches",
+      selectedMatchId: null,
+      matchTab: "summary" // "summary" | "stats" | "lineups" | "standings"
     };
 
     function saveFavorites() {
@@ -1058,6 +1326,7 @@
     function changeSport(sport) {
       state.sport = sport;
       state.selectedCompId = null;
+      state.selectedMatchId = null;
       renderScores();
     }
 
@@ -1126,23 +1395,182 @@
 
     function selectDateOffset(offset) {
       state.selectedDateOffset = offset;
+      state.selectedMatchId = null;
       renderScores();
     }
 
     function openCompetition(compId) {
       state.selectedCompId = compId;
       state.compSubtab = "matches";
+      state.selectedMatchId = null;
       renderScores();
     }
 
     function backToCompetitions() {
       state.selectedCompId = null;
+      state.selectedMatchId = null;
       renderScores();
     }
 
     function setCompSubtab(tab) {
       state.compSubtab = tab;
       renderScores();
+    }
+
+    function openMatchDetail(matchId) {
+      state.selectedMatchId = matchId;
+      state.matchTab = "summary";
+      renderScores();
+    }
+
+    function closeMatchDetail() {
+      state.selectedMatchId = null;
+      renderScores();
+    }
+
+    function setMatchTab(tab) {
+      state.matchTab = tab;
+      renderScores();
+    }
+
+    function renderStandingsTable() {
+      return `
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Équipe</th>
+              <th class="num">J</th>
+              <th class="num">G</th>
+              <th class="num">N</th>
+              <th class="num">P</th>
+              <th class="num">DB</th>
+              <th class="num">Pts</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${SAMPLE_STANDINGS.map((r) => `
+              <tr>
+                <td>${r.pos}</td>
+                <td><strong>${r.team}</strong></td>
+                <td class="num">${r.p}</td>
+                <td class="num">${r.w}</td>
+                <td class="num">${r.d}</td>
+                <td class="num">${r.l}</td>
+                <td class="num">${r.gd}</td>
+                <td class="num pts-col">${r.pts}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderMatchDetail(match, comp) {
+      const goals = match.goals || [];
+      const cards = match.cards || [];
+      const subs = match.subs || [];
+      const stats = match.stats || {
+        possession: [50, 50],
+        shots: [8, 8],
+        shotsOnTarget: [3, 3],
+        corners: [4, 4],
+        fouls: [10, 10]
+      };
+      const lineups = match.lineups || { home: [], away: [] };
+
+      let tabContent = "";
+
+      if (state.matchTab === "summary") {
+        const goalsHtml = goals.length
+          ? goals.map((g) => `<div class="event-item"><span class="event-min">${g.min}</span><span>⚽ <strong>${g.player}</strong> (${g.team})</span></div>`).join("")
+          : `<div class="empty-msg">Aucun but renseigné.</div>`;
+
+        const cardsHtml = cards.length
+          ? cards.map((c) => {
+              const cls = c.card === "red" ? "card-red" : "card-yellow";
+              return `<div class="event-item"><span class="event-min">${c.min}</span><span><span class="card-dot ${cls}"></span><strong>${c.player}</strong> (${c.team})</span></div>`;
+            }).join("")
+          : `<div class="empty-msg">Aucun carton renseigné.</div>`;
+
+        const subsHtml = subs.length
+          ? subs.map((s) => `<div class="event-item"><span class="event-min">${s.min}</span><span>🔄 <strong>${s.inPlayer}</strong> ▲ / ${s.outPlayer} ▼ (${s.team})</span></div>`).join("")
+          : `<div class="empty-msg">Aucun changement renseigné.</div>`;
+
+        tabContent = `
+          <div class="section-label">Buteurs</div>
+          <div class="event-list">${goalsHtml}</div>
+          <div class="section-label">Cartons</div>
+          <div class="event-list">${cardsHtml}</div>
+          <div class="section-label">Changements</div>
+          <div class="event-list">${subsHtml}</div>
+        `;
+      } else if (state.matchTab === "stats") {
+        const rows = [
+          { label: "Possession (%)", h: stats.possession[0], a: stats.possession[1] },
+          { label: "Tirs", h: stats.shots[0], a: stats.shots[1] },
+          { label: "Tirs cadrés", h: stats.shotsOnTarget[0], a: stats.shotsOnTarget[1] },
+          { label: "Corners", h: stats.corners[0], a: stats.corners[1] },
+          { label: "Fautes", h: stats.fouls[0], a: stats.fouls[1] }
+        ];
+
+        tabContent = rows.map((r) => {
+          const total = (r.h + r.a) || 1;
+          const hPct = Math.round((r.h / total) * 100);
+          const aPct = 100 - hPct;
+          return `
+            <div class="stat-row">
+              <div class="stat-head">
+                <span>${r.h}</span>
+                <span>${r.label}</span>
+                <span>${r.a}</span>
+              </div>
+              <div class="stat-bars">
+                <div class="stat-bar-home" style="width:${hPct}%"></div>
+                <div class="stat-bar-away" style="width:${aPct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else if (state.matchTab === "lineups") {
+        tabContent = `
+          <div class="lineups-grid">
+            <div class="lineup-card">
+              <div class="lineup-title">${match.home}</div>
+              ${lineups.home.map((p, idx) => `<div class="player-line">${idx + 1}. ${p}</div>`).join("") || `<div class="empty-msg">Composition indisponible.</div>`}
+            </div>
+            <div class="lineup-card">
+              <div class="lineup-title">${match.away}</div>
+              ${lineups.away.map((p, idx) => `<div class="player-line">${idx + 1}. ${p}</div>`).join("") || `<div class="empty-msg">Composition indisponible.</div>`}
+            </div>
+          </div>
+        `;
+      } else if (state.matchTab === "standings") {
+        tabContent = renderStandingsTable();
+      }
+
+      return `
+        <div class="match-detail">
+          <div class="match-hero">
+            <div class="match-hero-top">
+              <span>${comp.name} • ${match.status}</span>
+              <button class="icon-btn" type="button" onclick="closeMatchDetail()">Fermer le match</button>
+            </div>
+            <div class="match-scoreboard">
+              <div class="team-box">${match.home}</div>
+              <div class="score-box">${match.hScore} - ${match.aScore}</div>
+              <div class="team-box">${match.away}</div>
+            </div>
+          </div>
+          <div class="subtabs">
+            <button class="subtab-btn ${state.matchTab === "summary" ? "active" : ""}" type="button" onclick="setMatchTab('summary')">Résumé (Buts / Cartons / Changements)</button>
+            <button class="subtab-btn ${state.matchTab === "stats" ? "active" : ""}" type="button" onclick="setMatchTab('stats')">Stats</button>
+            <button class="subtab-btn ${state.matchTab === "lineups" ? "active" : ""}" type="button" onclick="setMatchTab('lineups')">Compositions</button>
+            <button class="subtab-btn ${state.matchTab === "standings" ? "active" : ""}" type="button" onclick="setMatchTab('standings')">Classement</button>
+          </div>
+          <div class="detail-body">${tabContent}</div>
+        </div>
+      `;
     }
 
     function renderScores() {
@@ -1159,6 +1587,7 @@
       if (state.selectedCompId) {
         const comp = COMPETITIONS.find((c) => c.id === state.selectedCompId);
         const matches = SAMPLE_MATCHES[comp.id] || [];
+        const selectedMatch = matches.find((m) => m.id === state.selectedMatchId);
 
         let bodyHtml = "";
         if (state.compSubtab === "matches") {
@@ -1166,7 +1595,7 @@
             ? matches.map((m) => {
                 const isLive = m.status === "LIVE";
                 return `
-                  <div class="match-row">
+                  <div class="match-row" onclick="openMatchDetail('${m.id}')">
                     <span class="match-status ${isLive ? "is-live" : ""}">${m.status}</span>
                     <div class="match-teams">
                       <span>${m.home}</span>
@@ -1181,37 +1610,10 @@
               }).join("")
             : `<div class="empty-msg">Aucun match programmé pour cette date.</div>`;
         } else {
-          bodyHtml = `
-            <table class="standings-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Équipe</th>
-                  <th class="num">J</th>
-                  <th class="num">G</th>
-                  <th class="num">N</th>
-                  <th class="num">P</th>
-                  <th class="num">DB</th>
-                  <th class="num">Pts</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${SAMPLE_STANDINGS.map((r) => `
-                  <tr>
-                    <td>${r.pos}</td>
-                    <td><strong>${r.team}</strong></td>
-                    <td class="num">${r.p}</td>
-                    <td class="num">${r.w}</td>
-                    <td class="num">${r.d}</td>
-                    <td class="num">${r.l}</td>
-                    <td class="num">${r.gd}</td>
-                    <td class="num pts-col">${r.pts}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          `;
+          bodyHtml = renderStandingsTable();
         }
+
+        const detailHtml = selectedMatch ? renderMatchDetail(selectedMatch, comp) : "";
 
         container.innerHTML = `
           <div class="comp-detail">
@@ -1231,6 +1633,7 @@
             </div>
             <div>${bodyHtml}</div>
           </div>
+          ${detailHtml}
         `;
         return;
       }
