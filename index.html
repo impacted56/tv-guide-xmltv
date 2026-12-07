@@ -6,27 +6,31 @@
   <title>Guide TV</title>
   <style>
     :root {
-      --bg: #111317;
-      --surface: #1b1f26;
-      --surface-2: #232832;
+      --bg: #141619;
+      --surface: #1e2126;
+      --surface-2: #282c33;
       --border: rgba(255, 255, 255, 0.1);
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
-      --accent: #ef4444;
-      --accent-soft: rgba(239, 68, 68, 0.16);
-      --live: #ef4444;
+      --text: #f4f6f8;
+      --time-color: #ffffff;
+      --channel-color: #22d3ee;
+      --muted: #9ca3af;
+      --accent: #06b6d4;
+      --accent-soft: rgba(6, 182, 212, 0.16);
+      --live: #22d3ee;
     }
 
     html[data-theme="light"] {
-      --bg: #f2f5f9;
-      --surface: #ffffff;
-      --surface-2: #e9eef5;
-      --border: rgba(15, 23, 42, 0.12);
-      --text: #0f172a;
-      --muted: #556275;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.12);
-      --live: #dc2626;
+      --bg: #e5e7eb;
+      --surface: #f9fafb;
+      --surface-2: #eef1f5;
+      --border: rgba(17, 24, 39, 0.12);
+      --text: #111827;
+      --time-color: #111827;
+      --channel-color: #0891b2;
+      --muted: #4b5563;
+      --accent: #0891b2;
+      --accent-soft: rgba(8, 145, 178, 0.14);
+      --live: #0891b2;
     }
 
     * { box-sizing: border-box; }
@@ -113,11 +117,11 @@
 
     .toggle-btn {
       background: var(--accent);
-      color: #fff;
+      color: #091318;
       border: none;
       border-radius: 999px;
       padding: 8px 14px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.85rem;
       cursor: pointer;
     }
@@ -148,7 +152,8 @@
     .hub-card.ufc { background-image: url("./ufc_background.png"); }
 
     .hub-card.active {
-      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
     }
 
     .hub-overlay {
@@ -168,9 +173,10 @@
     }
 
     .hub-tag {
-      color: #e2e8f0;
+      color: #ecfeff;
       font-size: 0.78rem;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(6, 182, 212, 0.28);
+      border: 1px solid rgba(34, 211, 238, 0.45);
       padding: 3px 8px;
       border-radius: 999px;
     }
@@ -198,8 +204,9 @@
 
     .cat-btn.active {
       background: var(--accent);
-      color: #fff;
+      color: #091318;
       border-color: var(--accent);
+      font-weight: 700;
     }
 
     /* Liste des chaînes (1 ligne compacte par chaîne) */
@@ -223,17 +230,23 @@
 
     .channel-row:hover {
       background: var(--surface-2);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .channel-row.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
     }
 
     .channel-left {
       display: flex;
       align-items: center;
       gap: 10px;
-      width: 175px;
+      width: 185px;
       flex-shrink: 0;
     }
 
-    .ch-logo {
+    .ch-badge {
       width: 34px;
       height: 34px;
       border-radius: 8px;
@@ -243,20 +256,12 @@
       font-size: 0.78rem;
       color: #fff;
       flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .ch-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #fff;
-      padding: 2px;
     }
 
     .ch-name {
       font-weight: 700;
       font-size: 0.9rem;
+      color: var(--channel-color);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -281,8 +286,8 @@
     }
 
     .prog-time {
-      font-weight: 700;
-      color: var(--muted);
+      font-weight: 800;
+      color: var(--time-color);
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
     }
@@ -292,6 +297,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       font-weight: 600;
+      color: var(--text);
     }
 
     /* Vue détaillée d'une chaîne (programme de la journée) */
@@ -323,6 +329,7 @@
       margin: 0;
       font-size: 1.05rem;
       font-weight: 800;
+      color: var(--channel-color);
     }
 
     .day-actions {
@@ -346,7 +353,7 @@
 
     .slot-item.is-now {
       background: var(--accent-soft);
-      border-left: 3px solid var(--live);
+      border-left: 3px solid var(--accent);
     }
 
     .slot-item.is-past {
@@ -356,6 +363,7 @@
     .slot-hour {
       width: 54px;
       font-weight: 800;
+      color: var(--time-color);
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
@@ -376,8 +384,8 @@
     }
 
     .badge-now {
-      background: var(--live);
-      color: #fff;
+      background: var(--accent);
+      color: #091318;
       font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 7px;
@@ -443,7 +451,7 @@
     <!-- 3. Catégories des chaînes -->
     <div class="categories" id="categoriesBar"></div>
 
-    <!-- 4. Liste des chaînes (1 ligne par chaîne : logo + nom + heure + programme en cours) -->
+    <!-- 4. Liste des chaînes (1 ligne par chaîne : badge + nom turquoise + heure blanche + programme en cours) -->
     <div class="channel-list" id="channelList"></div>
 
     <!-- 5. Programme de la journée au clic sur une chaîne -->
@@ -464,18 +472,17 @@
   <script>
     const CATEGORIES = ["Tout", "Sport", "Généralistes", "Cinéma"];
 
-    // Logos (avec icône/badge propre + possibilité d'ajouter une URL de logo par chaîne)
     const CHANNEL_META = [
-      { id: "tf1", name: "TF1", cat: "Généralistes", short: "TF1", color: "#2563eb", logoUrl: "" },
-      { id: "france2", name: "France 2", cat: "Généralistes", short: "F2", color: "#dc2626", logoUrl: "" },
-      { id: "france3", name: "France 3", cat: "Généralistes", short: "F3", color: "#0284c7", logoUrl: "" },
-      { id: "m6", name: "M6", cat: "Généralistes", short: "M6", color: "#db2777", logoUrl: "" },
-      { id: "canalplus", name: "Canal+", cat: "Cinéma", short: "C+", color: "#111827", logoUrl: "" },
-      { id: "cineplus", name: "Ciné+ Frisson", cat: "Cinéma", short: "C+", color: "#7c2d12", logoUrl: "" },
-      { id: "lequipe", name: "La chaîne L'Équipe", cat: "Sport", short: "21", color: "#e11d48", logoUrl: "" },
-      { id: "canalsport", name: "Canal+ Sport", cat: "Sport", short: "C+S", color: "#0f766e", logoUrl: "" },
-      { id: "bein1", name: "beIN SPORTS 1", cat: "Sport", short: "bIN", color: "#6d28d9", logoUrl: "" },
-      { id: "rmcsport1", name: "RMC Sport 1", cat: "Sport", short: "RMC", color: "#b91c1c", logoUrl: "" }
+      { id: "tf1", name: "TF1", cat: "Généralistes", short: "TF1", color: "#2563eb" },
+      { id: "france2", name: "France 2", cat: "Généralistes", short: "F2", color: "#2563eb" },
+      { id: "france3", name: "France 3", cat: "Généralistes", short: "F3", color: "#0284c7" },
+      { id: "m6", name: "M6", cat: "Généralistes", short: "M6", color: "#0891b2" },
+      { id: "canalplus", name: "Canal+", cat: "Cinéma", short: "C+", color: "#374151" },
+      { id: "cineplus", name: "Ciné+ Frisson", cat: "Cinéma", short: "C+", color: "#4b5563" },
+      { id: "lequipe", name: "La chaîne L'Équipe", cat: "Sport", short: "21", color: "#0284c7" },
+      { id: "canalsport", name: "Canal+ Sport", cat: "Sport", short: "C+S", color: "#0f766e" },
+      { id: "bein1", name: "beIN SPORTS 1", cat: "Sport", short: "bIN", color: "#1d4ed8" },
+      { id: "rmcsport1", name: "RMC Sport 1", cat: "Sport", short: "RMC", color: "#0369a1" }
     ];
 
     function buildSampleSchedule() {
@@ -556,7 +563,7 @@
 
     let state = {
       category: "Tout",
-      hubFilter: null, // "F1" ou "UFC"
+      hubFilter: null,
       selectedChannelId: null,
       hidePast: false
     };
@@ -608,13 +615,6 @@
       }).join("");
     }
 
-    function renderLogo(ch) {
-      if (ch.logoUrl) {
-        return `<div class="ch-logo"><img src="${ch.logoUrl}" alt="${ch.name}" /></div>`;
-      }
-      return `<div class="ch-logo" style="background:${ch.color}">${ch.short}</div>`;
-    }
-
     function render() {
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const now = new Date();
@@ -648,11 +648,12 @@
         const progs = scheduleByChannel[ch.id] || [];
         const current = getCurrentProgram(progs, now);
         const isLive = now >= current.start && now < current.end;
+        const isSelected = state.selectedChannelId === ch.id ? "selected" : "";
 
         return `
-          <div class="channel-row" onclick="openChannelDay('${ch.id}')">
+          <div class="channel-row ${isSelected}" onclick="openChannelDay('${ch.id}')">
             <div class="channel-left">
-              ${renderLogo(ch)}
+              <div class="ch-badge" style="background:${ch.color}">${ch.short}</div>
               <span class="ch-name">${ch.name}</span>
             </div>
             <div class="current-line">
@@ -667,6 +668,7 @@
 
     function openChannelDay(channelId) {
       state.selectedChannelId = channelId;
+      render();
       renderDayPanel();
       document.getElementById("dayPanel").classList.add("open");
       document.getElementById("dayPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -674,6 +676,7 @@
 
     function closeDayPanel() {
       state.selectedChannelId = null;
+      render();
       document.getElementById("dayPanel").classList.remove("open");
     }
 
