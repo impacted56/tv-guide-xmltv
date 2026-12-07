@@ -568,23 +568,20 @@
     }
 
     .comp-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
-      font-weight: 900;
       flex-shrink: 0;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      overflow: hidden;
     }
 
-    .comp-icon.cup-badge {
-      color: #ffffff;
-      font-size: 0.7rem;
-      letter-spacing: 0.03em;
+    .comp-icon.trophy-box {
       border: none;
+      color: #ffffff;
     }
 
     .comp-title {
@@ -607,6 +604,7 @@
       background: var(--surface-2);
       padding: 4px 10px;
       border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .comp-detail {
@@ -702,7 +700,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Panneau Détail d'un Match (Stats, Buteurs, Cartons, Changements, Compositions) */
+    /* Panneau Détail d'un Match */
     .match-detail {
       margin-top: 14px;
       background: var(--surface);
@@ -1020,23 +1018,86 @@
       { id: "rmcsport1", name: "RMC Sport 1", cat: "Sport", short: "RMC", color: "#0369a1" }
     ];
 
+    // Icône trophée / coupe pour les compétitions et drapeaux SVG nets pour les pays
     const COMPETITIONS = [
-      { id: "ucl", name: "Ligue des champions", region: "EUROPE", type: "cup", badge: "UCL", color: "#1d4ed8" },
-      { id: "uel", name: "Europa League", region: "EUROPE", type: "cup", badge: "UEL", color: "#ea580c" },
-      { id: "uecl", name: "Conference League", region: "EUROPE", type: "cup", badge: "UECL", color: "#059669" },
-      { id: "unl", name: "Ligue des nations", region: "INTERNATIONAL", type: "cup", badge: "UNL", color: "#0284c7" },
-      { id: "euro", name: "Championnat d'Europe", region: "EUROPE", type: "cup", badge: "EURO", color: "#0369a1" },
-      { id: "wc", name: "Coupe du monde", region: "MONDE", type: "cup", badge: "WC", color: "#0f766e" },
-      { id: "l1", name: "Ligue 1", region: "FRANCE", type: "flag", flag: "🇫🇷" },
-      { id: "l2", name: "Ligue 2", region: "FRANCE", type: "flag", flag: "🇫🇷" },
-      { id: "l3", name: "Ligue 3", region: "FRANCE", type: "flag", flag: "🇫🇷" },
-      { id: "pl", name: "Premier League", region: "ANGLETERRE", type: "flag", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
-      { id: "bl", name: "Bundesliga", region: "ALLEMAGNE", type: "flag", flag: "🇩🇪" },
-      { id: "liga", name: "LaLiga", region: "ESPAGNE", type: "flag", flag: "🇪🇸" },
-      { id: "sa", name: "Serie A", region: "ITALIE", type: "flag", flag: "🇮🇹" }
+      { id: "euro", name: "Championnat d'Europe", region: "EUROPE", type: "trophy", color: "#0284c7" },
+      { id: "ucl", name: "Ligue des champions", region: "EUROPE", type: "trophy", color: "#1d4ed8" },
+      { id: "uel", name: "Europa League", region: "EUROPE", type: "trophy", color: "#ea580c" },
+      { id: "uecl", name: "Conference League", region: "EUROPE", type: "trophy", color: "#059669" },
+      { id: "unl", name: "Ligue des nations", region: "INTERNATIONAL", type: "trophy", color: "#0369a1" },
+      { id: "wc", name: "Coupe du monde", region: "MONDE", type: "trophy", color: "#0f766e" },
+      { id: "l1", name: "Ligue 1", region: "FRANCE", type: "flag", country: "fr" },
+      { id: "l2", name: "Ligue 2", region: "FRANCE", type: "flag", country: "fr" },
+      { id: "l3", name: "Ligue 3", region: "FRANCE", type: "flag", country: "fr" },
+      { id: "pl", name: "Premier League", region: "ANGLETERRE", type: "flag", country: "eng" },
+      { id: "bl", name: "Bundesliga", region: "ALLEMAGNE", type: "flag", country: "de" },
+      { id: "liga", name: "LaLiga", region: "ESPAGNE", type: "flag", country: "es" },
+      { id: "sa", name: "Serie A", region: "ITALIE", type: "flag", country: "it" }
     ];
 
+    function getFlagSvg(country) {
+      if (country === "fr") {
+        return `<svg width="26" height="18" viewBox="0 0 3 2" style="border-radius:3px;"><rect width="1" height="2" x="0" fill="#0055A4"/><rect width="1" height="2" x="1" fill="#FFFFFF"/><rect width="1" height="2" x="2" fill="#EF4135"/></svg>`;
+      }
+      if (country === "eng") {
+        return `<svg width="26" height="18" viewBox="0 0 5 3" style="border-radius:3px;"><rect width="5" height="3" fill="#FFFFFF"/><rect width="5" height="0.6" y="1.2" fill="#CE1126"/><rect width="0.6" height="3" x="2.2" fill="#CE1126"/></svg>`;
+      }
+      if (country === "de") {
+        return `<svg width="26" height="18" viewBox="0 0 5 3" style="border-radius:3px;"><rect width="5" height="1" y="0" fill="#111827"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>`;
+      }
+      if (country === "es") {
+        return `<svg width="26" height="18" viewBox="0 0 3 2" style="border-radius:3px;"><rect width="3" height="2" fill="#AA151B"/><rect width="3" height="1" y="0.5" fill="#F1BF00"/></svg>`;
+      }
+      if (country === "it") {
+        return `<svg width="26" height="18" viewBox="0 0 3 2" style="border-radius:3px;"><rect width="1" height="2" x="0" fill="#009246"/><rect width="1" height="2" x="1" fill="#FFFFFF"/><rect width="1" height="2" x="2" fill="#CE2B37"/></svg>`;
+      }
+      return "";
+    }
+
+    function getTrophySvg() {
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`;
+    }
+
+    function renderCompIcon(comp) {
+      if (comp.type === "trophy") {
+        return `<div class="comp-icon trophy-box" style="background:${comp.color}">${getTrophySvg()}</div>`;
+      }
+      return `<div class="comp-icon">${getFlagSvg(comp.country)}</div>`;
+    }
+
     const SAMPLE_MATCHES = {
+      euro: [
+        {
+          id: "euro-1",
+          status: "FT",
+          home: "France",
+          away: "Espagne",
+          hScore: "2",
+          aScore: "1",
+          goals: [
+            { min: "21'", team: "Espagne", player: "Yamal" },
+            { min: "55'", team: "France", player: "Mbappé" },
+            { min: "81'", team: "France", player: "Griezmann" }
+          ],
+          cards: [
+            { min: "39'", team: "Espagne", player: "Rodri", card: "yellow" }
+          ],
+          subs: [
+            { min: "67'", team: "France", inPlayer: "Kolo Muani", outPlayer: "Thuram" }
+          ],
+          stats: {
+            possession: [48, 52],
+            shots: [11, 13],
+            shotsOnTarget: [5, 5],
+            corners: [4, 6],
+            fouls: [12, 9]
+          },
+          lineups: {
+            home: ["Maignan", "Koundé", "Saliba", "Upamecano", "Hernandez", "Tchouaméni", "Kanté", "Rabiot", "Dembélé", "Griezmann", "Mbappé"],
+            away: ["Unai Simón", "Carvajal", "Le Normand", "Laporte", "Cucurella", "Rodri", "Fabián Ruiz", "Pedri", "Yamal", "Morata", "Nico Williams"]
+          }
+        }
+      ],
       ucl: [
         {
           id: "ucl-1",
@@ -1048,7 +1109,7 @@
           goals: [
             { min: "18'", team: "PSG", player: "Dembélé" },
             { min: "41'", team: "Arsenal", player: "Saka" },
-            { min: "74'", team: "PSG", player: "Vitinhа" }
+            { min: "74'", team: "PSG", player: "Vitinha" }
           ],
           cards: [
             { min: "33'", team: "Arsenal", player: "Rice", card: "yellow" },
@@ -1068,67 +1129,6 @@
           lineups: {
             home: ["Donnarumma", "Hakimi", "Marquinhos", "Pacho", "Nuno Mendes", "Vitinha", "Zaïre-Emery", "Ruiz", "Dembélé", "Barcola", "Doué"],
             away: ["Raya", "Timber", "Saliba", "Gabriel", "Calafiori", "Rice", "Odegaard", "Merino", "Saka", "Havertz", "Martinelli"]
-          }
-        },
-        {
-          id: "ucl-2",
-          status: "LIVE",
-          home: "Real Madrid",
-          away: "Inter Milan",
-          hScore: "1",
-          aScore: "1",
-          goals: [
-            { min: "24'", team: "Real Madrid", player: "Vinícius Jr" },
-            { min: "52'", team: "Inter Milan", player: "Lautaro Martínez" }
-          ],
-          cards: [
-            { min: "45'", team: "Inter Milan", player: "Barella", card: "yellow" }
-          ],
-          subs: [
-            { min: "60'", team: "Real Madrid", inPlayer: "Camavinga", outPlayer: "Modrić" }
-          ],
-          stats: {
-            possession: [53, 47],
-            shots: [12, 9],
-            shotsOnTarget: [5, 4],
-            corners: [6, 4],
-            fouls: [9, 10]
-          },
-          lineups: {
-            home: ["Courtois", "Carvajal", "Rüdiger", "Militão", "Mendy", "Tchouaméni", "Valverde", "Bellingham", "Rodrygo", "Mbappé", "Vinícius Jr"],
-            away: ["Sommer", "Pavard", "Acerbi", "Bastoni", "Dumfries", "Barella", "Çalhanoğlu", "Mkhitaryan", "Dimarco", "Lautaro Martínez", "Thuram"]
-          }
-        }
-      ],
-      euro: [
-        {
-          id: "euro-1",
-          status: "FT",
-          home: "France",
-          away: "Espagne",
-          hScore: "2",
-          aScore: "1",
-          goals: [
-            { min: "21'", team: "Espagne", player: "Yamal" },
-            { min: "55'", team: "France", player: "Mbappé" },
-            { min: "81'", team: "France", player: "Griezmann" }
-          ],
-          cards: [
-            { min: "39'", team: "Espagne", player: "Rodri", card: "yellow" }
-          ],
-          subs: [
-            { min: "67'", team: "France", inPlayer: "Kolo Muani", outPlayer: "Thurаm" }
-          ],
-          stats: {
-            possession: [48, 52],
-            shots: [11, 13],
-            shotsOnTarget: [5, 5],
-            corners: [4, 6],
-            fouls: [12, 9]
-          },
-          lineups: {
-            home: ["Maignan", "Koundé", "Saliba", "Upamecano", "Hernandez", "Tchouaméni", "Kanté", "Rabiot", "Dembélé", "Griezmann", "Mbappé"],
-            away: ["Unai Simón", "Carvajal", "Le Normand", "Laporte", "Cucurella", "Rodri", "Fabián Ruiz", "Pedri", "Yamal", "Morata", "Nico Williams"]
           }
         }
       ],
@@ -1265,7 +1265,7 @@
       selectedCompId: null,
       compSubtab: "matches",
       selectedMatchId: null,
-      matchTab: "summary" // "summary" | "stats" | "lineups" | "standings"
+      matchTab: "summary"
     };
 
     function saveFavorites() {
@@ -1362,13 +1362,6 @@
       }).join("");
 
       bar.innerHTML = favBtnHtml + catsHtml;
-    }
-
-    function renderCompIcon(comp) {
-      if (comp.type === "cup") {
-        return `<div class="comp-icon cup-badge" style="background:${comp.color}">${comp.badge}</div>`;
-      }
-      return `<div class="comp-icon">${comp.flag}</div>`;
     }
 
     function renderCalendarStrip() {
