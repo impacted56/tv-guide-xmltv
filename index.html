@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programme TV &amp; Sport — PCK</title>
+  <style>
+    :root {
+      --bg: #08121e;
+      --card: #102033;
+      --card-hover: #162b44;
+      --text: #f3f7fb;
+      --muted: #9fb2c7;
+      --accent: #2563eb;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hubs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hub-card {
+      position: relative;
+      height: 165px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: #13253b;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: flex-end;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .hub-card.f1 {
+      background-image: url("./f1_background.png");
+    }
+
+    .hub-card.ufc {
+      background-image: url("./ufc_background.png");
+    }
+
+    .hub-overlay {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(
+        to top,
+        rgba(5, 10, 18, 0.78) 0%,
+        rgba(5, 10, 18, 0.25) 65%,
+        rgba(5, 10, 18, 0.05) 100%
+      );
+    }
+
+    .hub-title {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .hub-meta {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Programme TV &amp; Sport</h1>
+      <p class="subtitle">Hubs F1 &amp; UFC — Version web</p>
+    </header>
+
+    <section class="hubs" aria-label="Hubs sport">
+      <div class="hub-card f1" role="button" tabindex="0" onclick="selectHub('F1')">
+        <div class="hub-overlay">
+          <p class="hub-title">F1</p>
+          <p class="hub-meta">Grand Prix • Essais, Qualifs, Course</p>
+        </div>
+      </div>
+
+      <div class="hub-card ufc" role="button" tabindex="0" onclick="selectHub('UFC')">
+        <div class="hub-overlay">
+          <p class="hub-title">UFC</p>
+          <p class="hub-meta">Soirée MMA • Carte principale</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="details" aria-live="polite">
+      <h2>Infos du hub</h2>
+      <p>Cliquez sur la carte <strong>F1</strong> ou <strong>UFC</strong> pour afficher les détails.</p>
+    </section>
+  </div>
+
+  <script>
+    function selectHub(hub) {
+      const details = document.getElementById("details");
+      if (hub === "F1") {
+        details.innerHTML = `
+          <h2>Formule 1</h2>
+          <p>Suivez ici les séances d'essais libres, qualifications, sprint et le départ du Grand Prix.</p>
+        `;
+      } else {
+        details.innerHTML = `
+          <h2>UFC</h2>
+          <p>Retrouvez ici l'horaire des préliminaires, la carte principale et le combat principal (Main Event).</p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
