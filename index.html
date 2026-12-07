@@ -1,178 +1,728 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Programme TV &amp; Sport — PCK</title>
+  <title>Guide TV</title>
   <style>
     :root {
-      --bg: #08121e;
-      --card: #102033;
-      --card-hover: #162b44;
-      --text: #f3f7fb;
-      --muted: #9fb2c7;
-      --accent: #2563eb;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #111317;
+      --surface: #1b1f26;
+      --surface-2: #232832;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.16);
+      --live: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
+    html[data-theme="light"] {
+      --bg: #f2f5f9;
+      --surface: #ffffff;
+      --surface-2: #e9eef5;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #556275;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --live: #dc2626;
     }
+
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 20px;
+      padding: 16px;
     }
 
-    .container {
-      max-width: 960px;
+    .app {
+      max-width: 920px;
       margin: 0 auto;
     }
 
-    header {
-      margin-bottom: 20px;
+    /* Barre du haut : Recherche + Paramètres */
+    .top-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
     }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.6rem;
-      font-weight: 800;
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
     }
 
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
       font-size: 0.95rem;
     }
 
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+    }
+
+    /* Panneau Paramètres */
+    .settings-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .settings-panel.open {
+      display: flex;
+    }
+
+    .toggle-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Boutons F1 et UFC */
     .hubs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .hub-card {
       position: relative;
-      height: 165px;
-      border-radius: 18px;
+      height: 86px;
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
       border: 1px solid var(--border);
-      background-color: #13253b;
+      background-color: var(--surface);
       background-size: cover;
       background-position: center;
-      background-repeat: no-repeat;
       display: flex;
       align-items: flex-end;
-      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .hub-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.32);
-    }
+    .hub-card.f1 { background-image: url("./f1_background.png"); }
+    .hub-card.ufc { background-image: url("./ufc_background.png"); }
 
-    .hub-card.f1 {
-      background-image: url("./f1_background.png");
-    }
-
-    .hub-card.ufc {
-      background-image: url("./ufc_background.png");
+    .hub-card.active {
+      outline: 2px solid var(--accent);
     }
 
     .hub-overlay {
       width: 100%;
-      padding: 16px;
-      background: linear-gradient(
-        to top,
-        rgba(5, 10, 18, 0.78) 0%,
-        rgba(5, 10, 18, 0.25) 65%,
-        rgba(5, 10, 18, 0.05) 100%
-      );
+      padding: 10px 14px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.15));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .hub-title {
-      margin: 0 0 4px;
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    .hub-name {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
-    .hub-meta {
-      margin: 0;
-      font-size: 0.9rem;
+    .hub-tag {
       color: #e2e8f0;
-      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
+      font-size: 0.78rem;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+    /* Catégories */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
     }
 
-    .panel h2 {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
-    }
-
-    .panel p {
-      margin: 0;
+    .cat-btn {
+      background: var(--surface);
       color: var(--muted);
-      line-height: 1.5;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Liste des chaînes (1 ligne compacte par chaîne) */
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .channel-row:hover {
+      background: var(--surface-2);
+    }
+
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 175px;
+      flex-shrink: 0;
+    }
+
+    .ch-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+      color: #fff;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .ch-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+      padding: 2px;
+    }
+
+    .ch-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Programme en cours sur une seule ligne */
+    .current-line {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-size: 0.9rem;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      flex-shrink: 0;
+    }
+
+    .prog-time {
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prog-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    /* Vue détaillée d'une chaîne (programme de la journée) */
+    .day-panel {
+      display: none;
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .day-panel.open {
+      display: block;
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .day-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .slot-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .slot-item:last-child {
+      border-bottom: none;
+    }
+
+    .slot-item.is-now {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--live);
+    }
+
+    .slot-item.is-past {
+      opacity: 0.55;
+    }
+
+    .slot-hour {
+      width: 54px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .slot-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .slot-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .slot-cat {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .badge-now {
+      background: var(--live);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Programme TV &amp; Sport</h1>
-      <p class="subtitle">Hubs F1 &amp; UFC — Version web</p>
-    </header>
+  <div class="app">
+    <!-- 1. Recherche tout en haut + Paramètres -->
+    <div class="top-bar">
+      <div class="search-box">
+        <span>🔍</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Rechercher un programme ou une compétition..."
+          oninput="render()"
+        />
+      </div>
+      <button class="icon-btn" type="button" onclick="toggleSettings()">
+        <span>⚙️</span>
+        <span>Paramètres</span>
+      </button>
+    </div>
 
-    <section class="hubs" aria-label="Hubs sport">
-      <div class="hub-card f1" role="button" tabindex="0" onclick="selectHub('F1')">
+    <!-- Panneau Paramètres (Mode sombre / clair) -->
+    <div class="settings-panel" id="settingsPanel">
+      <div>
+        <strong>Apparence</strong>
+        <div style="font-size: 0.82rem; color: var(--muted);">Choisir le thème de l'interface</div>
+      </div>
+      <button class="toggle-btn" id="themeBtn" type="button" onclick="toggleTheme()">
+        Passer en mode clair
+      </button>
+    </div>
+
+    <!-- 2. Boutons F1 et UFC juste en dessous -->
+    <div class="hubs">
+      <div class="hub-card f1" id="hub-f1" onclick="toggleHubFilter('F1')">
         <div class="hub-overlay">
-          <p class="hub-title">F1</p>
-          <p class="hub-meta">Grand Prix • Essais, Qualifs, Course</p>
+          <span class="hub-name">F1</span>
+          <span class="hub-tag">Compétition</span>
         </div>
       </div>
-
-      <div class="hub-card ufc" role="button" tabindex="0" onclick="selectHub('UFC')">
+      <div class="hub-card ufc" id="hub-ufc" onclick="toggleHubFilter('UFC')">
         <div class="hub-overlay">
-          <p class="hub-title">UFC</p>
-          <p class="hub-meta">Soirée MMA • Carte principale</p>
+          <span class="hub-name">UFC</span>
+          <span class="hub-tag">Compétition</span>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="panel" id="details" aria-live="polite">
-      <h2>Infos du hub</h2>
-      <p>Cliquez sur la carte <strong>F1</strong> ou <strong>UFC</strong> pour afficher les détails.</p>
-    </section>
+    <!-- 3. Catégories des chaînes -->
+    <div class="categories" id="categoriesBar"></div>
+
+    <!-- 4. Liste des chaînes (1 ligne par chaîne : logo + nom + heure + programme en cours) -->
+    <div class="channel-list" id="channelList"></div>
+
+    <!-- 5. Programme de la journée au clic sur une chaîne -->
+    <div class="day-panel" id="dayPanel">
+      <div class="day-header">
+        <h2 class="day-title" id="dayTitle">Programme du jour</h2>
+        <div class="day-actions">
+          <button class="icon-btn" id="hidePastBtn" type="button" onclick="toggleHidePast()">
+            Masquer émissions terminées
+          </button>
+          <button class="icon-btn" type="button" onclick="closeDayPanel()">Fermer</button>
+        </div>
+      </div>
+      <div id="daySlots"></div>
+    </div>
   </div>
 
   <script>
-    function selectHub(hub) {
-      const details = document.getElementById("details");
-      if (hub === "F1") {
-        details.innerHTML = `
-          <h2>Formule 1</h2>
-          <p>Suivez ici les séances d'essais libres, qualifications, sprint et le départ du Grand Prix.</p>
-        `;
-      } else {
-        details.innerHTML = `
-          <h2>UFC</h2>
-          <p>Retrouvez ici l'horaire des préliminaires, la carte principale et le combat principal (Main Event).</p>
-        `;
+    const CATEGORIES = ["Tout", "Sport", "Généralistes", "Cinéma"];
+
+    // Logos (avec icône/badge propre + possibilité d'ajouter une URL de logo par chaîne)
+    const CHANNEL_META = [
+      { id: "tf1", name: "TF1", cat: "Généralistes", short: "TF1", color: "#2563eb", logoUrl: "" },
+      { id: "france2", name: "France 2", cat: "Généralistes", short: "F2", color: "#dc2626", logoUrl: "" },
+      { id: "france3", name: "France 3", cat: "Généralistes", short: "F3", color: "#0284c7", logoUrl: "" },
+      { id: "m6", name: "M6", cat: "Généralistes", short: "M6", color: "#db2777", logoUrl: "" },
+      { id: "canalplus", name: "Canal+", cat: "Cinéma", short: "C+", color: "#111827", logoUrl: "" },
+      { id: "cineplus", name: "Ciné+ Frisson", cat: "Cinéma", short: "C+", color: "#7c2d12", logoUrl: "" },
+      { id: "lequipe", name: "La chaîne L'Équipe", cat: "Sport", short: "21", color: "#e11d48", logoUrl: "" },
+      { id: "canalsport", name: "Canal+ Sport", cat: "Sport", short: "C+S", color: "#0f766e", logoUrl: "" },
+      { id: "bein1", name: "beIN SPORTS 1", cat: "Sport", short: "bIN", color: "#6d28d9", logoUrl: "" },
+      { id: "rmcsport1", name: "RMC Sport 1", cat: "Sport", short: "RMC", color: "#b91c1c", logoUrl: "" }
+    ];
+
+    function buildSampleSchedule() {
+      const now = new Date();
+      const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 14, 0, 0);
+
+      const templates = {
+        tf1: [
+          { offsetMin: 0, durMin: 90, title: "Un Noël danois", cat: "Téléfilm" },
+          { offsetMin: 90, durMin: 90, title: "Une coach pour Noël", cat: "Téléfilm" },
+          { offsetMin: 180, durMin: 60, title: "Star Academy, la quotidienne", cat: "Téléréalité" },
+          { offsetMin: 240, durMin: 40, title: "Ici tout commence", cat: "Série" },
+          { offsetMin: 280, durMin: 45, title: "Demain nous appartient", cat: "Série" },
+          { offsetMin: 360, durMin: 30, title: "JT 20h", cat: "Journal" }
+        ],
+        france2: [
+          { offsetMin: 60, durMin: 60, title: "Affaire conclue", cat: "Magazine" },
+          { offsetMin: 180, durMin: 60, title: "N'oubliez pas les paroles", cat: "Jeu" },
+          { offsetMin: 360, durMin: 30, title: "Journal 20h", cat: "Journal" }
+        ],
+        france3: [
+          { offsetMin: 90, durMin: 60, title: "Slam", cat: "Jeu" },
+          { offsetMin: 210, durMin: 45, title: "ICI 19/20", cat: "Info" },
+          { offsetMin: 390, durMin: 90, title: "Téléfilm policier", cat: "Cinéma" }
+        ],
+        m6: [
+          { offsetMin: 120, durMin: 70, title: "La roue de la fortune", cat: "Jeu" },
+          { offsetMin: 240, durMin: 45, title: "La meilleure boulangerie de France", cat: "Divertissement" },
+          { offsetMin: 420, durMin: 110, title: "Film prime time", cat: "Cinéma" }
+        ],
+        canalplus: [
+          { offsetMin: 60, durMin: 110, title: "Film récent en exclusivité", cat: "Cinéma" },
+          { offsetMin: 180, durMin: 90, title: "En aparté", cat: "Culture" },
+          { offsetMin: 420, durMin: 120, title: "Soirée cinéma", cat: "Cinéma" }
+        ],
+        cineplus: [
+          { offsetMin: 30, durMin: 105, title: "Thriller de minuit", cat: "Cinéma" },
+          { offsetMin: 180, durMin: 100, title: "Horreur & Suspense", cat: "Cinéma" },
+          { offsetMin: 390, durMin: 110, title: "Grand classique", cat: "Cinéma" }
+        ],
+        lequipe: [
+          { offsetMin: 0, durMin: 120, title: "L'Équipe de Greg", cat: "Sport" },
+          { offsetMin: 150, durMin: 90, title: "F1 — Analyse & Essais Grand Prix", cat: "F1" },
+          { offsetMin: 360, durMin: 90, title: "L'Équipe du Soir", cat: "Sport" }
+        ],
+        canalsport: [
+          { offsetMin: 30, durMin: 120, title: "F1 — Grand Prix : Qualifications & Essais", cat: "F1" },
+          { offsetMin: 180, durMin: 120, title: "UFC — Carte préliminaire & pesée", cat: "UFC" },
+          { offsetMin: 420, durMin: 120, title: "Magazine Sport", cat: "Sport" }
+        ],
+        bein1: [
+          { offsetMin: 60, durMin: 120, title: "Grand format Sport", cat: "Sport" },
+          { offsetMin: 210, durMin: 120, title: "Avant-match & direct", cat: "Sport" },
+          { offsetMin: 420, durMin: 120, title: "Soirée Sport", cat: "Sport" }
+        ],
+        rmcsport1: [
+          { offsetMin: 60, durMin: 120, title: "UFC — Main Event & Carte principale", cat: "UFC" },
+          { offsetMin: 210, durMin: 90, title: "MMA Show", cat: "UFC" },
+          { offsetMin: 390, durMin: 120, title: "Combat en différé", cat: "Sport" }
+        ]
+      };
+
+      const scheduleByChannel = {};
+      for (const ch of CHANNEL_META) {
+        const list = templates[ch.id] || [
+          { offsetMin: 60, durMin: 120, title: "Programme du moment", cat: ch.cat }
+        ];
+        scheduleByChannel[ch.id] = list.map((item) => {
+          const start = new Date(base.getTime() + item.offsetMin * 60000);
+          const end = new Date(start.getTime() + item.durMin * 60000);
+          return { ...item, start, end };
+        });
       }
+      return scheduleByChannel;
     }
+
+    const scheduleByChannel = buildSampleSchedule();
+
+    let state = {
+      category: "Tout",
+      hubFilter: null, // "F1" ou "UFC"
+      selectedChannelId: null,
+      hidePast: false
+    };
+
+    function formatHM(date) {
+      const h = String(date.getHours()).padStart(2, "0");
+      const m = String(date.getMinutes()).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function getCurrentProgram(progs, now = new Date()) {
+      const live = progs.find((p) => now >= p.start && now < p.end);
+      if (live) return live;
+      const upcoming = progs.find((p) => now < p.start);
+      return upcoming || progs[progs.length - 1];
+    }
+
+    function toggleSettings() {
+      document.getElementById("settingsPanel").classList.toggle("open");
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") !== "light";
+      const nextTheme = isDark ? "light" : "dark";
+      html.setAttribute("data-theme", nextTheme);
+      document.getElementById("themeBtn").textContent =
+        nextTheme === "light" ? "Passer en mode sombre" : "Passer en mode clair";
+    }
+
+    function toggleHubFilter(hubName) {
+      state.hubFilter = state.hubFilter === hubName ? null : hubName;
+      document.getElementById("hub-f1").classList.toggle("active", state.hubFilter === "F1");
+      document.getElementById("hub-ufc").classList.toggle("active", state.hubFilter === "UFC");
+      render();
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      renderCategories();
+      render();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoriesBar");
+      bar.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.category === cat ? "active" : "";
+        return `<button class="cat-btn ${active}" type="button" onclick="selectCategory('${cat}')">${cat}</button>`;
+      }).join("");
+    }
+
+    function renderLogo(ch) {
+      if (ch.logoUrl) {
+        return `<div class="ch-logo"><img src="${ch.logoUrl}" alt="${ch.name}" /></div>`;
+      }
+      return `<div class="ch-logo" style="background:${ch.color}">${ch.short}</div>`;
+    }
+
+    function render() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const now = new Date();
+      const listEl = document.getElementById("channelList");
+
+      const filteredChannels = CHANNEL_META.filter((ch) => {
+        if (state.category !== "Tout" && ch.cat !== state.category) return false;
+
+        const progs = scheduleByChannel[ch.id] || [];
+        const current = getCurrentProgram(progs, now);
+
+        if (state.hubFilter) {
+          const haystackHub = `${ch.name} ${current.title} ${current.cat} ${progs.map(p => p.title + " " + p.cat).join(" ")}`.toLowerCase();
+          if (!haystackHub.includes(state.hubFilter.toLowerCase())) return false;
+        }
+
+        if (query) {
+          const haystackQuery = `${ch.name} ${ch.cat} ${current.title} ${progs.map(p => p.title).join(" ")}`.toLowerCase();
+          if (!haystackQuery.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      if (filteredChannels.length === 0) {
+        listEl.innerHTML = `<div class="empty-msg">Aucune chaîne ou programme trouvé.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredChannels.map((ch) => {
+        const progs = scheduleByChannel[ch.id] || [];
+        const current = getCurrentProgram(progs, now);
+        const isLive = now >= current.start && now < current.end;
+
+        return `
+          <div class="channel-row" onclick="openChannelDay('${ch.id}')">
+            <div class="channel-left">
+              ${renderLogo(ch)}
+              <span class="ch-name">${ch.name}</span>
+            </div>
+            <div class="current-line">
+              ${isLive ? `<span class="live-dot" title="En cours"></span>` : ""}
+              <span class="prog-time">${formatHM(current.start)}</span>
+              <span class="prog-title">${current.title}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openChannelDay(channelId) {
+      state.selectedChannelId = channelId;
+      renderDayPanel();
+      document.getElementById("dayPanel").classList.add("open");
+      document.getElementById("dayPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeDayPanel() {
+      state.selectedChannelId = null;
+      document.getElementById("dayPanel").classList.remove("open");
+    }
+
+    function toggleHidePast() {
+      state.hidePast = !state.hidePast;
+      document.getElementById("hidePastBtn").textContent = state.hidePast
+        ? "Afficher émissions terminées"
+        : "Masquer émissions terminées";
+      renderDayPanel();
+    }
+
+    function renderDayPanel() {
+      const ch = CHANNEL_META.find((c) => c.id === state.selectedChannelId);
+      if (!ch) return;
+
+      const now = new Date();
+      document.getElementById("dayTitle").textContent = `${ch.name} — Programme de la journée`;
+
+      let slots = scheduleByChannel[ch.id] || [];
+      if (state.hidePast) {
+        slots = slots.filter((s) => s.end > now);
+      }
+
+      const slotsEl = document.getElementById("daySlots");
+      if (slots.length === 0) {
+        slotsEl.innerHTML = `<div class="empty-msg">Aucune émission restante à afficher.</div>`;
+        return;
+      }
+
+      slotsEl.innerHTML = slots.map((s) => {
+        const isNow = now >= s.start && now < s.end;
+        const isPast = now >= s.end;
+        const cls = isNow ? "slot-item is-now" : isPast ? "slot-item is-past" : "slot-item";
+
+        return `
+          <div class="${cls}">
+            <div class="slot-hour">${formatHM(s.start)}</div>
+            <div class="slot-info">
+              <div class="slot-name">${s.title}</div>
+              <div class="slot-cat">${s.cat} • ${formatHM(s.start)} – ${formatHM(s.end)}</div>
+            </div>
+            ${isNow ? `<span class="badge-now">EN COURS</span>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    renderCategories();
+    render();
   </script>
 </body>
 </html>
