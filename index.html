@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guide TV</title>
+  <title>Guide TV & Scores</title>
   <style>
     :root {
       --bg: #141619;
       --surface: #1e2126;
       --surface-2: #282c33;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.11);
       --text: #f4f6f8;
       --time-color: #ffffff;
       --channel-color: #22d3ee;
@@ -17,20 +17,28 @@
       --accent: #06b6d4;
       --accent-soft: rgba(6, 182, 212, 0.16);
       --live: #22d3ee;
+      --fav: #facc15;
+      --fav-soft: rgba(250, 204, 21, 0.16);
+      --banner-comp: rgba(6, 182, 212, 0.14);
+      --shadow: none;
     }
 
     html[data-theme="light"] {
-      --bg: #e5e7eb;
-      --surface: #f9fafb;
-      --surface-2: #eef1f5;
-      --border: rgba(17, 24, 39, 0.12);
-      --text: #111827;
-      --time-color: #111827;
-      --channel-color: #0891b2;
-      --muted: #4b5563;
-      --accent: #0891b2;
-      --accent-soft: rgba(8, 145, 178, 0.14);
-      --live: #0891b2;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: rgba(15, 23, 42, 0.14);
+      --text: #0f172a;
+      --time-color: #0f172a;
+      --channel-color: #0284c7;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --live: #0284c7;
+      --fav: #eab308;
+      --fav-soft: rgba(234, 179, 8, 0.15);
+      --banner-comp: rgba(2, 132, 199, 0.11);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -48,9 +56,10 @@
       margin: 0 auto;
     }
 
-    /* Barre du haut : Recherche + Paramètres */
+    /* Barre du haut : Recherche + Scores en direct + Paramètres */
     .top-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       margin-bottom: 14px;
@@ -58,11 +67,13 @@
 
     .search-box {
       flex: 1;
+      min-width: 220px;
       display: flex;
       align-items: center;
       gap: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       border-radius: 12px;
       padding: 10px 14px;
     }
@@ -87,6 +98,7 @@
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       border-radius: 12px;
       padding: 10px 14px;
       font-size: 0.9rem;
@@ -97,6 +109,13 @@
 
     .icon-btn:hover {
       background: var(--surface-2);
+      border-color: var(--accent);
+    }
+
+    .icon-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
 
     /* Panneau Paramètres */
@@ -104,6 +123,7 @@
       display: none;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 14px;
@@ -117,11 +137,11 @@
 
     .toggle-btn {
       background: var(--accent);
-      color: #091318;
+      color: #ffffff;
       border: none;
       border-radius: 999px;
       padding: 8px 14px;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
     }
@@ -141,6 +161,7 @@
       overflow: hidden;
       cursor: pointer;
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       background-color: var(--surface);
       background-size: cover;
       background-position: center;
@@ -166,7 +187,7 @@
     }
 
     .hub-name {
-      color: #fff;
+      color: #ffffff;
       font-weight: 800;
       font-size: 1.05rem;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
@@ -181,19 +202,21 @@
       border-radius: 999px;
     }
 
-    /* Catégories */
+    /* Catégories + Étoile jaune favoris */
     .categories {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
       margin-bottom: 12px;
+      align-items: center;
     }
 
     .cat-btn {
       background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 0.85rem;
@@ -204,9 +227,31 @@
 
     .cat-btn.active {
       background: var(--accent);
-      color: #091318;
+      color: #ffffff;
       border-color: var(--accent);
       font-weight: 700;
+    }
+
+    .fav-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--fav);
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .fav-filter-btn.active {
+      background: var(--fav-soft);
+      border-color: var(--fav);
+      box-shadow: 0 0 0 1px var(--fav);
     }
 
     /* Liste des chaînes (1 ligne compacte par chaîne) */
@@ -222,6 +267,7 @@
       gap: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       border-radius: 12px;
       padding: 10px 14px;
       cursor: pointer;
@@ -230,12 +276,27 @@
 
     .channel-row:hover {
       background: var(--surface-2);
-      border-color: rgba(34, 211, 238, 0.45);
+      border-color: var(--accent);
     }
 
     .channel-row.selected {
       background: var(--accent-soft);
       border-color: var(--accent);
+    }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .star-btn.is-fav {
+      color: var(--fav);
     }
 
     .channel-left {
@@ -254,7 +315,7 @@
       place-items: center;
       font-weight: 900;
       font-size: 0.78rem;
-      color: #fff;
+      color: #ffffff;
       flex-shrink: 0;
     }
 
@@ -267,7 +328,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Programme en cours sur une seule ligne */
     .current-line {
       flex: 1;
       display: flex;
@@ -300,12 +360,13 @@
       color: var(--text);
     }
 
-    /* Vue détaillée d'une chaîne (programme de la journée) */
+    /* Vue détaillée d'une chaîne */
     .day-panel {
       display: none;
       margin-top: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       border-radius: 14px;
       padding: 16px;
     }
@@ -385,11 +446,281 @@
 
     .badge-now {
       background: var(--accent);
-      color: #091318;
+      color: #ffffff;
       font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 6px;
+    }
+
+    /* ================= VUE SCORES EN DIRECT ================= */
+    .scores-view {
+      display: none;
+    }
+
+    .scores-view.open {
+      display: block;
+    }
+
+    .scores-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sport-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    /* Calendrier horizontal en haut */
+    .calendar-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cal-day {
+      min-width: 66px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .cal-day:hover {
+      background: var(--surface-2);
+    }
+
+    .cal-day.active {
+      background: var(--accent-soft);
+      color: var(--channel-color);
+      border-bottom: 2px solid var(--accent);
+      font-weight: 800;
+    }
+
+    .cal-dow {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .cal-date {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .comp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .comp-row:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+
+    .comp-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .comp-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .comp-icon.cup-badge {
+      color: #ffffff;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      border: none;
+    }
+
+    .comp-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--channel-color);
+    }
+
+    .comp-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .comp-count {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--time-color);
+      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Détail d'une compétition */
+    .comp-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .comp-banner {
+      background: var(--banner-comp);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subtab-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .match-row:last-child {
+      border-bottom: none;
+    }
+
+    .match-status {
+      width: 52px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .match-status.is-live {
+      color: var(--live);
+    }
+
+    .match-teams {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .match-scores {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: right;
+      font-weight: 800;
+      color: var(--time-color);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .standings-table th,
+    .standings-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .standings-table th {
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .standings-table td.num,
+    .standings-table th.num {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pts-col {
+      font-weight: 800;
+      color: var(--channel-color);
     }
 
     .empty-msg {
@@ -404,7 +735,7 @@
 </head>
 <body>
   <div class="app">
-    <!-- 1. Recherche tout en haut + Paramètres -->
+    <!-- Barre du haut : Recherche + Scores en direct + Paramètres -->
     <div class="top-bar">
       <div class="search-box">
         <span>🔍</span>
@@ -415,6 +746,10 @@
           oninput="render()"
         />
       </div>
+      <button class="icon-btn" id="scoresToggleBtn" type="button" onclick="toggleScoresView()">
+        <span>⚽</span>
+        <span>Scores en direct</span>
+      </button>
       <button class="icon-btn" type="button" onclick="toggleSettings()">
         <span>⚙️</span>
         <span>Paramètres</span>
@@ -432,40 +767,61 @@
       </button>
     </div>
 
-    <!-- 2. Boutons F1 et UFC juste en dessous -->
-    <div class="hubs">
-      <div class="hub-card f1" id="hub-f1" onclick="toggleHubFilter('F1')">
-        <div class="hub-overlay">
-          <span class="hub-name">F1</span>
-          <span class="hub-tag">Compétition</span>
+    <!-- ================= VUE GUIDE TV ================= -->
+    <div id="tvView">
+      <div class="hubs">
+        <div class="hub-card f1" id="hub-f1" onclick="toggleHubFilter('F1')">
+          <div class="hub-overlay">
+            <span class="hub-name">F1</span>
+            <span class="hub-tag">Compétition</span>
+          </div>
+        </div>
+        <div class="hub-card ufc" id="hub-ufc" onclick="toggleHubFilter('UFC')">
+          <div class="hub-overlay">
+            <span class="hub-name">UFC</span>
+            <span class="hub-tag">Compétition</span>
+          </div>
         </div>
       </div>
-      <div class="hub-card ufc" id="hub-ufc" onclick="toggleHubFilter('UFC')">
-        <div class="hub-overlay">
-          <span class="hub-name">UFC</span>
-          <span class="hub-tag">Compétition</span>
+
+      <div class="categories" id="categoriesBar"></div>
+      <div class="channel-list" id="channelList"></div>
+
+      <div class="day-panel" id="dayPanel">
+        <div class="day-header">
+          <h2 class="day-title" id="dayTitle">Programme du jour</h2>
+          <div class="day-actions">
+            <button class="icon-btn" id="hidePastBtn" type="button" onclick="toggleHidePast()">
+              Masquer émissions terminées
+            </button>
+            <button class="icon-btn" type="button" onclick="closeDayPanel()">Fermer</button>
+          </div>
         </div>
+        <div id="daySlots"></div>
       </div>
     </div>
 
-    <!-- 3. Catégories des chaînes -->
-    <div class="categories" id="categoriesBar"></div>
-
-    <!-- 4. Liste des chaînes (1 ligne par chaîne : badge + nom turquoise + heure blanche + programme en cours) -->
-    <div class="channel-list" id="channelList"></div>
-
-    <!-- 5. Programme de la journée au clic sur une chaîne -->
-    <div class="day-panel" id="dayPanel">
-      <div class="day-header">
-        <h2 class="day-title" id="dayTitle">Programme du jour</h2>
-        <div class="day-actions">
-          <button class="icon-btn" id="hidePastBtn" type="button" onclick="toggleHidePast()">
-            Masquer émissions terminées
-          </button>
-          <button class="icon-btn" type="button" onclick="closeDayPanel()">Fermer</button>
+    <!-- ================= VUE SCORES EN DIRECT ================= -->
+    <div class="scores-view" id="scoresView">
+      <div class="scores-top">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <select class="sport-select" id="sportSelect" onchange="changeSport(this.value)">
+            <option value="football">Football</option>
+            <option value="f1">Formule 1</option>
+            <option value="ufc">UFC / MMA</option>
+          </select>
         </div>
+        <button class="icon-btn" type="button" onclick="toggleScoresView()">
+          <span>📺</span>
+          <span>Retour Guide TV</span>
+        </button>
       </div>
-      <div id="daySlots"></div>
+
+      <!-- Calendrier horizontal en haut -->
+      <div class="calendar-strip" id="calendarStrip"></div>
+
+      <!-- Contenu compétitions / matchs / classement -->
+      <div id="scoresContent"></div>
     </div>
   </div>
 
@@ -483,6 +839,75 @@
       { id: "canalsport", name: "Canal+ Sport", cat: "Sport", short: "C+S", color: "#0f766e" },
       { id: "bein1", name: "beIN SPORTS 1", cat: "Sport", short: "bIN", color: "#1d4ed8" },
       { id: "rmcsport1", name: "RMC Sport 1", cat: "Sport", short: "RMC", color: "#0369a1" }
+    ];
+
+    // Drapeaux pour les championnats + badges dédiés pour les coupes d'Europe et tournois
+    const COMPETITIONS = [
+      { id: "ucl", name: "Ligue des champions", region: "EUROPE", type: "cup", badge: "UCL", color: "#1d4ed8" },
+      { id: "uel", name: "Europa League", region: "EUROPE", type: "cup", badge: "UEL", color: "#ea580c" },
+      { id: "uecl", name: "Conference League", region: "EUROPE", type: "cup", badge: "UECL", color: "#059669" },
+      { id: "unl", name: "Ligue des nations", region: "INTERNATIONAL", type: "cup", badge: "UNL", color: "#0284c7" },
+      { id: "wc", name: "Coupe du monde", region: "MONDE", type: "cup", badge: "WC", color: "#0f766e" },
+      { id: "l1", name: "Ligue 1", region: "FRANCE", type: "flag", flag: "🇫🇷" },
+      { id: "l2", name: "Ligue 2", region: "FRANCE", type: "flag", flag: "🇫🇷" },
+      { id: "l3", name: "Ligue 3", region: "FRANCE", type: "flag", flag: "🇫🇷" },
+      { id: "pl", name: "Premier League", region: "ANGLETERRE", type: "flag", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+      { id: "bl", name: "Bundesliga", region: "ALLEMAGNE", type: "flag", flag: "🇩🇪" },
+      { id: "liga", name: "LaLiga", region: "ESPAGNE", type: "flag", flag: "🇪🇸" },
+      { id: "sa", name: "Serie A", region: "ITALIE", type: "flag", flag: "🇮🇹" }
+    ];
+
+    const SAMPLE_MATCHES = {
+      ucl: [
+        { status: "FT", home: "PSG", away: "Arsenal", hScore: "2", aScore: "1" },
+        { status: "LIVE", home: "Real Madrid", away: "Inter Milan", hScore: "1", aScore: "1" }
+      ],
+      uel: [
+        { status: "FT", home: "Lyon", away: "Ajax", hScore: "3", aScore: "1" }
+      ],
+      uecl: [
+        { status: "20:45", home: "Nice", away: "Fiorentina", hScore: "-", aScore: "-" }
+      ],
+      unl: [
+        { status: "FT", home: "France", away: "Italie", hScore: "2", aScore: "0" }
+      ],
+      wc: [
+        { status: "21:00", home: "Espagne", away: "Allemagne", hScore: "-", aScore: "-" }
+      ],
+      l1: [
+        { status: "FT", home: "Marseille", away: "Monaco", hScore: "2", aScore: "2" },
+        { status: "LIVE", home: "Lille", away: "Rennes", hScore: "1", aScore: "0" }
+      ],
+      l2: [
+        { status: "FT", home: "Lorient", away: "Caen", hScore: "2", aScore: "0" }
+      ],
+      l3: [
+        { status: "19:30", home: "Dijon", away: "Sochaux", hScore: "-", aScore: "-" }
+      ],
+      pl: [
+        { status: "FT", home: "Liverpool", away: "Manchester City", hScore: "2", aScore: "1" }
+      ],
+      bl: [
+        { status: "FT", home: "Augsbourg", away: "FC Cologne", hScore: "2", aScore: "0" },
+        { status: "FT", home: "Bayer Leverkusen", away: "B. Monchengladbach", hScore: "3", aScore: "1" },
+        { status: "FT", home: "Fribourg", away: "Hoffenheim", hScore: "1", aScore: "1" },
+        { status: "FT", home: "RB Leipzig", away: "Mayence", hScore: "1", aScore: "3" },
+        { status: "FT", home: "Union Berlin", away: "Hambourg SV", hScore: "1", aScore: "2" },
+        { status: "FT", home: "Eintracht Francfort", away: "Werder Brême", hScore: "2", aScore: "1" }
+      ],
+      liga: [
+        { status: "FT", home: "FC Barcelone", away: "Atletico Madrid", hScore: "2", aScore: "1" }
+      ],
+      sa: [
+        { status: "FT", home: "AC Milan", away: "Juventus", hScore: "1", aScore: "0" }
+      ]
+    };
+
+    const SAMPLE_STANDINGS = [
+      { pos: 1, team: "Équipe A", p: 14, w: 10, d: 2, l: 2, gd: "+18", pts: 32 },
+      { pos: 2, team: "Équipe B", p: 14, w: 9, d: 3, l: 2, gd: "+14", pts: 30 },
+      { pos: 3, team: "Équipe C", p: 14, w: 8, d: 3, l: 3, gd: "+9", pts: 27 },
+      { pos: 4, team: "Équipe D", p: 14, w: 7, d: 2, l: 5, gd: "+4", pts: 23 }
     ];
 
     function buildSampleSchedule() {
@@ -560,13 +985,41 @@
     }
 
     const scheduleByChannel = buildSampleSchedule();
+    let favorites = JSON.parse(localStorage.getItem("tv_fav_channels") || "[]");
 
     let state = {
+      view: "tv", // "tv" ou "scores"
       category: "Tout",
+      onlyFavs: false,
       hubFilter: null,
       selectedChannelId: null,
-      hidePast: false
+      hidePast: false,
+      sport: "football",
+      selectedDateOffset: 0,
+      selectedCompId: null,
+      compSubtab: "matches" // "matches" ou "standings"
     };
+
+    function saveFavorites() {
+      localStorage.setItem("tv_fav_channels", JSON.stringify(favorites));
+    }
+
+    function toggleFavorite(event, channelId) {
+      event.stopPropagation();
+      if (favorites.includes(channelId)) {
+        favorites = favorites.filter((id) => id !== channelId);
+      } else {
+        favorites.push(channelId);
+      }
+      saveFavorites();
+      render();
+    }
+
+    function toggleOnlyFavs() {
+      state.onlyFavs = !state.onlyFavs;
+      renderCategories();
+      render();
+    }
 
     function formatHM(date) {
       const h = String(date.getHours()).padStart(2, "0");
@@ -594,6 +1047,20 @@
         nextTheme === "light" ? "Passer en mode sombre" : "Passer en mode clair";
     }
 
+    function toggleScoresView() {
+      state.view = state.view === "scores" ? "tv" : "scores";
+      document.getElementById("tvView").style.display = state.view === "tv" ? "block" : "none";
+      document.getElementById("scoresView").classList.toggle("open", state.view === "scores");
+      document.getElementById("scoresToggleBtn").classList.toggle("active", state.view === "scores");
+      render();
+    }
+
+    function changeSport(sport) {
+      state.sport = sport;
+      state.selectedCompId = null;
+      renderScores();
+    }
+
     function toggleHubFilter(hubName) {
       state.hubFilter = state.hubFilter === hubName ? null : hubName;
       document.getElementById("hub-f1").classList.toggle("active", state.hubFilter === "F1");
@@ -609,19 +1076,211 @@
 
     function renderCategories() {
       const bar = document.getElementById("categoriesBar");
-      bar.innerHTML = CATEGORIES.map((cat) => {
-        const active = state.category === cat ? "active" : "";
-        return `<button class="cat-btn ${active}" type="button" onclick="selectCategory('${cat}')">${cat}</button>`;
+      const favActive = state.onlyFavs ? "active" : "";
+      const favBtnHtml = `
+        <button
+          class="fav-filter-btn ${favActive}"
+          type="button"
+          title="Favoris"
+          aria-label="Favoris"
+          onclick="toggleOnlyFavs()"
+        >★</button>
+      `;
+
+      const catsHtml = CATEGORIES.map((cat) => {
+        const active = !state.onlyFavs && state.category === cat ? "active" : "";
+        return `<button class="cat-btn ${active}" type="button" onclick="state.onlyFavs = false; selectCategory('${cat}')">${cat}</button>`;
       }).join("");
+
+      bar.innerHTML = favBtnHtml + catsHtml;
+    }
+
+    function renderCompIcon(comp) {
+      if (comp.type === "cup") {
+        return `<div class="comp-icon cup-badge" style="background:${comp.color}">${comp.badge}</div>`;
+      }
+      return `<div class="comp-icon">${comp.flag}</div>`;
+    }
+
+    function renderCalendarStrip() {
+      const days = ["DIM", "LUN", "MAR", "MER", "JEU", "VEN", "SAM"];
+      const now = new Date();
+      const strip = document.getElementById("calendarStrip");
+      const items = [];
+
+      for (let offset = -3; offset <= 3; offset++) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dow = offset === 0 ? "AUJ" : days[d.getDay()];
+        const active = state.selectedDateOffset === offset ? "active" : "";
+        items.push(`
+          <button class="cal-day ${active}" type="button" onclick="selectDateOffset(${offset})">
+            <span class="cal-dow">${dow}</span>
+            <span class="cal-date">${dd}.${mm}.</span>
+          </button>
+        `);
+      }
+      strip.innerHTML = items.join("");
+    }
+
+    function selectDateOffset(offset) {
+      state.selectedDateOffset = offset;
+      renderScores();
+    }
+
+    function openCompetition(compId) {
+      state.selectedCompId = compId;
+      state.compSubtab = "matches";
+      renderScores();
+    }
+
+    function backToCompetitions() {
+      state.selectedCompId = null;
+      renderScores();
+    }
+
+    function setCompSubtab(tab) {
+      state.compSubtab = tab;
+      renderScores();
+    }
+
+    function renderScores() {
+      renderCalendarStrip();
+      const container = document.getElementById("scoresContent");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      if (state.sport !== "football") {
+        const label = state.sport === "f1" ? "Formule 1" : "UFC / MMA";
+        container.innerHTML = `<div class="empty-msg">${label} — Calendrier & résultats prêts à être connectés.</div>`;
+        return;
+      }
+
+      if (state.selectedCompId) {
+        const comp = COMPETITIONS.find((c) => c.id === state.selectedCompId);
+        const matches = SAMPLE_MATCHES[comp.id] || [];
+
+        let bodyHtml = "";
+        if (state.compSubtab === "matches") {
+          bodyHtml = matches.length
+            ? matches.map((m) => {
+                const isLive = m.status === "LIVE";
+                return `
+                  <div class="match-row">
+                    <span class="match-status ${isLive ? "is-live" : ""}">${m.status}</span>
+                    <div class="match-teams">
+                      <span>${m.home}</span>
+                      <span>${m.away}</span>
+                    </div>
+                    <div class="match-scores">
+                      <span>${m.hScore}</span>
+                      <span>${m.aScore}</span>
+                    </div>
+                  </div>
+                `;
+              }).join("")
+            : `<div class="empty-msg">Aucun match programmé pour cette date.</div>`;
+        } else {
+          bodyHtml = `
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Équipe</th>
+                  <th class="num">J</th>
+                  <th class="num">G</th>
+                  <th class="num">N</th>
+                  <th class="num">P</th>
+                  <th class="num">DB</th>
+                  <th class="num">Pts</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${SAMPLE_STANDINGS.map((r) => `
+                  <tr>
+                    <td>${r.pos}</td>
+                    <td><strong>${r.team}</strong></td>
+                    <td class="num">${r.p}</td>
+                    <td class="num">${r.w}</td>
+                    <td class="num">${r.d}</td>
+                    <td class="num">${r.l}</td>
+                    <td class="num">${r.gd}</td>
+                    <td class="num pts-col">${r.pts}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="comp-detail">
+            <div class="comp-banner">
+              <div class="comp-left">
+                ${renderCompIcon(comp)}
+                <div>
+                  <div class="comp-title">${comp.name}</div>
+                  <div class="comp-sub">${comp.region}</div>
+                </div>
+              </div>
+              <button class="icon-btn" type="button" onclick="backToCompetitions()">← Compétitions</button>
+            </div>
+            <div class="subtabs">
+              <button class="subtab-btn ${state.compSubtab === "matches" ? "active" : ""}" type="button" onclick="setCompSubtab('matches')">Matchs</button>
+              <button class="subtab-btn ${state.compSubtab === "standings" ? "active" : ""}" type="button" onclick="setCompSubtab('standings')">Classement</button>
+            </div>
+            <div>${bodyHtml}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const filteredComps = COMPETITIONS.filter((c) => {
+        if (!query) return true;
+        const matchesList = SAMPLE_MATCHES[c.id] || [];
+        const hay = `${c.name} ${c.region} ${matchesList.map(m => m.home + " " + m.away).join(" ")}`.toLowerCase();
+        return hay.includes(query);
+      });
+
+      if (!filteredComps.length) {
+        container.innerHTML = `<div class="empty-msg">Aucune compétition trouvée.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="comp-list">
+          ${filteredComps.map((c) => {
+            const count = (SAMPLE_MATCHES[c.id] || []).length;
+            return `
+              <div class="comp-row" onclick="openCompetition('${c.id}')">
+                <div class="comp-left">
+                  ${renderCompIcon(c)}
+                  <div>
+                    <div class="comp-title">${c.name}</div>
+                    <div class="comp-sub">${c.region}</div>
+                  </div>
+                </div>
+                <span class="comp-count">${count}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
     }
 
     function render() {
+      if (state.view === "scores") {
+        renderScores();
+        return;
+      }
+
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const now = new Date();
       const listEl = document.getElementById("channelList");
 
       const filteredChannels = CHANNEL_META.filter((ch) => {
-        if (state.category !== "Tout" && ch.cat !== state.category) return false;
+        if (state.onlyFavs && !favorites.includes(ch.id)) return false;
+        if (!state.onlyFavs && state.category !== "Tout" && ch.cat !== state.category) return false;
 
         const progs = scheduleByChannel[ch.id] || [];
         const current = getCurrentProgram(progs, now);
@@ -649,9 +1308,16 @@
         const current = getCurrentProgram(progs, now);
         const isLive = now >= current.start && now < current.end;
         const isSelected = state.selectedChannelId === ch.id ? "selected" : "";
+        const isFav = favorites.includes(ch.id);
 
         return `
           <div class="channel-row ${isSelected}" onclick="openChannelDay('${ch.id}')">
+            <button
+              class="star-btn ${isFav ? "is-fav" : ""}"
+              type="button"
+              title="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}"
+              onclick="toggleFavorite(event, '${ch.id}')"
+            >${isFav ? "★" : "☆"}</button>
             <div class="channel-left">
               <div class="ch-badge" style="background:${ch.color}">${ch.short}</div>
               <span class="ch-name">${ch.name}</span>
