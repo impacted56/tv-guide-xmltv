@@ -204,4 +204,1243 @@
       color: #ffffff;
     }
 
-    /*
+    /* Panneau Paramètres & XMLTV */
+    .settings-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .settings-panel.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .settings-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .xmltv-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .xmltv-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .xmltv-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .xmltv-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .xmltv-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Cartes Compétitions F1 & UFC */
+    .hubs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 560px) {
+      .hubs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hub-card {
+      position: relative;
+      height: 114px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      background-color: #111827;
+      display: flex;
+      align-items: flex-end;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .hub-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.4s ease;
+    }
+
+    .hub-card.f1 .hub-bg {
+      background-image: linear-gradient(135deg, rgba(220, 38, 38, 0.38), rgba(15, 23, 42, 0.72)), url("./f1_background.png");
+    }
+
+    .hub-card.ufc .hub-bg {
+      background-image: linear-gradient(135deg, rgba(217, 119, 6, 0.38), rgba(15, 23, 42, 0.72)), url("./ufc_background.png");
+    }
+
+    .hub-card:hover .hub-bg {
+      transform: scale(1.05);
+    }
+
+    .hub-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .hub-card.active {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hub-overlay {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 13px 16px;
+      background: linear-gradient(to top, rgba(6, 8, 13, 0.94) 18%, rgba(6, 8, 13, 0.18));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .hub-kicker {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #bfdbfe;
+      margin-bottom: 3px;
+      white-space: nowrap;
+    }
+
+    .hub-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .hub-pill {
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .hub-card.active .hub-pill {
+      background: #3b82f6;
+      border-color: #3b82f6;
+    }
+
+    /* Barre de filtres */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      color: var(--fav);
+      font-size: 1.05rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .fav-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--fav);
+    }
+
+    .fav-btn.active {
+      background: var(--fav-soft);
+      border-color: var(--fav);
+    }
+
+    .cat-pill {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .cat-pill:hover {
+      color: var(--text-primary);
+      background: var(--surface-hover);
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Liste des chaînes */
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .channel-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      border-radius: 16px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .channel-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .channel-card.selected {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-glow);
+      background: var(--surface-hover);
+    }
+
+    .star-toggle {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .star-toggle:hover {
+      transform: scale(1.15);
+      color: var(--fav);
+    }
+
+    .star-toggle.is-fav {
+      color: var(--fav);
+    }
+
+    .channel-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 215px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .channel-identity {
+        width: 152px;
+      }
+    }
+
+    .ch-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .ch-meta {
+      min-width: 0;
+    }
+
+    .ch-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ch-cat-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Bloc programme en cours */
+    .program-now {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .program-top-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--live-soft);
+      color: var(--live);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--live);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .prog-hour {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .prog-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .program-bottom-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      max-width: 220px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--progress-bg);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+    }
+
+    .next-hint {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chevron {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    /* Panneau Programme de la journée */
+    .day-panel {
+      display: none;
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .day-panel.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .day-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .day-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .slot-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .slot-row.is-now {
+      background: var(--accent-soft);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .slot-row.is-past {
+      opacity: 0.52;
+    }
+
+    .slot-time {
+      width: 58px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .slot-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .slot-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .slot-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 36px 20px;
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px dashed var(--border-strong);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- En-tête -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark">TV</div>
+        <div>
+          <h1 class="brand-title">Guide TV</h1>
+          <div class="brand-sub" id="liveClock">Programmes en direct & soirée</div>
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="toggleSettings()">
+        <span>⚙️</span>
+        <span>Paramètres</span>
+      </button>
+    </header>
+
+    <!-- Panneau Paramètres (Thème + Source XMLTV) -->
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-row">
+        <div>
+          <div class="brand-font" style="font-weight: 700; font-size: 0.98rem;">Thème de l'interface</div>
+          <div style="font-size: 0.82rem; color: var(--text-secondary);">Basculer entre le mode sombre cinéma et le mode clair</div>
+        </div>
+        <button class="btn btn-primary" id="themeBtn" type="button" onclick="toggleTheme()">
+          ☀️ Passer en mode clair
+        </button>
+      </div>
+
+      <div class="xmltv-box">
+        <div>
+          <div class="brand-font" style="font-weight: 700; font-size: 0.98rem;">Source de programmes XMLTV</div>
+          <div style="font-size: 0.82rem; color: var(--text-secondary);">
+            Charge un fichier XMLTV (.xml) depuis une URL ou un fichier local (repli automatique sur la grille d'exemple si vide)
+          </div>
+        </div>
+
+        <div class="xmltv-form">
+          <input
+            class="xmltv-input"
+            id="xmltvUrlInput"
+            type="url"
+            placeholder="Ex: ./guide.xml ou https://exemple.com/xmltv.xml"
+          />
+          <button class="btn btn-primary" type="button" onclick="applyXmltvUrl()">Charger l'URL</button>
+          <label class="btn" for="xmltvFileInput">📁 Fichier .xml</label>
+          <input id="xmltvFileInput" type="file" accept=".xml,text/xml,application/xml" style="display:none;" onchange="handleXmltvFile(event)" />
+          <button class="btn" type="button" onclick="resetXmltvDefault()">Réinitialiser</button>
+        </div>
+
+        <div class="xmltv-meta">
+          <span id="xmltvStatus">Source active : Grille d'exemple intégrée</span>
+          <span id="xmltvStats">10 chaînes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recherche -->
+    <div class="top-controls">
+      <div class="search-box">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Rechercher un film, un Grand Prix F1, un combat UFC, une chaîne..."
+          oninput="render()"
+        />
+      </div>
+    </div>
+
+    <!-- Cartes Compétitions F1 & UFC -->
+    <section class="hubs">
+      <div class="hub-card f1" id="hub-f1" onclick="toggleHubFilter('F1')">
+        <div class="hub-bg"></div>
+        <div class="hub-overlay">
+          <div>
+            <span class="hub-kicker">Sports Auto</span>
+            <div class="hub-name">Formule 1</div>
+          </div>
+          <span class="hub-pill" id="pill-f1">Filtrer</span>
+        </div>
+      </div>
+
+      <div class="hub-card ufc" id="hub-ufc" onclick="toggleHubFilter('UFC')">
+        <div class="hub-bg"></div>
+        <div class="hub-overlay">
+          <div>
+            <span class="hub-kicker">MMA & Combat</span>
+            <div class="hub-name">UFC</div>
+          </div>
+          <span class="hub-pill" id="pill-ufc">Filtrer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtres Favoris + Catégories -->
+    <nav class="filter-bar" id="categoriesBar"></nav>
+
+    <!-- Grille des chaînes -->
+    <main class="channel-list" id="channelList"></main>
+
+    <!-- Programme détaillé d'une chaîne -->
+    <section class="day-panel" id="dayPanel">
+      <div class="day-header">
+        <div class="day-title-group">
+          <div class="ch-logo" id="dayLogo" style="background:#3b82f6;">TV</div>
+          <div>
+            <h2 class="day-title" id="dayTitle">Programme du jour</h2>
+            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="daySubtitle">Grille horaire complète</div>
+          </div>
+        </div>
+        <div class="day-actions">
+          <button class="btn" id="hidePastBtn" type="button" onclick="toggleHidePast()">
+            Masquer terminés
+          </button>
+          <button class="btn" type="button" onclick="closeDayPanel()">✕ Fermer</button>
+        </div>
+      </div>
+      <div class="slot-list" id="daySlots"></div>
+    </section>
+  </div>
+
+  <script>
+    const CATEGORIES = ["Tout", "Sport", "Généralistes", "Cinéma"];
+    const STORAGE_FAVS_KEY = "tv_fav_channels_v2";
+    const STORAGE_XMLTV_URL_KEY = "tv_xmltv_url_v1";
+    const STORAGE_THEME_KEY = "tv_theme_v1";
+
+    const DEFAULT_CHANNELS = [
+      { id: "tf1", name: "TF1", cat: "Généralistes", short: "TF1", gradient: "linear-gradient(135deg, #2563eb, #1d4ed8)" },
+      { id: "france2", name: "France 2", cat: "Généralistes", short: "F2", gradient: "linear-gradient(135deg, #ef4444, #b91c1c)" },
+      { id: "france3", name: "France 3", cat: "Généralistes", short: "F3", gradient: "linear-gradient(135deg, #0ea5e9, #0369a1)" },
+      { id: "m6", name: "M6", cat: "Généralistes", short: "M6", gradient: "linear-gradient(135deg, #f43f5e, #be123c)" },
+      { id: "canalplus", name: "Canal+", cat: "Cinéma", short: "C+", gradient: "linear-gradient(135deg, #334155, #0f172a)" },
+      { id: "cineplus", name: "Ciné+ Frisson", cat: "Cinéma", short: "C+F", gradient: "linear-gradient(135deg, #7c3aed, #4c1d95)" },
+      { id: "lequipe", name: "La chaîne L'Équipe", cat: "Sport", short: "21", gradient: "linear-gradient(135deg, #0284c7, #0c4a6e)" },
+      { id: "canalsport", name: "Canal+ Sport", cat: "Sport", short: "C+S", gradient: "linear-gradient(135deg, #059669, #064e3b)" },
+      { id: "bein1", name: "beIN SPORTS 1", cat: "Sport", short: "bIN", gradient: "linear-gradient(135deg, #6366f1, #312e81)" },
+      { id: "rmcsport1", name: "RMC Sport 1", cat: "Sport", short: "RMC", gradient: "linear-gradient(135deg, #ea580c, #7c2d12)" }
+    ];
+
+    function buildSampleSchedule(channels = DEFAULT_CHANNELS) {
+      const now = new Date();
+      const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() - 1, 0, 0);
+
+      const templates = {
+        tf1: [
+          { offsetMin: 0, durMin: 95, title: "Un Noël danois", cat: "Téléfilm" },
+          { offsetMin: 95, durMin: 90, title: "Une coach pour Noël", cat: "Téléfilm" },
+          { offsetMin: 185, durMin: 60, title: "Star Academy, la quotidienne", cat: "Divertissement" },
+          { offsetMin: 245, durMin: 40, title: "Ici tout commence", cat: "Série" },
+          { offsetMin: 285, durMin: 45, title: "Demain nous appartient", cat: "Série" },
+          { offsetMin: 360, durMin: 40, title: "Le 20H", cat: "Journal" }
+        ],
+        france2: [
+          { offsetMin: 15, durMin: 110, title: "Affaire conclue", cat: "Magazine" },
+          { offsetMin: 125, durMin: 75, title: "N'oubliez pas les paroles", cat: "Jeu" },
+          { offsetMin: 240, durMin: 40, title: "Journal 20h00", cat: "Journal" },
+          { offsetMin: 280, durMin: 115, title: "Soirée Fiction", cat: "Série" }
+        ],
+        france3: [
+          { offsetMin: 20, durMin: 85, title: "Slam — Le Grand Chelem", cat: "Jeu" },
+          { offsetMin: 105, durMin: 60, title: "ICI 19/20", cat: "Information" },
+          { offsetMin: 180, durMin: 120, title: "Téléfilm policier inédit", cat: "Cinéma" }
+        ],
+        m6: [
+          { offsetMin: 10, durMin: 90, title: "La roue de la fortune", cat: "Jeu" },
+          { offsetMin: 100, durMin: 75, title: "La meilleure boulangerie de France", cat: "Découverte" },
+          { offsetMin: 175, durMin: 45, title: "Le 19.45", cat: "Journal" },
+          { offsetMin: 220, durMin: 130, title: "Grand Film Prime Time", cat: "Cinéma" }
+        ],
+        canalplus: [
+          { offsetMin: 0, durMin: 125, title: "Dune : Deuxième Partie", cat: "Cinéma" },
+          { offsetMin: 125, durMin: 70, title: "En aparté", cat: "Culture" },
+          { offsetMin: 195, durMin: 120, title: "Avant-première Cinéma", cat: "Cinéma" }
+        ],
+        cineplus: [
+          { offsetMin: 25, durMin: 105, title: "Thriller Nocturne", cat: "Cinéma" },
+          { offsetMin: 130, durMin: 110, title: "Suspense Haute Tension", cat: "Cinéma" },
+          { offsetMin: 240, durMin: 120, title: "Classique du 7e Art", cat: "Cinéma" }
+        ],
+        lequipe: [
+          { offsetMin: 0, durMin: 120, title: "L'Équipe de Greg", cat: "Sport" },
+          { offsetMin: 120, durMin: 90, title: "F1 — Débrief & Analyses Grand Prix", cat: "F1" },
+          { offsetMin: 210, durMin: 120, title: "L'Équipe du Soir", cat: "Sport" }
+        ],
+        canalsport: [
+          { offsetMin: 15, durMin: 120, title: "F1 — Grand Prix : Qualifications", cat: "F1" },
+          { offsetMin: 135, durMin: 120, title: "UFC — Carte préliminaire & Pesée", cat: "UFC" },
+          { offsetMin: 255, durMin: 120, title: "Canal Sports Club", cat: "Sport" }
+        ],
+        bein1: [
+          { offsetMin: 20, durMin: 115, title: "Grand Format Multisport", cat: "Sport" },
+          { offsetMin: 135, durMin: 120, title: "Soirée Sport en Direct", cat: "Sport" },
+          { offsetMin: 255, durMin: 110, title: "L'Expresso du Soir", cat: "Sport" }
+        ],
+        rmcsport1: [
+          { offsetMin: 10, durMin: 130, title: "UFC — Main Event & Carte Principale", cat: "UFC" },
+          { offsetMin: 140, durMin: 90, title: "RMC MMA Show", cat: "UFC" },
+          { offsetMin: 230, durMin: 120, title: "Les Grands Combats", cat: "Sport" }
+        ]
+      };
+
+      const schedule = {};
+      for (const ch of channels) {
+        const list = templates[ch.id] || [
+          { offsetMin: 0, durMin: 120, title: "Programme du moment", cat: ch.cat }
+        ];
+        schedule[ch.id] = list.map((item) => {
+          const start = new Date(base.getTime() + item.offsetMin * 60000);
+          const end = new Date(start.getTime() + item.durMin * 60000);
+          return { ...item, start, end };
+        });
+      }
+      return schedule;
+    }
+
+    let channelsData = [...DEFAULT_CHANNELS];
+    let scheduleByChannel = buildSampleSchedule(channelsData);
+    let favorites = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY) || "[]");
+
+    let state = {
+      category: "Tout",
+      onlyFavs: false,
+      hubFilter: null,
+      selectedChannelId: null,
+      hidePast: false
+    };
+
+    function pickGradient(index) {
+      const palettes = [
+        "linear-gradient(135deg, #2563eb, #1d4ed8)",
+        "linear-gradient(135deg, #059669, #047857)",
+        "linear-gradient(135deg, #7c3aed, #5b21b6)",
+        "linear-gradient(135deg, #db2777, #9d174d)",
+        "linear-gradient(135deg, #0284c7, #0369a1)",
+        "linear-gradient(135deg, #d97706, #92400e)"
+      ];
+      return palettes[index % palettes.length];
+    }
+
+    function inferCategory(name, rawCat = "") {
+      const text = `${name} ${rawCat}`.toLowerCase();
+      if (text.includes("sport") || text.includes("foot") || text.includes("f1") || text.includes("ufc") || text.includes("équipe") || text.includes("bein") || text.includes("rmc")) {
+        return "Sport";
+      }
+      if (text.includes("ciné") || text.includes("cine") || text.includes("film") || text.includes("canal+")) {
+        return "Cinéma";
+      }
+      return "Généralistes";
+    }
+
+    function parseXmltvDate(str) {
+      if (!str) return null;
+      const match = str.trim().match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?\s*([+-]\d{4}|Z)?$/);
+      if (!match) return null;
+      const [, y, m, d, H, M, S = "00", tz] = match;
+      if (tz === "Z") {
+        return new Date(Date.UTC(+y, +m - 1, +d, +H, +M, +S));
+      }
+      if (tz && /^[+-]\d{4}$/.test(tz)) {
+        const sign = tz[0] === "-" ? -1 : 1;
+        const offMin = sign * (parseInt(tz.slice(1, 3), 10) * 60 + parseInt(tz.slice(3, 5), 10));
+        const utcMs = Date.UTC(+y, +m - 1, +d, +H, +M, +S) - offMin * 60000;
+        return new Date(utcMs);
+      }
+      return new Date(+y, +m - 1, +d, +H, +M, +S);
+    }
+
+    function parseXmltvText(xmlText, sourceLabel = "XMLTV") {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, "application/xml");
+      if (doc.querySelector("parsererror")) {
+        throw new Error("Fichier XMLTV invalide");
+      }
+
+      const chNodes = Array.from(doc.querySelectorAll("channel"));
+      const progNodes = Array.from(doc.querySelectorAll("programme"));
+      if (!chNodes.length && !progNodes.length) {
+        throw new Error("Aucune chaîne ou programme trouvé dans le XMLTV");
+      }
+
+      const parsedChannels = chNodes.map((node, idx) => {
+        const id = node.getAttribute("id") || `ch_${idx}`;
+        const displayName = node.querySelector("display-name")?.textContent?.trim() || id;
+        const short = displayName.replace(/[^A-Za-z0-9+]/g, "").slice(0, 3).toUpperCase() || "TV";
+        return {
+          id,
+          name: displayName,
+          cat: inferCategory(displayName),
+          short,
+          gradient: pickGradient(idx)
+        };
+      });
+
+      const knownIds = new Set(parsedChannels.map((c) => c.id));
+      const newSchedule = {};
+      for (const ch of parsedChannels) newSchedule[ch.id] = [];
+
+      for (const pNode of progNodes) {
+        const chId = pNode.getAttribute("channel");
+        if (!chId) continue;
+        if (!knownIds.has(chId)) {
+          knownIds.add(chId);
+          const idx = parsedChannels.length;
+          parsedChannels.push({
+            id: chId,
+            name: chId,
+            cat: inferCategory(chId),
+            short: chId.slice(0, 3).toUpperCase(),
+            gradient: pickGradient(idx)
+          });
+          newSchedule[chId] = [];
+        }
+
+        const start = parseXmltvDate(pNode.getAttribute("start"));
+        const stop = parseXmltvDate(pNode.getAttribute("stop"));
+        if (!start) continue;
+        const end = stop || new Date(start.getTime() + 60 * 60000);
+        const durMin = Math.max(5, Math.round((end - start) / 60000));
+        const title = pNode.querySelector("title")?.textContent?.trim() || "Programme";
+        const cat = pNode.querySelector("category")?.textContent?.trim() || "Programme";
+
+        newSchedule[chId].push({ title, cat, start, end, durMin });
+      }
+
+      for (const key of Object.keys(newSchedule)) {
+        newSchedule[key].sort((a, b) => a.start - b.start);
+      }
+
+      channelsData = parsedChannels;
+      scheduleByChannel = newSchedule;
+      state.selectedChannelId = null;
+      document.getElementById("dayPanel").classList.remove("open");
+
+      document.getElementById("xmltvStatus").textContent = `Source active : ${sourceLabel}`;
+      document.getElementById("xmltvStats").textContent = `${channelsData.length} chaînes · ${progNodes.length} programmes`;
+      render();
+    }
+
+    async function loadXmltvFromUrl(url) {
+      if (!url) return;
+      document.getElementById("xmltvStatus").textContent = `Chargement de ${url}...`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        parseXmltvText(text, url);
+      } catch (err) {
+        document.getElementById("xmltvStatus").textContent = `Repli exemple (${err.message})`;
+        document.getElementById("xmltvStats").textContent = `${channelsData.length} chaînes`;
+        render();
+      }
+    }
+
+    function applyXmltvUrl() {
+      const url = document.getElementById("xmltvUrlInput").value.trim();
+      if (!url) {
+        resetXmltvDefault();
+        return;
+      }
+      localStorage.setItem(STORAGE_XMLTV_URL_KEY, url);
+      loadXmltvFromUrl(url);
+    }
+
+    function handleXmltvFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          parseXmltvText(String(reader.result || ""), file.name);
+        } catch (err) {
+          document.getElementById("xmltvStatus").textContent = `Erreur : ${err.message}`;
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetXmltvDefault() {
+      localStorage.removeItem(STORAGE_XMLTV_URL_KEY);
+      document.getElementById("xmltvUrlInput").value = "";
+      channelsData = [...DEFAULT_CHANNELS];
+      scheduleByChannel = buildSampleSchedule(channelsData);
+      state.selectedChannelId = null;
+      document.getElementById("dayPanel").classList.remove("open");
+      document.getElementById("xmltvStatus").textContent = "Source active : Grille d'exemple intégrée";
+      document.getElementById("xmltvStats").textContent = `${channelsData.length} chaînes`;
+      render();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const opts = { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" };
+      const formatted = now.toLocaleDateString("fr-FR", opts);
+      document.getElementById("liveClock").textContent =
+        formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    }
+
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(favorites));
+    }
+
+    function toggleFavorite(event, channelId) {
+      event.stopPropagation();
+      if (favorites.includes(channelId)) {
+        favorites = favorites.filter((id) => id !== channelId);
+      } else {
+        favorites.push(channelId);
+      }
+      saveFavorites();
+      render();
+    }
+
+    function toggleOnlyFavs() {
+      state.onlyFavs = !state.onlyFavs;
+      renderCategories();
+      render();
+    }
+
+    function formatHM(date) {
+      const h = String(date.getHours()).padStart(2, "0");
+      const m = String(date.getMinutes()).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function getCurrentAndNext(progs, now = new Date()) {
+      if (!progs || !progs.length) {
+        const fallback = { title: "Programme indisponible", cat: "", start: now, end: now, durMin: 60 };
+        return { current: fallback, next: null, isLive: false };
+      }
+      const liveIdx = progs.findIndex((p) => now >= p.start && now < p.end);
+      if (liveIdx !== -1) {
+        return {
+          current: progs[liveIdx],
+          next: progs[liveIdx + 1] || null,
+          isLive: true
+        };
+      }
+      const nextIdx = progs.findIndex((p) => now < p.start);
+      if (nextIdx !== -1) {
+        return {
+          current: progs[nextIdx],
+          next: progs[nextIdx + 1] || null,
+          isLive: false
+        };
+      }
+      return {
+        current: progs[progs.length - 1],
+        next: null,
+        isLive: false
+      };
+    }
+
+    function getProgressPercent(prog, now = new Date()) {
+      if (now < prog.start) return 0;
+      if (now >= prog.end) return 100;
+      const total = prog.end - prog.start;
+      const elapsed = now - prog.start;
+      return Math.min(100, Math.max(4, Math.round((elapsed / total) * 100)));
+    }
+
+    function toggleSettings() {
+      document.getElementById("settingsPanel").classList.toggle("open");
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(STORAGE_THEME_KEY, theme);
+      document.getElementById("themeBtn").textContent =
+        theme === "light" ? "🌙 Passer en mode sombre" : "☀️ Passer en mode clair";
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    function toggleHubFilter(hubName) {
+      state.hubFilter = state.hubFilter === hubName ? null : hubName;
+      const f1Active = state.hubFilter === "F1";
+      const ufcActive = state.hubFilter === "UFC";
+      document.getElementById("hub-f1").classList.toggle("active", f1Active);
+      document.getElementById("hub-ufc").classList.toggle("active", ufcActive);
+      document.getElementById("pill-f1").textContent = f1Active ? "Actif ✓" : "Filtrer";
+      document.getElementById("pill-ufc").textContent = ufcActive ? "Actif ✓" : "Filtrer";
+      render();
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      renderCategories();
+      render();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoriesBar");
+      const favActive = state.onlyFavs ? "active" : "";
+      const favBtnHtml = `
+        <button
+          class="fav-btn ${favActive}"
+          type="button"
+          title="Chaînes favorites"
+          aria-label="Chaînes favorites"
+          onclick="toggleOnlyFavs()"
+        >★</button>
+      `;
+
+      const catsHtml = CATEGORIES.map((cat) => {
+        const active = !state.onlyFavs && state.category === cat ? "active" : "";
+        return `<button class="cat-pill ${active}" type="button" onclick="state.onlyFavs = false; selectCategory('${cat}')">${cat}</button>`;
+      }).join("");
+
+      bar.innerHTML = favBtnHtml + catsHtml;
+    }
+
+    function render() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const now = new Date();
+      const listEl = document.getElementById("channelList");
+
+      const filteredChannels = channelsData.filter((ch) => {
+        if (state.onlyFavs && !favorites.includes(ch.id)) return false;
+        if (!state.onlyFavs && state.category !== "Tout" && ch.cat !== state.category) return false;
+
+        const progs = scheduleByChannel[ch.id] || [];
+        const { current } = getCurrentAndNext(progs, now);
+
+        if (state.hubFilter) {
+          const haystackHub = `${ch.name} ${current.title} ${current.cat} ${progs.map(p => p.title + " " + p.cat).join(" ")}`.toLowerCase();
+          if (!haystackHub.includes(state.hubFilter.toLowerCase())) return false;
+        }
+
+        if (query) {
+          const haystackQuery = `${ch.name} ${ch.cat} ${current.title} ${progs.map(p => p.title).join(" ")}`.toLowerCase();
+          if (!haystackQuery.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      if (filteredChannels.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Aucune chaîne ou émission ne correspond à ce filtre.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredChannels.map((ch) => {
+        const progs = scheduleByChannel[ch.id] || [];
+        const { current, next, isLive } = getCurrentAndNext(progs, now);
+        const pct = isLive ? getProgressPercent(current, now) : 0;
+        const isSelected = state.selectedChannelId === ch.id ? "selected" : "";
+        const isFav = favorites.includes(ch.id);
+
+        return `
+          <article class="channel-card ${isSelected}" onclick="openChannelDay('${ch.id}')">
+            <button
+              class="star-toggle ${isFav ? "is-fav" : ""}"
+              type="button"
+              title="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}"
+              onclick="toggleFavorite(event, '${ch.id}')"
+            >${isFav ? "★" : "☆"}</button>
+
+            <div class="channel-identity">
+              <div class="ch-logo" style="background:${ch.gradient}">${ch.short}</div>
+              <div class="ch-meta">
+                <div class="ch-name">${ch.name}</div>
+                <div class="ch-cat-label">${ch.cat}</div>
+              </div>
+            </div>
+
+            <div class="program-now">
+              <div class="program-top-line">
+                ${isLive
+                  ? `<span class="live-pill"><span class="live-dot"></span>Direct</span>`
+                  : `<span class="prog-hour">${formatHM(current.start)}</span>`}
+                <span class="prog-title">${current.title}</span>
+              </div>
+              <div class="program-bottom-line">
+                ${isLive ? `
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${pct}%"></div>
+                  </div>
+                ` : ""}
+                <span class="next-hint">
+                  ${next ? `À suivre ${formatHM(next.start)} · ${next.title}` : `Fin à ${formatHM(current.end)}`}
+                </span>
+              </div>
+            </div>
+
+            <span class="chevron">›</span>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openChannelDay(channelId) {
+      state.selectedChannelId = channelId;
+      render();
+      renderDayPanel();
+      const panel = document.getElementById("dayPanel");
+      panel.classList.add("open");
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeDayPanel() {
+      state.selectedChannelId = null;
+      render();
+      document.getElementById("dayPanel").classList.remove("open");
+    }
+
+    function toggleHidePast() {
+      state.hidePast = !state.hidePast;
+      document.getElementById("hidePastBtn").textContent = state.hidePast
+        ? "Afficher terminés"
+        : "Masquer terminés";
+      renderDayPanel();
+    }
+
+    function renderDayPanel() {
+      const ch = channelsData.find((c) => c.id === state.selectedChannelId);
+      if (!ch) return;
+
+      const now = new Date();
+      const logoEl = document.getElementById("dayLogo");
+      logoEl.textContent = ch.short;
+      logoEl.style.background = ch.gradient;
+      document.getElementById("dayTitle").textContent = ch.name;
+      document.getElementById("daySubtitle").textContent = `${ch.cat} · Grille horaire du jour`;
+
+      let slots = scheduleByChannel[ch.id] || [];
+      if (state.hidePast) {
+        slots = slots.filter((s) => s.end > now);
+      }
+
+      const slotsEl = document.getElementById("daySlots");
+      if (slots.length === 0) {
+        slotsEl.innerHTML = `<div class="empty-state">Aucune émission restante à afficher.</div>`;
+        return;
+      }
+
+      slotsEl.innerHTML = slots.map((s) => {
+        const isNow = now >= s.start && now < s.end;
+        const isPast = now >= s.end;
+        const cls = isNow ? "slot-row is-now" : isPast ? "slot-row is-past" : "slot-row";
+
+        return `
+          <div class="${cls}">
+            <div class="slot-time">${formatHM(s.start)}</div>
+            <div class="slot-body">
+              <div class="slot-title">${s.title}</div>
+              <div class="slot-sub">${s.cat} · ${formatHM(s.start)} – ${formatHM(s.end)} (${s.durMin} min)</div>
+            </div>
+            ${isNow ? `<span class="live-pill"><span class="live-dot"></span>En cours</span>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Initialisation
+    const savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || "dark";
+    applyTheme(savedTheme);
+
+    const savedXmltvUrl = localStorage.getItem(STORAGE_XMLTV_URL_KEY) || "";
+    if (savedXmltvUrl) {
+      document.getElementById("xmltvUrlInput").value = savedXmltvUrl;
+      loadXmltvFromUrl(savedXmltvUrl);
+    }
+
+    updateClock();
+    setInterval(updateClock, 30000);
+    setInterval(render, 60000);
+    renderCategories();
+    render();
+  </script>
+</body>
+</html>
