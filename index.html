@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guide TV — Programme & Direct</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#090b10" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -56,7 +59,7 @@
       --shadow-glow: 0 0 0 1.5px rgba(29, 78, 216, 0.4), 0 10px 25px rgba(29, 78, 216, 0.14);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-font-smoothing: antialiased;
     }
@@ -1086,16 +1089,15 @@
         const start = parseXmltvDate(pNode.getAttribute("start"));
         const stop = parseXmltvDate(pNode.getAttribute("stop"));
         if (!start) continue;
-        const end = stop || new Date(start.getTime() + 60 * 60000);
-        const durMin = Math.max(5, Math.round((end - start) / 60000));
+        const end = stop && stop > start ? stop : new Date(start.getTime() + 60 * 60000);
         const title = pNode.querySelector("title")?.textContent?.trim() || "Programme";
-        const cat = pNode.querySelector("category")?.textContent?.trim() || "Programme";
+        const cat = pNode.querySelector("category")?.textContent?.trim() || inferCategory(title);
 
-        newSchedule[chId].push({ title, cat, start, end, durMin });
+        newSchedule[chId].push({ start, end, title, cat });
       }
 
-      for (const key of Object.keys(newSchedule)) {
-        newSchedule[key].sort((a, b) => a.start - b.start);
+      for (const chId of Object.keys(newSchedule)) {
+        newSchedule[chId].sort((a, b) => a.start - b.start);
       }
 
       channelsData = parsedChannels;
@@ -1103,34 +1105,40 @@
       state.selectedChannelId = null;
       document.getElementById("dayPanel").classList.remove("open");
 
+      const totalProgs = Object.values(newSchedule).reduce((acc, arr) => acc + arr.length, 0);
       document.getElementById("xmltvStatus").textContent = `Source active : ${sourceLabel}`;
-      document.getElementById("xmltvStats").textContent = `${channelsData.length} chaînes · ${progNodes.length} programmes`;
+      document.getElementById("xmltvStats").textContent = `${channelsData.length} chaînes · ${totalProgs} programmes`;
       render();
     }
 
-    async function loadXmltvFromUrl(url) {
-      if (!url) return;
-      document.getElementById("xmltvStatus").textContent = `Chargement de ${url}...`;
+    async function loadXmltvFromUrl(url, saveToStorage = true) {
+      const statusEl = document.getElementById("xmltvStatus");
+      statusEl.textContent = `Chargement de ${url}...`;
       try {
-        const res = await fetch(url);
+        const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
         parseXmltvText(text, url);
+        if (saveToStorage) {
+          localStorage.setItem(STORAGE_XMLTV_URL_KEY, url);
+        }
       } catch (err) {
-        document.getElementById("xmltvStatus").textContent = `Repli exemple (${err.message})`;
+        statusEl.textContent = `Échec du chargement (${err.message}). Repli sur la grille d'exemple.`;
+        channelsData = [...DEFAULT_CHANNELS];
+        scheduleByChannel = buildSampleSchedule(channelsData);
         document.getElementById("xmltvStats").textContent = `${channelsData.length} chaînes`;
         render();
       }
     }
 
     function applyXmltvUrl() {
-      const url = document.getElementById("xmltvUrlInput").value.trim();
+      const input = document.getElementById("xmltvUrlInput");
+      const url = input.value.trim();
       if (!url) {
         resetXmltvDefault();
         return;
       }
-      localStorage.setItem(STORAGE_XMLTV_URL_KEY, url);
-      loadXmltvFromUrl(url);
+      loadXmltvFromUrl(url, true);
     }
 
     function handleXmltvFile(event) {
@@ -1139,12 +1147,15 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          parseXmltvText(String(reader.result || ""), file.name);
+          localStorage.removeItem(STORAGE_XMLTV_URL_KEY);
+          document.getElementById("xmltvUrlInput").value = "";
+          parseXmltvText(String(reader.result || ""), `Fichier local (${file.name})`);
         } catch (err) {
-          document.getElementById("xmltvStatus").textContent = `Erreur : ${err.message}`;
+          document.getElementById("xmltvStatus").textContent = `Erreur fichier : ${err.message}`;
         }
       };
       reader.readAsText(file);
+      event.target.value = "";
     }
 
     function resetXmltvDefault() {
@@ -1152,19 +1163,43 @@
       document.getElementById("xmltvUrlInput").value = "";
       channelsData = [...DEFAULT_CHANNELS];
       scheduleByChannel = buildSampleSchedule(channelsData);
-      state.selectedChannelId = null;
-      document.getElementById("dayPanel").classList.remove("open");
       document.getElementById("xmltvStatus").textContent = "Source active : Grille d'exemple intégrée";
       document.getElementById("xmltvStats").textContent = `${channelsData.length} chaînes`;
+      state.selectedChannelId = null;
+      document.getElementById("dayPanel").classList.remove("open");
       render();
+    }
+
+    function applyTheme(theme) {
+      const normalized = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", normalized);
+      localStorage.setItem(STORAGE_THEME_KEY, normalized);
+
+      const btn = document.getElementById("themeBtn");
+      if (btn) {
+        btn.textContent = normalized === "dark"
+          ? "☀️ Passer en mode clair"
+          : "🌙 Passer en mode sombre";
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    function toggleSettings() {
+      document.getElementById("settingsPanel").classList.toggle("open");
+    }
+
+    function formatTime(date) {
+      return date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
     }
 
     function updateClock() {
       const now = new Date();
-      const opts = { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" };
-      const formatted = now.toLocaleDateString("fr-FR", opts);
-      document.getElementById("liveClock").textContent =
-        formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      const dateStr = now.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "short" });
+      document.getElementById("liveClock").textContent = `${dateStr} · ${formatTime(now)}`;
     }
 
     function saveFavorites() {
@@ -1182,200 +1217,197 @@
       render();
     }
 
-    function toggleOnlyFavs() {
-      state.onlyFavs = !state.onlyFavs;
-      renderCategories();
-      render();
+    function getChannelSchedule(channelId, now = new Date()) {
+      const list = scheduleByChannel[channelId];
+      if (list && list.length) return list;
+      const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() - 1, 0, 0);
+      return [0, 90, 180, 270].map((offset, i) => ({
+        title: `Programme ${i + 1}`,
+        cat: "Direct",
+        start: new Date(base.getTime() + offset * 60000),
+        end: new Date(base.getTime() + (offset + 90) * 60000)
+      }));
     }
 
-    function formatHM(date) {
-      const h = String(date.getHours()).padStart(2, "0");
-      const m = String(date.getMinutes()).padStart(2, "0");
-      return `${h}:${m}`;
-    }
+    function getCurrentAndNext(slots, now = new Date()) {
+      let current = slots.find((s) => now >= s.start && now < s.end);
+      let next = null;
 
-    function getCurrentAndNext(progs, now = new Date()) {
-      if (!progs || !progs.length) {
-        const fallback = { title: "Programme indisponible", cat: "", start: now, end: now, durMin: 60 };
-        return { current: fallback, next: null, isLive: false };
+      if (current) {
+        const idx = slots.indexOf(current);
+        next = slots[idx + 1] || null;
+      } else {
+        next = slots.find((s) => s.start > now) || null;
+        current = next || slots[slots.length - 1];
       }
-      const liveIdx = progs.findIndex((p) => now >= p.start && now < p.end);
-      if (liveIdx !== -1) {
-        return {
-          current: progs[liveIdx],
-          next: progs[liveIdx + 1] || null,
-          isLive: true
-        };
+
+      const total = Math.max(1, current.end - current.start);
+      const elapsed = Math.min(total, Math.max(0, now - current.start));
+      const pct = now >= current.start && now < current.end
+        ? Math.round((elapsed / total) * 100)
+        : 0;
+
+      return { current, next, pct, isLive: now >= current.start && now < current.end };
+    }
+
+    function matchesHub(channel, slots, hub) {
+      if (!hub) return true;
+      const q = hub.toLowerCase();
+      if (channel.name.toLowerCase().includes(q)) return true;
+      return slots.some((s) =>
+        s.title.toLowerCase().includes(q) || (s.cat && s.cat.toLowerCase().includes(q))
+      );
+    }
+
+    function toggleHubFilter(hub) {
+      state.hubFilter = state.hubFilter === hub ? null : hub;
+      if (state.hubFilter) {
+        state.category = "Tout";
+        state.onlyFavs = false;
       }
-      const nextIdx = progs.findIndex((p) => now < p.start);
-      if (nextIdx !== -1) {
-        return {
-          current: progs[nextIdx],
-          next: progs[nextIdx + 1] || null,
-          isLive: false
-        };
-      }
-      return {
-        current: progs[progs.length - 1],
-        next: null,
-        isLive: false
-      };
-    }
-
-    function getProgressPercent(prog, now = new Date()) {
-      if (now < prog.start) return 0;
-      if (now >= prog.end) return 100;
-      const total = prog.end - prog.start;
-      const elapsed = now - prog.start;
-      return Math.min(100, Math.max(4, Math.round((elapsed / total) * 100)));
-    }
-
-    function toggleSettings() {
-      document.getElementById("settingsPanel").classList.toggle("open");
-    }
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem(STORAGE_THEME_KEY, theme);
-      document.getElementById("themeBtn").textContent =
-        theme === "light" ? "🌙 Passer en mode sombre" : "☀️ Passer en mode clair";
-    }
-
-    function toggleTheme() {
-      const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      applyTheme(current === "dark" ? "light" : "dark");
-    }
-
-    function toggleHubFilter(hubName) {
-      state.hubFilter = state.hubFilter === hubName ? null : hubName;
-      const f1Active = state.hubFilter === "F1";
-      const ufcActive = state.hubFilter === "UFC";
-      document.getElementById("hub-f1").classList.toggle("active", f1Active);
-      document.getElementById("hub-ufc").classList.toggle("active", ufcActive);
-      document.getElementById("pill-f1").textContent = f1Active ? "Actif ✓" : "Filtrer";
-      document.getElementById("pill-ufc").textContent = ufcActive ? "Actif ✓" : "Filtrer";
-      render();
-    }
-
-    function selectCategory(cat) {
-      state.category = cat;
-      renderCategories();
       render();
     }
 
     function renderCategories() {
       const bar = document.getElementById("categoriesBar");
-      const favActive = state.onlyFavs ? "active" : "";
-      const favBtnHtml = `
-        <button
-          class="fav-btn ${favActive}"
-          type="button"
-          title="Chaînes favorites"
-          aria-label="Chaînes favorites"
-          onclick="toggleOnlyFavs()"
-        >★</button>
-      `;
+      bar.innerHTML = "";
 
-      const catsHtml = CATEGORIES.map((cat) => {
-        const active = !state.onlyFavs && state.category === cat ? "active" : "";
-        return `<button class="cat-pill ${active}" type="button" onclick="state.onlyFavs = false; selectCategory('${cat}')">${cat}</button>`;
-      }).join("");
+      const favBtn = document.createElement("button");
+      favBtn.type = "button";
+      favBtn.className = `fav-btn ${state.onlyFavs ? "active" : ""}`;
+      favBtn.title = "Chaînes favorites";
+      favBtn.textContent = state.onlyFavs ? "★" : "☆";
+      favBtn.onclick = () => {
+        state.onlyFavs = !state.onlyFavs;
+        if (state.onlyFavs) state.hubFilter = null;
+        render();
+      };
+      bar.appendChild(favBtn);
 
-      bar.innerHTML = favBtnHtml + catsHtml;
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-pill ${!state.onlyFavs && !state.hubFilter && state.category === cat ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          state.onlyFavs = false;
+          state.hubFilter = null;
+          state.category = cat;
+          render();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderHubs() {
+      const f1Card = document.getElementById("hub-f1");
+      const ufcCard = document.getElementById("hub-ufc");
+      const f1Pill = document.getElementById("pill-f1");
+      const ufcPill = document.getElementById("pill-ufc");
+
+      f1Card.classList.toggle("active", state.hubFilter === "F1");
+      ufcCard.classList.toggle("active", state.hubFilter === "UFC");
+      f1Pill.textContent = state.hubFilter === "F1" ? "Actif ✕" : "Filtrer";
+      ufcPill.textContent = state.hubFilter === "UFC" ? "Actif ✕" : "Filtrer";
     }
 
     function render() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      updateClock();
+      renderHubs();
+      renderCategories();
+
       const now = new Date();
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const listEl = document.getElementById("channelList");
+      listEl.innerHTML = "";
 
-      const filteredChannels = channelsData.filter((ch) => {
+      const filtered = channelsData.filter((ch) => {
+        const slots = getChannelSchedule(ch.id, now);
         if (state.onlyFavs && !favorites.includes(ch.id)) return false;
-        if (!state.onlyFavs && state.category !== "Tout" && ch.cat !== state.category) return false;
-
-        const progs = scheduleByChannel[ch.id] || [];
-        const { current } = getCurrentAndNext(progs, now);
-
-        if (state.hubFilter) {
-          const haystackHub = `${ch.name} ${current.title} ${current.cat} ${progs.map(p => p.title + " " + p.cat).join(" ")}`.toLowerCase();
-          if (!haystackHub.includes(state.hubFilter.toLowerCase())) return false;
+        if (state.hubFilter && !matchesHub(ch, slots, state.hubFilter)) return false;
+        if (!state.onlyFavs && !state.hubFilter && state.category !== "Tout" && ch.cat !== state.category) {
+          return false;
         }
-
         if (query) {
-          const haystackQuery = `${ch.name} ${ch.cat} ${current.title} ${progs.map(p => p.title).join(" ")}`.toLowerCase();
-          if (!haystackQuery.includes(query)) return false;
+          const matchCh = ch.name.toLowerCase().includes(query) || ch.cat.toLowerCase().includes(query);
+          const matchProg = slots.some((s) =>
+            s.title.toLowerCase().includes(query) || (s.cat && s.cat.toLowerCase().includes(query))
+          );
+          if (!matchCh && !matchProg) return false;
         }
-
         return true;
       });
 
-      if (filteredChannels.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">Aucune chaîne ou émission ne correspond à ce filtre.</div>`;
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">Aucune chaîne ou programme ne correspond à ce filtre.</div>`;
         return;
       }
 
-      listEl.innerHTML = filteredChannels.map((ch) => {
-        const progs = scheduleByChannel[ch.id] || [];
-        const { current, next, isLive } = getCurrentAndNext(progs, now);
-        const pct = isLive ? getProgressPercent(current, now) : 0;
-        const isSelected = state.selectedChannelId === ch.id ? "selected" : "";
+      filtered.forEach((ch) => {
+        const slots = getChannelSchedule(ch.id, now);
+        const { current, next, pct, isLive } = getCurrentAndNext(slots, now);
         const isFav = favorites.includes(ch.id);
+        const isSelected = state.selectedChannelId === ch.id;
 
-        return `
-          <article class="channel-card ${isSelected}" onclick="openChannelDay('${ch.id}')">
-            <button
-              class="star-toggle ${isFav ? "is-fav" : ""}"
-              type="button"
-              title="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}"
-              onclick="toggleFavorite(event, '${ch.id}')"
-            >${isFav ? "★" : "☆"}</button>
+        const card = document.createElement("article");
+        card.className = `channel-card ${isSelected ? "selected" : ""}`;
+        card.onclick = () => openDayPanel(ch.id);
 
-            <div class="channel-identity">
-              <div class="ch-logo" style="background:${ch.gradient}">${ch.short}</div>
-              <div class="ch-meta">
-                <div class="ch-name">${ch.name}</div>
-                <div class="ch-cat-label">${ch.cat}</div>
-              </div>
+        card.innerHTML = `
+          <button
+            type="button"
+            class="star-toggle ${isFav ? "is-fav" : ""}"
+            title="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}"
+            aria-label="Favori"
+          >${isFav ? "★" : "☆"}</button>
+
+          <div class="channel-identity">
+            <div class="ch-logo" style="background:${ch.gradient};">${ch.short}</div>
+            <div class="ch-meta">
+              <div class="ch-name">${ch.name}</div>
+              <div class="ch-cat-label">${ch.cat}</div>
             </div>
+          </div>
 
-            <div class="program-now">
-              <div class="program-top-line">
-                ${isLive
-                  ? `<span class="live-pill"><span class="live-dot"></span>Direct</span>`
-                  : `<span class="prog-hour">${formatHM(current.start)}</span>`}
-                <span class="prog-title">${current.title}</span>
-              </div>
-              <div class="program-bottom-line">
-                ${isLive ? `
-                  <div class="progress-track">
-                    <div class="progress-fill" style="width:${pct}%"></div>
-                  </div>
-                ` : ""}
-                <span class="next-hint">
-                  ${next ? `À suivre ${formatHM(next.start)} · ${next.title}` : `Fin à ${formatHM(current.end)}`}
-                </span>
-              </div>
+          <div class="program-now">
+            <div class="program-top-line">
+              ${isLive ? `<span class="live-pill"><span class="live-dot"></span>Direct</span>` : ""}
+              <span class="prog-hour">${formatTime(current.start)}</span>
+              <span class="prog-title" title="${current.title}">${current.title}</span>
             </div>
+            <div class="program-bottom-line">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%;"></div>
+              </div>
+              <span class="next-hint">${next ? `Ensuite ${formatTime(next.start)} · ${next.title}` : "Fin de grille"}</span>
+            </div>
+          </div>
 
-            <span class="chevron">›</span>
-          </article>
+          <span class="chevron">›</span>
         `;
-      }).join("");
+
+        card.querySelector(".star-toggle").onclick = (e) => toggleFavorite(e, ch.id);
+        listEl.appendChild(card);
+      });
+
+      if (state.selectedChannelId) {
+        renderDaySlots(state.selectedChannelId, now);
+      }
     }
 
-    function openChannelDay(channelId) {
+    function openDayPanel(channelId) {
       state.selectedChannelId = channelId;
-      render();
-      renderDayPanel();
       const panel = document.getElementById("dayPanel");
       panel.classList.add("open");
+      render();
+      renderDaySlots(channelId, new Date());
       panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function closeDayPanel() {
       state.selectedChannelId = null;
-      render();
       document.getElementById("dayPanel").classList.remove("open");
+      render();
     }
 
     function toggleHidePast() {
@@ -1383,70 +1415,69 @@
       document.getElementById("hidePastBtn").textContent = state.hidePast
         ? "Afficher terminés"
         : "Masquer terminés";
-      renderDayPanel();
+      if (state.selectedChannelId) {
+        renderDaySlots(state.selectedChannelId, new Date());
+      }
     }
 
-    function renderDayPanel() {
-      const ch = channelsData.find((c) => c.id === state.selectedChannelId);
+    function renderDaySlots(channelId, now = new Date()) {
+      const ch = channelsData.find((c) => c.id === channelId);
       if (!ch) return;
 
-      const now = new Date();
       const logoEl = document.getElementById("dayLogo");
       logoEl.textContent = ch.short;
       logoEl.style.background = ch.gradient;
-      document.getElementById("dayTitle").textContent = ch.name;
-      document.getElementById("daySubtitle").textContent = `${ch.cat} · Grille horaire du jour`;
 
-      let slots = scheduleByChannel[ch.id] || [];
+      document.getElementById("dayTitle").textContent = `${ch.name} — Programme du jour`;
+      document.getElementById("daySubtitle").textContent = `${ch.cat} · Grille horaire`;
+
+      const slotsEl = document.getElementById("daySlots");
+      slotsEl.innerHTML = "";
+
+      let slots = getChannelSchedule(channelId, now);
       if (state.hidePast) {
         slots = slots.filter((s) => s.end > now);
       }
 
-      const slotsEl = document.getElementById("daySlots");
-      if (slots.length === 0) {
-        slotsEl.innerHTML = `<div class="empty-state">Aucune émission restante à afficher.</div>`;
+      if (!slots.length) {
+        slotsEl.innerHTML = `<div class="empty-state">Aucun programme restant sur ce créneau.</div>`;
         return;
       }
 
-      slotsEl.innerHTML = slots.map((s) => {
-        const isNow = now >= s.start && now < s.end;
-        const isPast = now >= s.end;
-        const cls = isNow ? "slot-row is-now" : isPast ? "slot-row is-past" : "slot-row";
+      slots.forEach((slot) => {
+        const isNow = now >= slot.start && now < slot.end;
+        const isPast = now >= slot.end;
 
-        return `
-          <div class="${cls}">
-            <div class="slot-time">${formatHM(s.start)}</div>
-            <div class="slot-body">
-              <div class="slot-title">${s.title}</div>
-              <div class="slot-sub">${s.cat} · ${formatHM(s.start)} – ${formatHM(s.end)} (${s.durMin} min)</div>
-            </div>
-            ${isNow ? `<span class="live-pill"><span class="live-dot"></span>En cours</span>` : ""}
+        const row = document.createElement("div");
+        row.className = `slot-row ${isNow ? "is-now" : ""} ${isPast ? "is-past" : ""}`;
+        row.innerHTML = `
+          <div class="slot-time">${formatTime(slot.start)}</div>
+          <div class="slot-body">
+            <div class="slot-title">${slot.title}</div>
+            <div class="slot-sub">${slot.cat || ch.cat} · ${formatTime(slot.start)} – ${formatTime(slot.end)}</div>
           </div>
+          ${isNow ? `<span class="live-pill"><span class="live-dot"></span>En cours</span>` : ""}
         `;
-      }).join("");
+        slotsEl.appendChild(row);
+      });
     }
 
-    // Initialisation
-    const savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || "dark";
-    applyTheme(savedTheme);
+    applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || "dark");
 
-    const savedXmltvUrl = localStorage.getItem(STORAGE_XMLTV_URL_KEY) || "";
+    const savedXmltvUrl = localStorage.getItem(STORAGE_XMLTV_URL_KEY);
     if (savedXmltvUrl) {
       document.getElementById("xmltvUrlInput").value = savedXmltvUrl;
-      loadXmltvFromUrl(savedXmltvUrl);
+      loadXmltvFromUrl(savedXmltvUrl, false);
+    } else {
+      render();
     }
 
-    updateClock();
-    setInterval(updateClock, 30000);
-    setInterval(render, 60000);
-    renderCategories();
-    render();
-  </script>
-<script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js')
-        .then(() => console.log('Service Worker enregistré'))
-        .catch(err => console.error('Erreur Service Worker', err));
+    setInterval(render, 30000);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
   </script>
 </body>
