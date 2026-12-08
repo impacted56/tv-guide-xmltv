@@ -3,83 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guide TV & Scores</title>
+  <title>Guide TV — Programme & Direct</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #141619;
-      --surface: #1e2126;
-      --surface-2: #282c33;
-      --border: rgba(255, 255, 255, 0.11);
-      --text: #f4f6f8;
-      --time-color: #ffffff;
-      --channel-color: #22d3ee;
-      --muted: #9ca3af;
-      --accent: #06b6d4;
-      --accent-soft: rgba(6, 182, 212, 0.16);
-      --live: #22d3ee;
-      --fav: #facc15;
-      --fav-soft: rgba(250, 204, 21, 0.16);
-      --banner-comp: rgba(6, 182, 212, 0.14);
-      --yellow-card: #facc15;
-      --red-card: #ef4444;
-      --shadow: none;
+      /* DARK MODE — Obsidian Broadcast */
+      --bg: #090b10;
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.16), transparent 55%);
+      --surface: #121620;
+      --surface-hover: #181e2c;
+      --surface-elevated: #1c2333;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --live: #10b981;
+      --live-soft: rgba(16, 185, 129, 0.15);
+      --fav: #fbbf24;
+      --fav-soft: rgba(251, 191, 36, 0.15);
+      --progress-bg: rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-glow: 0 0 0 1px rgba(59, 130, 246, 0.45), 0 8px 28px rgba(37, 99, 235, 0.22);
     }
 
     html[data-theme="light"] {
-      --bg: #f1f5f9;
+      /* LIGHT MODE — Editorial Clean */
+      --bg: #f3f5f9;
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.08), transparent 55%);
       --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --border: rgba(15, 23, 42, 0.14);
-      --text: #0f172a;
-      --time-color: #0f172a;
-      --channel-color: #0284c7;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-soft: rgba(2, 132, 199, 0.12);
-      --live: #0284c7;
-      --fav: #eab308;
-      --fav-soft: rgba(234, 179, 8, 0.15);
-      --banner-comp: rgba(2, 132, 199, 0.11);
-      --yellow-card: #eab308;
-      --red-card: #dc2626;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --surface-hover: #f8fafc;
+      --surface-elevated: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --live: #059669;
+      --live-soft: rgba(5, 150, 105, 0.12);
+      --fav: #d97706;
+      --fav-soft: rgba(217, 119, 6, 0.12);
+      --progress-bg: rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-glow: 0 0 0 1.5px rgba(37, 99, 235, 0.35), 0 10px 25px rgba(37, 99, 235, 0.12);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      padding: 20px 16px 48px;
+      line-height: 1.45;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     }
 
     .app {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    /* Barre du haut */
-    .top-bar {
+    /* En-tête & Barre d'outils */
+    .header {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .top-controls {
+      display: flex;
       gap: 10px;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
     }
 
     .search-box {
       flex: 1;
-      min-width: 220px;
       display: flex;
       align-items: center;
       gap: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 12px;
-      padding: 10px 14px;
+      box-shadow: var(--shadow-card);
+      border-radius: 14px;
+      padding: 12px 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .search-icon {
+      color: var(--text-secondary);
+      flex-shrink: 0;
     }
 
     .search-box input {
@@ -87,296 +158,460 @@
       border: none;
       outline: none;
       background: transparent;
-      color: var(--text);
+      color: var(--text-primary);
+      font-family: inherit;
       font-size: 0.95rem;
+      font-weight: 500;
     }
 
     .search-box input::placeholder {
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
-    .icon-btn {
+    .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       background: var(--surface);
-      color: var(--text);
+      color: var(--text-primary);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      box-shadow: var(--shadow-card);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.18s ease;
     }
 
-    .icon-btn:hover {
-      background: var(--surface-2);
-      border-color: var(--accent);
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
-    .icon-btn.active {
+    .btn-primary {
       background: var(--accent);
       color: #ffffff;
-      border-color: var(--accent);
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
     }
 
     /* Panneau Paramètres */
     .settings-panel {
       display: none;
       background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }
 
     .settings-panel.open {
       display: flex;
     }
 
-    .toggle-btn {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    /* Hubs F1 & UFC */
+    /* Cartes Compétitions F1 & UFC */
     .hubs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 560px) {
+      .hubs {
+        grid-template-columns: 1fr;
+      }
     }
 
     .hub-card {
       position: relative;
-      height: 86px;
-      border-radius: 14px;
+      height: 112px;
+      border-radius: 18px;
       overflow: hidden;
       cursor: pointer;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      background-color: var(--surface);
-      background-size: cover;
-      background-position: center;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      background-color: #111827;
       display: flex;
       align-items: flex-end;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
-    .hub-card.f1 { background-image: url("./f1_background.png"); }
-    .hub-card.ufc { background-image: url("./ufc_background.png"); }
+    .hub-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.4s ease;
+    }
+
+    .hub-card.f1 .hub-bg {
+      background-image: linear-gradient(135deg, rgba(220, 38, 38, 0.35), rgba(15, 23, 42, 0.7)), url("./f1_background.png");
+    }
+
+    .hub-card.ufc .hub-bg {
+      background-image: linear-gradient(135deg, rgba(217, 119, 6, 0.35), rgba(15, 23, 42, 0.7)), url("./ufc_background.png");
+    }
+
+    .hub-card:hover .hub-bg {
+      transform: scale(1.05);
+    }
+
+    .hub-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
 
     .hub-card.active {
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent);
+      box-shadow: var(--shadow-glow);
     }
 
     .hub-overlay {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      padding: 10px 14px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.15));
+      padding: 14px 18px;
+      background: linear-gradient(to top, rgba(6, 8, 13, 0.92) 15%, rgba(6, 8, 13, 0.1));
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
+    }
+
+    .hub-kicker {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 2px;
     }
 
     .hub-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
       color: #ffffff;
       font-weight: 800;
-      font-size: 1.05rem;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
 
-    .hub-tag {
-      color: #ecfeff;
-      font-size: 0.78rem;
-      background: rgba(6, 182, 212, 0.28);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      padding: 3px 8px;
+    .hub-pill {
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
-    /* Catégories + Étoile favoris */
-    .categories {
+    .hub-card.active .hub-pill {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Barre de filtres (Favoris + Catégories) */
+    .filter-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
       align-items: center;
+      scrollbar-width: none;
     }
 
-    .cat-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
+    .filter-bar::-webkit-scrollbar {
+      display: none;
     }
 
-    .cat-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    .fav-filter-btn {
+    .fav-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-card);
       color: var(--fav);
-      font-size: 1rem;
+      font-size: 1.05rem;
       cursor: pointer;
       flex-shrink: 0;
+      transition: all 0.18s ease;
     }
 
-    .fav-filter-btn.active {
+    .fav-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--fav);
+    }
+
+    .fav-btn.active {
       background: var(--fav-soft);
       border-color: var(--fav);
-      box-shadow: 0 0 0 1px var(--fav);
+    }
+
+    .cat-pill {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .cat-pill:hover {
+      color: var(--text-primary);
+      background: var(--surface-hover);
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
     }
 
     /* Liste des chaînes */
     .channel-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .channel-row {
+    .channel-card {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 12px;
-      padding: 10px 14px;
+      box-shadow: var(--shadow-card);
+      border-radius: 16px;
+      padding: 13px 16px;
       cursor: pointer;
-      min-width: 0;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .channel-row:hover {
-      background: var(--surface-2);
+    .channel-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .channel-card.selected {
       border-color: var(--accent);
+      box-shadow: var(--shadow-glow);
+      background: var(--surface-hover);
     }
 
-    .channel-row.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .star-btn {
+    .star-toggle {
       background: transparent;
       border: none;
-      padding: 2px 4px;
-      font-size: 1.05rem;
+      padding: 4px;
+      font-size: 1.15rem;
       line-height: 1;
       cursor: pointer;
-      color: var(--muted);
+      color: var(--text-muted);
       flex-shrink: 0;
+      transition: transform 0.15s ease, color 0.15s ease;
     }
 
-    .star-btn.is-fav {
+    .star-toggle:hover {
+      transform: scale(1.15);
       color: var(--fav);
     }
 
-    .channel-left {
+    .star-toggle.is-fav {
+      color: var(--fav);
+    }
+
+    .channel-identity {
       display: flex;
       align-items: center;
-      gap: 10px;
-      width: 185px;
+      gap: 12px;
+      width: 205px;
       flex-shrink: 0;
     }
 
-    .ch-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
+    @media (max-width: 640px) {
+      .channel-identity {
+        width: 145px;
+      }
+    }
+
+    .ch-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
-      font-weight: 900;
-      font-size: 0.78rem;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: -0.02em;
       color: #ffffff;
       flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .ch-meta {
+      min-width: 0;
     }
 
     .ch-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
       font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--channel-color);
+      font-size: 0.95rem;
+      color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .current-line {
+    .ch-cat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Bloc programme en cours */
+    .program-now {
       flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .program-top-line {
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
-      font-size: 0.9rem;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--live-soft);
+      color: var(--live);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      text-transform: uppercase;
     }
 
     .live-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--live);
-      flex-shrink: 0;
+      animation: pulse 1.8s infinite;
     }
 
-    .prog-time {
-      font-weight: 800;
-      color: var(--time-color);
-      flex-shrink: 0;
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .prog-hour {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
 
     .prog-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      font-weight: 600;
-      color: var(--text);
     }
 
-    /* Programme du jour d'une chaîne */
+    .program-bottom-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      max-width: 220px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--progress-bg);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+    }
+
+    .next-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Panneau Programme de la journée */
     .day-panel {
       display: none;
-      margin-top: 14px;
+      margin-top: 18px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 14px;
-      padding: 16px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      border-radius: 20px;
+      padding: 20px;
     }
 
     .day-panel.open {
       display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .day-header {
@@ -384,862 +619,276 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .day-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .day-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      color: var(--channel-color);
+      letter-spacing: -0.01em;
     }
 
     .day-actions {
       display: flex;
       gap: 8px;
-      align-items: center;
-    }
-
-    .slot-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .slot-item:last-child {
-      border-bottom: none;
-    }
-
-    .slot-item.is-now {
-      background: var(--accent-soft);
-      border-left: 3px solid var(--accent);
-    }
-
-    .slot-item.is-past {
-      opacity: 0.55;
-    }
-
-    .slot-hour {
-      width: 54px;
-      font-weight: 800;
-      color: var(--time-color);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    .slot-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .slot-name {
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .slot-cat {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .badge-now {
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
-    /* ================= VUE SCORES EN DIRECT ================= */
-    .scores-view {
-      display: none;
-    }
-
-    .scores-view.open {
-      display: block;
-    }
-
-    .scores-top {
-      display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
     }
 
-    .sport-select {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    .calendar-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 12px;
-      padding: 8px;
-      margin-bottom: 14px;
-    }
-
-    .cal-day {
-      min-width: 66px;
-      padding: 7px 8px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      cursor: pointer;
+    .slot-list {
       display: flex;
       flex-direction: column;
+      gap: 6px;
+    }
+
+    .slot-row {
+      display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .slot-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .slot-row.is-now {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .slot-row.is-past {
+      opacity: 0.48;
+    }
+
+    .slot-time {
+      width: 58px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
 
-    .cal-day:hover {
-      background: var(--surface-2);
-    }
-
-    .cal-day.active {
-      background: var(--accent-soft);
-      color: var(--channel-color);
-      border-bottom: 2px solid var(--accent);
-      font-weight: 800;
-    }
-
-    .cal-dow {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .cal-date {
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .comp-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .comp-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
-    }
-
-    .comp-row:hover {
-      background: var(--surface-2);
-      border-color: var(--accent);
-    }
-
-    .comp-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .slot-body {
+      flex: 1;
       min-width: 0;
     }
 
-    .comp-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .comp-icon.trophy-box {
-      border: none;
-      color: #ffffff;
-    }
-
-    .comp-title {
-      font-weight: 800;
+    .slot-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
       font-size: 0.95rem;
-      color: var(--channel-color);
+      color: var(--text-primary);
+      margin-bottom: 2px;
     }
 
-    .comp-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .comp-count {
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: var(--time-color);
-      background: var(--surface-2);
-      padding: 4px 10px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    .comp-detail {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .comp-banner {
-      background: var(--banner-comp);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .subtabs {
-      display: flex;
-      gap: 8px;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-    }
-
-    .subtab-btn {
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .subtab-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .match-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .match-row:hover {
-      background: var(--surface-2);
-    }
-
-    .match-row:last-child {
-      border-bottom: none;
-    }
-
-    .match-status {
-      width: 54px;
+    .slot-sub {
       font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--muted);
-      flex-shrink: 0;
+      color: var(--text-secondary);
     }
 
-    .match-status.is-live {
-      color: var(--live);
-    }
-
-    .match-teams {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .match-scores {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      text-align: right;
-      font-weight: 800;
-      color: var(--time-color);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Panneau Détail d'un Match */
-    .match-detail {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      box-shadow: var(--shadow);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .match-hero {
-      padding: 16px;
-      background: var(--banner-comp);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .match-hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .match-scoreboard {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
+    .empty-state {
       text-align: center;
-    }
-
-    .team-box {
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--text);
-    }
-
-    .score-box {
+      color: var(--text-secondary);
+      padding: 36px 20px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 14px;
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--time-color);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .detail-body {
-      padding: 16px;
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--channel-color);
-      margin: 14px 0 8px;
-    }
-
-    .section-label:first-child {
-      margin-top: 0;
-    }
-
-    .event-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .event-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 12px;
-      border-radius: 9px;
-      background: var(--surface-2);
-      font-size: 0.86rem;
-    }
-
-    .event-min {
-      font-weight: 800;
-      color: var(--time-color);
-      min-width: 40px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .card-dot {
-      display: inline-block;
-      width: 10px;
-      height: 14px;
-      border-radius: 2px;
-      vertical-align: middle;
-      margin-right: 6px;
-    }
-
-    .card-yellow { background: var(--yellow-card); }
-    .card-red { background: var(--red-card); }
-
-    .stat-row {
-      margin-bottom: 12px;
-    }
-
-    .stat-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .stat-bars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      height: 7px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .stat-bar-home {
-      background: var(--accent);
-      height: 100%;
-      justify-self: end;
-    }
-
-    .stat-bar-away {
-      background: var(--muted);
-      height: 100%;
-      justify-self: start;
-    }
-
-    .lineups-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .lineups-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .lineup-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .lineup-title {
-      font-weight: 800;
-      color: var(--channel-color);
-      margin-bottom: 8px;
-      font-size: 0.9rem;
-    }
-
-    .player-line {
-      padding: 4px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.84rem;
-    }
-
-    .player-line:last-child {
-      border-bottom: none;
-    }
-
-    .standings-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-
-    .standings-table th,
-    .standings-table td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .standings-table th {
-      color: var(--muted);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-    }
-
-    .standings-table td.num,
-    .standings-table th.num {
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pts-col {
-      font-weight: 800;
-      color: var(--channel-color);
-    }
-
-    .empty-msg {
-      text-align: center;
-      color: var(--muted);
-      padding: 24px;
-      background: var(--surface);
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 16px;
+      border: 1px dashed var(--border-strong);
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Barre du haut -->
-    <div class="top-bar">
+    <!-- En-tête -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark">TV</div>
+        <div>
+          <h1 class="brand-title">Guide TV</h1>
+          <div class="brand-sub" id="liveClock">Programmes en direct & soirée</div>
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="toggleSettings()">
+        <span>⚙️</span>
+        <span>Apparence</span>
+      </button>
+    </header>
+
+    <!-- Panneau Apparence -->
+    <div class="settings-panel" id="settingsPanel">
+      <div>
+        <div class="brand-font" style="font-weight: 700; font-size: 0.98rem;">Thème de l'interface</div>
+        <div style="font-size: 0.82rem; color: var(--text-secondary);">Basculer entre le mode sombre cinéma et le mode clair</div>
+      </div>
+      <button class="btn btn-primary" id="themeBtn" type="button" onclick="toggleTheme()">
+        ☀️ Passer en mode clair
+      </button>
+    </div>
+
+    <!-- Recherche -->
+    <div class="top-controls">
       <div class="search-box">
-        <span>🔍</span>
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
         <input
           id="searchInput"
           type="search"
-          placeholder="Rechercher un programme ou une compétition..."
+          placeholder="Rechercher un film, un Grand Prix F1, un combat UFC, une chaîne..."
           oninput="render()"
         />
       </div>
-      <button class="icon-btn" id="scoresToggleBtn" type="button" onclick="toggleScoresView()">
-        <span>⚽</span>
-        <span>Scores en direct</span>
-      </button>
-      <button class="icon-btn" type="button" onclick="toggleSettings()">
-        <span>⚙️</span>
-        <span>Paramètres</span>
-      </button>
     </div>
 
-    <!-- Panneau Paramètres -->
-    <div class="settings-panel" id="settingsPanel">
-      <div>
-        <strong>Apparence</strong>
-        <div style="font-size: 0.82rem; color: var(--muted);">Choisir le thème de l'interface</div>
+    <!-- Cartes Compétitions F1 & UFC -->
+    <section class="hubs">
+      <div class="hub-card f1" id="hub-f1" onclick="toggleHubFilter('F1')">
+        <div class="hub-bg"></div>
+        <div class="hub-overlay">
+          <div>
+            <span class="hub-kicker">Sports Mécaniques</span>
+            <div class="hub-name">Formule 1</div>
+          </div>
+          <span class="hub-pill" id="pill-f1">Filtrer</span>
+        </div>
       </div>
-      <button class="toggle-btn" id="themeBtn" type="button" onclick="toggleTheme()">
-        Passer en mode clair
-      </button>
-    </div>
 
-    <!-- ================= VUE GUIDE TV ================= -->
-    <div id="tvView">
-      <div class="hubs">
-        <div class="hub-card f1" id="hub-f1" onclick="toggleHubFilter('F1')">
-          <div class="hub-overlay">
-            <span class="hub-name">F1</span>
-            <span class="hub-tag">Compétition</span>
+      <div class="hub-card ufc" id="hub-ufc" onclick="toggleHubFilter('UFC')">
+        <div class="hub-bg"></div>
+        <div class="hub-overlay">
+          <div>
+            <span class="hub-kicker">Arts Martiaux Mixtes</span>
+            <div class="hub-name">UFC</div>
+          </div>
+          <span class="hub-pill" id="pill-ufc">Filtrer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtres Favoris + Catégories -->
+    <nav class="filter-bar" id="categoriesBar"></nav>
+
+    <!-- Grille des chaînes -->
+    <main class="channel-list" id="channelList"></main>
+
+    <!-- Programme détaillé d'une chaîne -->
+    <section class="day-panel" id="dayPanel">
+      <div class="day-header">
+        <div class="day-title-group">
+          <div class="ch-logo" id="dayLogo" style="background:#3b82f6;">TV</div>
+          <div>
+            <h2 class="day-title" id="dayTitle">Programme du jour</h2>
+            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="daySubtitle">Grille horaire complète</div>
           </div>
         </div>
-        <div class="hub-card ufc" id="hub-ufc" onclick="toggleHubFilter('UFC')">
-          <div class="hub-overlay">
-            <span class="hub-name">UFC</span>
-            <span class="hub-tag">Compétition</span>
-          </div>
+        <div class="day-actions">
+          <button class="btn" id="hidePastBtn" type="button" onclick="toggleHidePast()">
+            Masquer terminés
+          </button>
+          <button class="btn" type="button" onclick="closeDayPanel()">✕ Fermer</button>
         </div>
       </div>
-
-      <div class="categories" id="categoriesBar"></div>
-      <div class="channel-list" id="channelList"></div>
-
-      <div class="day-panel" id="dayPanel">
-        <div class="day-header">
-          <h2 class="day-title" id="dayTitle">Programme du jour</h2>
-          <div class="day-actions">
-            <button class="icon-btn" id="hidePastBtn" type="button" onclick="toggleHidePast()">
-              Masquer émissions terminées
-            </button>
-            <button class="icon-btn" type="button" onclick="closeDayPanel()">Fermer</button>
-          </div>
-        </div>
-        <div id="daySlots"></div>
-      </div>
-    </div>
-
-    <!-- ================= VUE SCORES EN DIRECT ================= -->
-    <div class="scores-view" id="scoresView">
-      <div class="scores-top">
-        <div style="display:flex; gap:8px; align-items:center;">
-          <select class="sport-select" id="sportSelect" onchange="changeSport(this.value)">
-            <option value="football">Football</option>
-            <option value="f1">Formule 1</option>
-            <option value="ufc">UFC / MMA</option>
-          </select>
-        </div>
-        <button class="icon-btn" type="button" onclick="toggleScoresView()">
-          <span>📺</span>
-          <span>Retour Guide TV</span>
-        </button>
-      </div>
-
-      <div class="calendar-strip" id="calendarStrip"></div>
-      <div id="scoresContent"></div>
-    </div>
+      <div class="slot-list" id="daySlots"></div>
+    </section>
   </div>
 
   <script>
     const CATEGORIES = ["Tout", "Sport", "Généralistes", "Cinéma"];
 
     const CHANNEL_META = [
-      { id: "tf1", name: "TF1", cat: "Généralistes", short: "TF1", color: "#2563eb" },
-      { id: "france2", name: "France 2", cat: "Généralistes", short: "F2", color: "#2563eb" },
-      { id: "france3", name: "France 3", cat: "Généralistes", short: "F3", color: "#0284c7" },
-      { id: "m6", name: "M6", cat: "Généralistes", short: "M6", color: "#0891b2" },
-      { id: "canalplus", name: "Canal+", cat: "Cinéma", short: "C+", color: "#374151" },
-      { id: "cineplus", name: "Ciné+ Frisson", cat: "Cinéma", short: "C+", color: "#4b5563" },
-      { id: "lequipe", name: "La chaîne L'Équipe", cat: "Sport", short: "21", color: "#0284c7" },
-      { id: "canalsport", name: "Canal+ Sport", cat: "Sport", short: "C+S", color: "#0f766e" },
-      { id: "bein1", name: "beIN SPORTS 1", cat: "Sport", short: "bIN", color: "#1d4ed8" },
-      { id: "rmcsport1", name: "RMC Sport 1", cat: "Sport", short: "RMC", color: "#0369a1" }
-    ];
-
-    // Icône trophée / coupe pour les compétitions et drapeaux SVG nets pour les pays
-    const COMPETITIONS = [
-      { id: "euro", name: "Championnat d'Europe", region: "EUROPE", type: "trophy", color: "#0284c7" },
-      { id: "ucl", name: "Ligue des champions", region: "EUROPE", type: "trophy", color: "#1d4ed8" },
-      { id: "uel", name: "Europa League", region: "EUROPE", type: "trophy", color: "#ea580c" },
-      { id: "uecl", name: "Conference League", region: "EUROPE", type: "trophy", color: "#059669" },
-      { id: "unl", name: "Ligue des nations", region: "INTERNATIONAL", type: "trophy", color: "#0369a1" },
-      { id: "wc", name: "Coupe du monde", region: "MONDE", type: "trophy", color: "#0f766e" },
-      { id: "l1", name: "Ligue 1", region: "FRANCE", type: "flag", country: "fr" },
-      { id: "l2", name: "Ligue 2", region: "FRANCE", type: "flag", country: "fr" },
-      { id: "l3", name: "Ligue 3", region: "FRANCE", type: "flag", country: "fr" },
-      { id: "pl", name: "Premier League", region: "ANGLETERRE", type: "flag", country: "eng" },
-      { id: "bl", name: "Bundesliga", region: "ALLEMAGNE", type: "flag", country: "de" },
-      { id: "liga", name: "LaLiga", region: "ESPAGNE", type: "flag", country: "es" },
-      { id: "sa", name: "Serie A", region: "ITALIE", type: "flag", country: "it" }
-    ];
-
-    function getFlagSvg(country) {
-      if (country === "fr") {
-        return `<svg width="26" height="18" viewBox="0 0 3 2" style="border-radius:3px;"><rect width="1" height="2" x="0" fill="#0055A4"/><rect width="1" height="2" x="1" fill="#FFFFFF"/><rect width="1" height="2" x="2" fill="#EF4135"/></svg>`;
-      }
-      if (country === "eng") {
-        return `<svg width="26" height="18" viewBox="0 0 5 3" style="border-radius:3px;"><rect width="5" height="3" fill="#FFFFFF"/><rect width="5" height="0.6" y="1.2" fill="#CE1126"/><rect width="0.6" height="3" x="2.2" fill="#CE1126"/></svg>`;
-      }
-      if (country === "de") {
-        return `<svg width="26" height="18" viewBox="0 0 5 3" style="border-radius:3px;"><rect width="5" height="1" y="0" fill="#111827"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>`;
-      }
-      if (country === "es") {
-        return `<svg width="26" height="18" viewBox="0 0 3 2" style="border-radius:3px;"><rect width="3" height="2" fill="#AA151B"/><rect width="3" height="1" y="0.5" fill="#F1BF00"/></svg>`;
-      }
-      if (country === "it") {
-        return `<svg width="26" height="18" viewBox="0 0 3 2" style="border-radius:3px;"><rect width="1" height="2" x="0" fill="#009246"/><rect width="1" height="2" x="1" fill="#FFFFFF"/><rect width="1" height="2" x="2" fill="#CE2B37"/></svg>`;
-      }
-      return "";
-    }
-
-    function getTrophySvg() {
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`;
-    }
-
-    function renderCompIcon(comp) {
-      if (comp.type === "trophy") {
-        return `<div class="comp-icon trophy-box" style="background:${comp.color}">${getTrophySvg()}</div>`;
-      }
-      return `<div class="comp-icon">${getFlagSvg(comp.country)}</div>`;
-    }
-
-    const SAMPLE_MATCHES = {
-      euro: [
-        {
-          id: "euro-1",
-          status: "FT",
-          home: "France",
-          away: "Espagne",
-          hScore: "2",
-          aScore: "1",
-          goals: [
-            { min: "21'", team: "Espagne", player: "Yamal" },
-            { min: "55'", team: "France", player: "Mbappé" },
-            { min: "81'", team: "France", player: "Griezmann" }
-          ],
-          cards: [
-            { min: "39'", team: "Espagne", player: "Rodri", card: "yellow" }
-          ],
-          subs: [
-            { min: "67'", team: "France", inPlayer: "Kolo Muani", outPlayer: "Thuram" }
-          ],
-          stats: {
-            possession: [48, 52],
-            shots: [11, 13],
-            shotsOnTarget: [5, 5],
-            corners: [4, 6],
-            fouls: [12, 9]
-          },
-          lineups: {
-            home: ["Maignan", "Koundé", "Saliba", "Upamecano", "Hernandez", "Tchouaméni", "Kanté", "Rabiot", "Dembélé", "Griezmann", "Mbappé"],
-            away: ["Unai Simón", "Carvajal", "Le Normand", "Laporte", "Cucurella", "Rodri", "Fabián Ruiz", "Pedri", "Yamal", "Morata", "Nico Williams"]
-          }
-        }
-      ],
-      ucl: [
-        {
-          id: "ucl-1",
-          status: "FT",
-          home: "PSG",
-          away: "Arsenal",
-          hScore: "2",
-          aScore: "1",
-          goals: [
-            { min: "18'", team: "PSG", player: "Dembélé" },
-            { min: "41'", team: "Arsenal", player: "Saka" },
-            { min: "74'", team: "PSG", player: "Vitinha" }
-          ],
-          cards: [
-            { min: "33'", team: "Arsenal", player: "Rice", card: "yellow" },
-            { min: "68'", team: "PSG", player: "Hakimi", card: "yellow" }
-          ],
-          subs: [
-            { min: "62'", team: "Arsenal", inPlayer: "Trossard", outPlayer: "Martinelli" },
-            { min: "79'", team: "PSG", inPlayer: "Barcola", outPlayer: "Kvaratskhelia" }
-          ],
-          stats: {
-            possession: [56, 44],
-            shots: [14, 10],
-            shotsOnTarget: [6, 4],
-            corners: [7, 5],
-            fouls: [11, 13]
-          },
-          lineups: {
-            home: ["Donnarumma", "Hakimi", "Marquinhos", "Pacho", "Nuno Mendes", "Vitinha", "Zaïre-Emery", "Ruiz", "Dembélé", "Barcola", "Doué"],
-            away: ["Raya", "Timber", "Saliba", "Gabriel", "Calafiori", "Rice", "Odegaard", "Merino", "Saka", "Havertz", "Martinelli"]
-          }
-        }
-      ],
-      l1: [
-        {
-          id: "l1-1",
-          status: "FT",
-          home: "Marseille",
-          away: "Monaco",
-          hScore: "2",
-          aScore: "2",
-          goals: [
-            { min: "14'", team: "Monaco", player: "Minamino" },
-            { min: "36'", team: "Marseille", player: "Greenwood" },
-            { min: "63'", team: "Monaco", player: "Balogun" },
-            { min: "88'", team: "Marseille", player: "Rabiot" }
-          ],
-          cards: [
-            { min: "71'", team: "Monaco", player: "Zakaria", card: "yellow" },
-            { min: "84'", team: "Marseille", player: "Balerdi", card: "red" }
-          ],
-          subs: [
-            { min: "65'", team: "Marseille", inPlayer: "Wahi", outPlayer: "Maupay" },
-            { min: "75'", team: "Monaco", inPlayer: "Embolo", outPlayer: "Balogun" }
-          ],
-          stats: {
-            possession: [54, 46],
-            shots: [15, 11],
-            shotsOnTarget: [7, 5],
-            corners: [8, 4],
-            fouls: [14, 12]
-          },
-          lineups: {
-            home: ["Rulli", "Murillo", "Balerdi", "Brassier", "Merlin", "Højbjerg", "Harit", "Rabiot", "Greenwood", "Luis Henrique", "Maupay"],
-            away: ["Majecki", "Vanderson", "Kehrer", "Salisu", "Caio Henrique", "Zakaria", "Camara", "Akliouche", "Golovin", "Minamino", "Balogun"]
-          }
-        }
-      ]
-    };
-
-    const SAMPLE_STANDINGS = [
-      { pos: 1, team: "Équipe A", p: 14, w: 10, d: 2, l: 2, gd: "+18", pts: 32 },
-      { pos: 2, team: "Équipe B", p: 14, w: 9, d: 3, l: 2, gd: "+14", pts: 30 },
-      { pos: 3, team: "Équipe C", p: 14, w: 8, d: 3, l: 3, gd: "+9", pts: 27 },
-      { pos: 4, team: "Équipe D", p: 14, w: 7, d: 2, l: 5, gd: "+4", pts: 23 }
+      { id: "tf1", name: "TF1", cat: "Généralistes", short: "TF1", gradient: "linear-gradient(135deg, #2563eb, #1d4ed8)" },
+      { id: "france2", name: "France 2", cat: "Généralistes", short: "F2", gradient: "linear-gradient(135deg, #ef4444, #b91c1c)" },
+      { id: "france3", name: "France 3", cat: "Généralistes", short: "F3", gradient: "linear-gradient(135deg, #0ea5e9, #0369a1)" },
+      { id: "m6", name: "M6", cat: "Généralistes", short: "M6", gradient: "linear-gradient(135deg, #f43f5e, #be123c)" },
+      { id: "canalplus", name: "Canal+", cat: "Cinéma", short: "C+", gradient: "linear-gradient(135deg, #334155, #0f172a)" },
+      { id: "cineplus", name: "Ciné+ Frisson", cat: "Cinéma", short: "C+F", gradient: "linear-gradient(135deg, #7c3aed, #4c1d95)" },
+      { id: "lequipe", name: "La chaîne L'Équipe", cat: "Sport", short: "21", gradient: "linear-gradient(135deg, #0284c7, #0c4a6e)" },
+      { id: "canalsport", name: "Canal+ Sport", cat: "Sport", short: "C+S", gradient: "linear-gradient(135deg, #059669, #064e3b)" },
+      { id: "bein1", name: "beIN SPORTS 1", cat: "Sport", short: "bIN", gradient: "linear-gradient(135deg, #6366f1, #312e81)" },
+      { id: "rmcsport1", name: "RMC Sport 1", cat: "Sport", short: "RMC", gradient: "linear-gradient(135deg, #ea580c, #7c2d12)" }
     ];
 
     function buildSampleSchedule() {
       const now = new Date();
-      const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 14, 0, 0);
+      const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() - 1, 0, 0);
 
       const templates = {
         tf1: [
-          { offsetMin: 0, durMin: 90, title: "Un Noël danois", cat: "Téléfilm" },
-          { offsetMin: 90, durMin: 90, title: "Une coach pour Noël", cat: "Téléfilm" },
-          { offsetMin: 180, durMin: 60, title: "Star Academy, la quotidienne", cat: "Téléréalité" },
-          { offsetMin: 240, durMin: 40, title: "Ici tout commence", cat: "Série" },
-          { offsetMin: 280, durMin: 45, title: "Demain nous appartient", cat: "Série" },
-          { offsetMin: 360, durMin: 30, title: "JT 20h", cat: "Journal" }
+          { offsetMin: 0, durMin: 95, title: "Un Noël danois", cat: "Téléfilm" },
+          { offsetMin: 95, durMin: 90, title: "Une coach pour Noël", cat: "Téléfilm" },
+          { offsetMin: 185, durMin: 60, title: "Star Academy, la quotidienne", cat: "Divertissement" },
+          { offsetMin: 245, durMin: 40, title: "Ici tout commence", cat: "Série" },
+          { offsetMin: 285, durMin: 45, title: "Demain nous appartient", cat: "Série" },
+          { offsetMin: 360, durMin: 40, title: "Le 20H", cat: "Journal" }
         ],
         france2: [
-          { offsetMin: 60, durMin: 60, title: "Affaire conclue", cat: "Magazine" },
-          { offsetMin: 180, durMin: 60, title: "N'oubliez pas les paroles", cat: "Jeu" },
-          { offsetMin: 360, durMin: 30, title: "Journal 20h", cat: "Journal" }
+          { offsetMin: 15, durMin: 110, title: "Affaire conclue", cat: "Magazine" },
+          { offsetMin: 125, durMin: 75, title: "N'oubliez pas les paroles", cat: "Jeu" },
+          { offsetMin: 240, durMin: 40, title: "Journal 20h00", cat: "Journal" },
+          { offsetMin: 280, durMin: 115, title: "Soirée Fiction", cat: "Série" }
         ],
         france3: [
-          { offsetMin: 90, durMin: 60, title: "Slam", cat: "Jeu" },
-          { offsetMin: 210, durMin: 45, title: "ICI 19/20", cat: "Info" },
-          { offsetMin: 390, durMin: 90, title: "Téléfilm policier", cat: "Cinéma" }
+          { offsetMin: 20, durMin: 85, title: "Slam — Le Grand Chelem", cat: "Jeu" },
+          { offsetMin: 105, durMin: 60, title: "ICI 19/20", cat: "Information" },
+          { offsetMin: 180, durMin: 120, title: "Téléfilm policier inédit", cat: "Cinéma" }
         ],
         m6: [
-          { offsetMin: 120, durMin: 70, title: "La roue de la fortune", cat: "Jeu" },
-          { offsetMin: 240, durMin: 45, title: "La meilleure boulangerie de France", cat: "Divertissement" },
-          { offsetMin: 420, durMin: 110, title: "Film prime time", cat: "Cinéma" }
+          { offsetMin: 10, durMin: 90, title: "La roue de la fortune", cat: "Jeu" },
+          { offsetMin: 100, durMin: 75, title: "La meilleure boulangerie de France", cat: "Découverte" },
+          { offsetMin: 175, durMin: 45, title: "Le 19.45", cat: "Journal" },
+          { offsetMin: 220, durMin: 130, title: "Grand Film Prime Time", cat: "Cinéma" }
         ],
         canalplus: [
-          { offsetMin: 60, durMin: 110, title: "Film récent en exclusivité", cat: "Cinéma" },
-          { offsetMin: 180, durMin: 90, title: "En aparté", cat: "Culture" },
-          { offsetMin: 420, durMin: 120, title: "Soirée cinéma", cat: "Cinéma" }
+          { offsetMin: 0, durMin: 125, title: "Dune : Deuxième Partie", cat: "Cinéma" },
+          { offsetMin: 125, durMin: 70, title: "En aparté", cat: "Culture" },
+          { offsetMin: 195, durMin: 120, title: "Avant-première Cinéma", cat: "Cinéma" }
         ],
         cineplus: [
-          { offsetMin: 30, durMin: 105, title: "Thriller de minuit", cat: "Cinéma" },
-          { offsetMin: 180, durMin: 100, title: "Horreur & Suspense", cat: "Cinéma" },
-          { offsetMin: 390, durMin: 110, title: "Grand classique", cat: "Cinéma" }
+          { offsetMin: 25, durMin: 105, title: "Thriller Nocturne", cat: "Cinéma" },
+          { offsetMin: 130, durMin: 110, title: "Suspense Haute Tension", cat: "Cinéma" },
+          { offsetMin: 240, durMin: 120, title: "Classique du 7e Art", cat: "Cinéma" }
         ],
         lequipe: [
           { offsetMin: 0, durMin: 120, title: "L'Équipe de Greg", cat: "Sport" },
-          { offsetMin: 150, durMin: 90, title: "F1 — Analyse & Essais Grand Prix", cat: "F1" },
-          { offsetMin: 360, durMin: 90, title: "L'Équipe du Soir", cat: "Sport" }
+          { offsetMin: 120, durMin: 90, title: "F1 — Débrief & Analyses Grand Prix", cat: "F1" },
+          { offsetMin: 210, durMin: 120, title: "L'Équipe du Soir", cat: "Sport" }
         ],
         canalsport: [
-          { offsetMin: 30, durMin: 120, title: "F1 — Grand Prix : Qualifications & Essais", cat: "F1" },
-          { offsetMin: 180, durMin: 120, title: "UFC — Carte préliminaire & pesée", cat: "UFC" },
-          { offsetMin: 420, durMin: 120, title: "Magazine Sport", cat: "Sport" }
+          { offsetMin: 15, durMin: 120, title: "F1 — Grand Prix : Qualifications", cat: "F1" },
+          { offsetMin: 135, durMin: 120, title: "UFC — Carte préliminaire & Pesée", cat: "UFC" },
+          { offsetMin: 255, durMin: 120, title: "Canal Sports Club", cat: "Sport" }
         ],
         bein1: [
-          { offsetMin: 60, durMin: 120, title: "Grand format Sport", cat: "Sport" },
-          { offsetMin: 210, durMin: 120, title: "Avant-match & direct", cat: "Sport" },
-          { offsetMin: 420, durMin: 120, title: "Soirée Sport", cat: "Sport" }
+          { offsetMin: 20, durMin: 115, title: "Grand Format Multisport", cat: "Sport" },
+          { offsetMin: 135, durMin: 120, title: "Soirée Sport en Direct", cat: "Sport" },
+          { offsetMin: 255, durMin: 110, title: "L'Expresso du Soir", cat: "Sport" }
         ],
         rmcsport1: [
-          { offsetMin: 60, durMin: 120, title: "UFC — Main Event & Carte principale", cat: "UFC" },
-          { offsetMin: 210, durMin: 90, title: "MMA Show", cat: "UFC" },
-          { offsetMin: 390, durMin: 120, title: "Combat en différé", cat: "Sport" }
+          { offsetMin: 10, durMin: 130, title: "UFC — Main Event & Carte Principale", cat: "UFC" },
+          { offsetMin: 140, durMin: 90, title: "RMC MMA Show", cat: "UFC" },
+          { offsetMin: 230, durMin: 120, title: "Les Grands Combats", cat: "Sport" }
         ]
       };
 
       const scheduleByChannel = {};
       for (const ch of CHANNEL_META) {
         const list = templates[ch.id] || [
-          { offsetMin: 60, durMin: 120, title: "Programme du moment", cat: ch.cat }
+          { offsetMin: 0, durMin: 120, title: "Programme du moment", cat: ch.cat }
         ];
         scheduleByChannel[ch.id] = list.map((item) => {
           const start = new Date(base.getTime() + item.offsetMin * 60000);
@@ -1254,19 +903,20 @@
     let favorites = JSON.parse(localStorage.getItem("tv_fav_channels") || "[]");
 
     let state = {
-      view: "tv",
       category: "Tout",
       onlyFavs: false,
       hubFilter: null,
       selectedChannelId: null,
-      hidePast: false,
-      sport: "football",
-      selectedDateOffset: 0,
-      selectedCompId: null,
-      compSubtab: "matches",
-      selectedMatchId: null,
-      matchTab: "summary"
+      hidePast: false
     };
+
+    function updateClock() {
+      const now = new Date();
+      const opts = { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" };
+      const formatted = now.toLocaleDateString("fr-FR", opts);
+      document.getElementById("liveClock").textContent =
+        formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    }
 
     function saveFavorites() {
       localStorage.setItem("tv_fav_channels", JSON.stringify(favorites));
@@ -1295,11 +945,36 @@
       return `${h}:${m}`;
     }
 
-    function getCurrentProgram(progs, now = new Date()) {
-      const live = progs.find((p) => now >= p.start && now < p.end);
-      if (live) return live;
-      const upcoming = progs.find((p) => now < p.start);
-      return upcoming || progs[progs.length - 1];
+    function getCurrentAndNext(progs, now = new Date()) {
+      const liveIdx = progs.findIndex((p) => now >= p.start && now < p.end);
+      if (liveIdx !== -1) {
+        return {
+          current: progs[liveIdx],
+          next: progs[liveIdx + 1] || null,
+          isLive: true
+        };
+      }
+      const nextIdx = progs.findIndex((p) => now < p.start);
+      if (nextIdx !== -1) {
+        return {
+          current: progs[nextIdx],
+          next: progs[nextIdx + 1] || null,
+          isLive: false
+        };
+      }
+      return {
+        current: progs[progs.length - 1],
+        next: null,
+        isLive: false
+      };
+    }
+
+    function getProgressPercent(prog, now = new Date()) {
+      if (now < prog.start) return 0;
+      if (now >= prog.end) return 100;
+      const total = prog.end - prog.start;
+      const elapsed = now - prog.start;
+      return Math.min(100, Math.max(4, Math.round((elapsed / total) * 100)));
     }
 
     function toggleSettings() {
@@ -1312,28 +987,17 @@
       const nextTheme = isDark ? "light" : "dark";
       html.setAttribute("data-theme", nextTheme);
       document.getElementById("themeBtn").textContent =
-        nextTheme === "light" ? "Passer en mode sombre" : "Passer en mode clair";
-    }
-
-    function toggleScoresView() {
-      state.view = state.view === "scores" ? "tv" : "scores";
-      document.getElementById("tvView").style.display = state.view === "tv" ? "block" : "none";
-      document.getElementById("scoresView").classList.toggle("open", state.view === "scores");
-      document.getElementById("scoresToggleBtn").classList.toggle("active", state.view === "scores");
-      render();
-    }
-
-    function changeSport(sport) {
-      state.sport = sport;
-      state.selectedCompId = null;
-      state.selectedMatchId = null;
-      renderScores();
+        nextTheme === "light" ? "🌙 Passer en mode sombre" : "☀️ Passer en mode clair";
     }
 
     function toggleHubFilter(hubName) {
       state.hubFilter = state.hubFilter === hubName ? null : hubName;
-      document.getElementById("hub-f1").classList.toggle("active", state.hubFilter === "F1");
-      document.getElementById("hub-ufc").classList.toggle("active", state.hubFilter === "UFC");
+      const f1Active = state.hubFilter === "F1";
+      const ufcActive = state.hubFilter === "UFC";
+      document.getElementById("hub-f1").classList.toggle("active", f1Active);
+      document.getElementById("hub-ufc").classList.toggle("active", ufcActive);
+      document.getElementById("pill-f1").textContent = f1Active ? "Actif ✓" : "Filtrer";
+      document.getElementById("pill-ufc").textContent = ufcActive ? "Actif ✓" : "Filtrer";
       render();
     }
 
@@ -1348,328 +1012,23 @@
       const favActive = state.onlyFavs ? "active" : "";
       const favBtnHtml = `
         <button
-          class="fav-filter-btn ${favActive}"
+          class="fav-btn ${favActive}"
           type="button"
-          title="Favoris"
-          aria-label="Favoris"
+          title="Chaînes favorites"
+          aria-label="Chaînes favorites"
           onclick="toggleOnlyFavs()"
         >★</button>
       `;
 
       const catsHtml = CATEGORIES.map((cat) => {
         const active = !state.onlyFavs && state.category === cat ? "active" : "";
-        return `<button class="cat-btn ${active}" type="button" onclick="state.onlyFavs = false; selectCategory('${cat}')">${cat}</button>`;
+        return `<button class="cat-pill ${active}" type="button" onclick="state.onlyFavs = false; selectCategory('${cat}')">${cat}</button>`;
       }).join("");
 
       bar.innerHTML = favBtnHtml + catsHtml;
     }
 
-    function renderCalendarStrip() {
-      const days = ["DIM", "LUN", "MAR", "MER", "JEU", "VEN", "SAM"];
-      const now = new Date();
-      const strip = document.getElementById("calendarStrip");
-      const items = [];
-
-      for (let offset = -3; offset <= 3; offset++) {
-        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
-        const dd = String(d.getDate()).padStart(2, "0");
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dow = offset === 0 ? "AUJ" : days[d.getDay()];
-        const active = state.selectedDateOffset === offset ? "active" : "";
-        items.push(`
-          <button class="cal-day ${active}" type="button" onclick="selectDateOffset(${offset})">
-            <span class="cal-dow">${dow}</span>
-            <span class="cal-date">${dd}.${mm}.</span>
-          </button>
-        `);
-      }
-      strip.innerHTML = items.join("");
-    }
-
-    function selectDateOffset(offset) {
-      state.selectedDateOffset = offset;
-      state.selectedMatchId = null;
-      renderScores();
-    }
-
-    function openCompetition(compId) {
-      state.selectedCompId = compId;
-      state.compSubtab = "matches";
-      state.selectedMatchId = null;
-      renderScores();
-    }
-
-    function backToCompetitions() {
-      state.selectedCompId = null;
-      state.selectedMatchId = null;
-      renderScores();
-    }
-
-    function setCompSubtab(tab) {
-      state.compSubtab = tab;
-      renderScores();
-    }
-
-    function openMatchDetail(matchId) {
-      state.selectedMatchId = matchId;
-      state.matchTab = "summary";
-      renderScores();
-    }
-
-    function closeMatchDetail() {
-      state.selectedMatchId = null;
-      renderScores();
-    }
-
-    function setMatchTab(tab) {
-      state.matchTab = tab;
-      renderScores();
-    }
-
-    function renderStandingsTable() {
-      return `
-        <table class="standings-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Équipe</th>
-              <th class="num">J</th>
-              <th class="num">G</th>
-              <th class="num">N</th>
-              <th class="num">P</th>
-              <th class="num">DB</th>
-              <th class="num">Pts</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${SAMPLE_STANDINGS.map((r) => `
-              <tr>
-                <td>${r.pos}</td>
-                <td><strong>${r.team}</strong></td>
-                <td class="num">${r.p}</td>
-                <td class="num">${r.w}</td>
-                <td class="num">${r.d}</td>
-                <td class="num">${r.l}</td>
-                <td class="num">${r.gd}</td>
-                <td class="num pts-col">${r.pts}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
-    function renderMatchDetail(match, comp) {
-      const goals = match.goals || [];
-      const cards = match.cards || [];
-      const subs = match.subs || [];
-      const stats = match.stats || {
-        possession: [50, 50],
-        shots: [8, 8],
-        shotsOnTarget: [3, 3],
-        corners: [4, 4],
-        fouls: [10, 10]
-      };
-      const lineups = match.lineups || { home: [], away: [] };
-
-      let tabContent = "";
-
-      if (state.matchTab === "summary") {
-        const goalsHtml = goals.length
-          ? goals.map((g) => `<div class="event-item"><span class="event-min">${g.min}</span><span>⚽ <strong>${g.player}</strong> (${g.team})</span></div>`).join("")
-          : `<div class="empty-msg">Aucun but renseigné.</div>`;
-
-        const cardsHtml = cards.length
-          ? cards.map((c) => {
-              const cls = c.card === "red" ? "card-red" : "card-yellow";
-              return `<div class="event-item"><span class="event-min">${c.min}</span><span><span class="card-dot ${cls}"></span><strong>${c.player}</strong> (${c.team})</span></div>`;
-            }).join("")
-          : `<div class="empty-msg">Aucun carton renseigné.</div>`;
-
-        const subsHtml = subs.length
-          ? subs.map((s) => `<div class="event-item"><span class="event-min">${s.min}</span><span>🔄 <strong>${s.inPlayer}</strong> ▲ / ${s.outPlayer} ▼ (${s.team})</span></div>`).join("")
-          : `<div class="empty-msg">Aucun changement renseigné.</div>`;
-
-        tabContent = `
-          <div class="section-label">Buteurs</div>
-          <div class="event-list">${goalsHtml}</div>
-          <div class="section-label">Cartons</div>
-          <div class="event-list">${cardsHtml}</div>
-          <div class="section-label">Changements</div>
-          <div class="event-list">${subsHtml}</div>
-        `;
-      } else if (state.matchTab === "stats") {
-        const rows = [
-          { label: "Possession (%)", h: stats.possession[0], a: stats.possession[1] },
-          { label: "Tirs", h: stats.shots[0], a: stats.shots[1] },
-          { label: "Tirs cadrés", h: stats.shotsOnTarget[0], a: stats.shotsOnTarget[1] },
-          { label: "Corners", h: stats.corners[0], a: stats.corners[1] },
-          { label: "Fautes", h: stats.fouls[0], a: stats.fouls[1] }
-        ];
-
-        tabContent = rows.map((r) => {
-          const total = (r.h + r.a) || 1;
-          const hPct = Math.round((r.h / total) * 100);
-          const aPct = 100 - hPct;
-          return `
-            <div class="stat-row">
-              <div class="stat-head">
-                <span>${r.h}</span>
-                <span>${r.label}</span>
-                <span>${r.a}</span>
-              </div>
-              <div class="stat-bars">
-                <div class="stat-bar-home" style="width:${hPct}%"></div>
-                <div class="stat-bar-away" style="width:${aPct}%"></div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      } else if (state.matchTab === "lineups") {
-        tabContent = `
-          <div class="lineups-grid">
-            <div class="lineup-card">
-              <div class="lineup-title">${match.home}</div>
-              ${lineups.home.map((p, idx) => `<div class="player-line">${idx + 1}. ${p}</div>`).join("") || `<div class="empty-msg">Composition indisponible.</div>`}
-            </div>
-            <div class="lineup-card">
-              <div class="lineup-title">${match.away}</div>
-              ${lineups.away.map((p, idx) => `<div class="player-line">${idx + 1}. ${p}</div>`).join("") || `<div class="empty-msg">Composition indisponible.</div>`}
-            </div>
-          </div>
-        `;
-      } else if (state.matchTab === "standings") {
-        tabContent = renderStandingsTable();
-      }
-
-      return `
-        <div class="match-detail">
-          <div class="match-hero">
-            <div class="match-hero-top">
-              <span>${comp.name} • ${match.status}</span>
-              <button class="icon-btn" type="button" onclick="closeMatchDetail()">Fermer le match</button>
-            </div>
-            <div class="match-scoreboard">
-              <div class="team-box">${match.home}</div>
-              <div class="score-box">${match.hScore} - ${match.aScore}</div>
-              <div class="team-box">${match.away}</div>
-            </div>
-          </div>
-          <div class="subtabs">
-            <button class="subtab-btn ${state.matchTab === "summary" ? "active" : ""}" type="button" onclick="setMatchTab('summary')">Résumé (Buts / Cartons / Changements)</button>
-            <button class="subtab-btn ${state.matchTab === "stats" ? "active" : ""}" type="button" onclick="setMatchTab('stats')">Stats</button>
-            <button class="subtab-btn ${state.matchTab === "lineups" ? "active" : ""}" type="button" onclick="setMatchTab('lineups')">Compositions</button>
-            <button class="subtab-btn ${state.matchTab === "standings" ? "active" : ""}" type="button" onclick="setMatchTab('standings')">Classement</button>
-          </div>
-          <div class="detail-body">${tabContent}</div>
-        </div>
-      `;
-    }
-
-    function renderScores() {
-      renderCalendarStrip();
-      const container = document.getElementById("scoresContent");
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      if (state.sport !== "football") {
-        const label = state.sport === "f1" ? "Formule 1" : "UFC / MMA";
-        container.innerHTML = `<div class="empty-msg">${label} — Calendrier & résultats prêts à être connectés.</div>`;
-        return;
-      }
-
-      if (state.selectedCompId) {
-        const comp = COMPETITIONS.find((c) => c.id === state.selectedCompId);
-        const matches = SAMPLE_MATCHES[comp.id] || [];
-        const selectedMatch = matches.find((m) => m.id === state.selectedMatchId);
-
-        let bodyHtml = "";
-        if (state.compSubtab === "matches") {
-          bodyHtml = matches.length
-            ? matches.map((m) => {
-                const isLive = m.status === "LIVE";
-                return `
-                  <div class="match-row" onclick="openMatchDetail('${m.id}')">
-                    <span class="match-status ${isLive ? "is-live" : ""}">${m.status}</span>
-                    <div class="match-teams">
-                      <span>${m.home}</span>
-                      <span>${m.away}</span>
-                    </div>
-                    <div class="match-scores">
-                      <span>${m.hScore}</span>
-                      <span>${m.aScore}</span>
-                    </div>
-                  </div>
-                `;
-              }).join("")
-            : `<div class="empty-msg">Aucun match programmé pour cette date.</div>`;
-        } else {
-          bodyHtml = renderStandingsTable();
-        }
-
-        const detailHtml = selectedMatch ? renderMatchDetail(selectedMatch, comp) : "";
-
-        container.innerHTML = `
-          <div class="comp-detail">
-            <div class="comp-banner">
-              <div class="comp-left">
-                ${renderCompIcon(comp)}
-                <div>
-                  <div class="comp-title">${comp.name}</div>
-                  <div class="comp-sub">${comp.region}</div>
-                </div>
-              </div>
-              <button class="icon-btn" type="button" onclick="backToCompetitions()">← Compétitions</button>
-            </div>
-            <div class="subtabs">
-              <button class="subtab-btn ${state.compSubtab === "matches" ? "active" : ""}" type="button" onclick="setCompSubtab('matches')">Matchs</button>
-              <button class="subtab-btn ${state.compSubtab === "standings" ? "active" : ""}" type="button" onclick="setCompSubtab('standings')">Classement</button>
-            </div>
-            <div>${bodyHtml}</div>
-          </div>
-          ${detailHtml}
-        `;
-        return;
-      }
-
-      const filteredComps = COMPETITIONS.filter((c) => {
-        if (!query) return true;
-        const matchesList = SAMPLE_MATCHES[c.id] || [];
-        const hay = `${c.name} ${c.region} ${matchesList.map(m => m.home + " " + m.away).join(" ")}`.toLowerCase();
-        return hay.includes(query);
-      });
-
-      if (!filteredComps.length) {
-        container.innerHTML = `<div class="empty-msg">Aucune compétition trouvée.</div>`;
-        return;
-      }
-
-      container.innerHTML = `
-        <div class="comp-list">
-          ${filteredComps.map((c) => {
-            const count = (SAMPLE_MATCHES[c.id] || []).length;
-            return `
-              <div class="comp-row" onclick="openCompetition('${c.id}')">
-                <div class="comp-left">
-                  ${renderCompIcon(c)}
-                  <div>
-                    <div class="comp-title">${c.name}</div>
-                    <div class="comp-sub">${c.region}</div>
-                  </div>
-                </div>
-                <span class="comp-count">${count}</span>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `;
-    }
-
     function render() {
-      if (state.view === "scores") {
-        renderScores();
-        return;
-      }
-
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const now = new Date();
       const listEl = document.getElementById("channelList");
@@ -1679,7 +1038,7 @@
         if (!state.onlyFavs && state.category !== "Tout" && ch.cat !== state.category) return false;
 
         const progs = scheduleByChannel[ch.id] || [];
-        const current = getCurrentProgram(progs, now);
+        const { current } = getCurrentAndNext(progs, now);
 
         if (state.hubFilter) {
           const haystackHub = `${ch.name} ${current.title} ${current.cat} ${progs.map(p => p.title + " " + p.cat).join(" ")}`.toLowerCase();
@@ -1695,35 +1054,55 @@
       });
 
       if (filteredChannels.length === 0) {
-        listEl.innerHTML = `<div class="empty-msg">Aucune chaîne ou programme trouvé.</div>`;
+        listEl.innerHTML = `<div class="empty-state">Aucune chaîne ou émission ne correspond à ce filtre.</div>`;
         return;
       }
 
       listEl.innerHTML = filteredChannels.map((ch) => {
         const progs = scheduleByChannel[ch.id] || [];
-        const current = getCurrentProgram(progs, now);
-        const isLive = now >= current.start && now < current.end;
+        const { current, next, isLive } = getCurrentAndNext(progs, now);
+        const pct = isLive ? getProgressPercent(current, now) : 0;
         const isSelected = state.selectedChannelId === ch.id ? "selected" : "";
         const isFav = favorites.includes(ch.id);
 
         return `
-          <div class="channel-row ${isSelected}" onclick="openChannelDay('${ch.id}')">
+          <article class="channel-card ${isSelected}" onclick="openChannelDay('${ch.id}')">
             <button
-              class="star-btn ${isFav ? "is-fav" : ""}"
+              class="star-toggle ${isFav ? "is-fav" : ""}"
               type="button"
               title="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}"
               onclick="toggleFavorite(event, '${ch.id}')"
             >${isFav ? "★" : "☆"}</button>
-            <div class="channel-left">
-              <div class="ch-badge" style="background:${ch.color}">${ch.short}</div>
-              <span class="ch-name">${ch.name}</span>
+
+            <div class="channel-identity">
+              <div class="ch-logo" style="background:${ch.gradient}">${ch.short}</div>
+              <div class="ch-meta">
+                <div class="ch-name">${ch.name}</div>
+                <div class="ch-cat-label">${ch.cat}</div>
+              </div>
             </div>
-            <div class="current-line">
-              ${isLive ? `<span class="live-dot" title="En cours"></span>` : ""}
-              <span class="prog-time">${formatHM(current.start)}</span>
-              <span class="prog-title">${current.title}</span>
+
+            <div class="program-now">
+              <div class="program-top-line">
+                ${isLive
+                  ? `<span class="live-pill"><span class="live-dot"></span>Direct</span>`
+                  : `<span class="prog-hour">${formatHM(current.start)}</span>`}
+                <span class="prog-title">${current.title}</span>
+              </div>
+              <div class="program-bottom-line">
+                ${isLive ? `
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${pct}%"></div>
+                  </div>
+                ` : ""}
+                <span class="next-hint">
+                  ${next ? `À suivre ${formatHM(next.start)} · ${next.title}` : `Fin à ${formatHM(current.end)}`}
+                </span>
+              </div>
             </div>
-          </div>
+
+            <span class="chevron">›</span>
+          </article>
         `;
       }).join("");
     }
@@ -1732,8 +1111,9 @@
       state.selectedChannelId = channelId;
       render();
       renderDayPanel();
-      document.getElementById("dayPanel").classList.add("open");
-      document.getElementById("dayPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const panel = document.getElementById("dayPanel");
+      panel.classList.add("open");
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function closeDayPanel() {
@@ -1745,8 +1125,8 @@
     function toggleHidePast() {
       state.hidePast = !state.hidePast;
       document.getElementById("hidePastBtn").textContent = state.hidePast
-        ? "Afficher émissions terminées"
-        : "Masquer émissions terminées";
+        ? "Afficher terminés"
+        : "Masquer terminés";
       renderDayPanel();
     }
 
@@ -1755,7 +1135,11 @@
       if (!ch) return;
 
       const now = new Date();
-      document.getElementById("dayTitle").textContent = `${ch.name} — Programme de la journée`;
+      const logoEl = document.getElementById("dayLogo");
+      logoEl.textContent = ch.short;
+      logoEl.style.background = ch.gradient;
+      document.getElementById("dayTitle").textContent = ch.name;
+      document.getElementById("daySubtitle").textContent = `${ch.cat} · Grille horaire du jour`;
 
       let slots = scheduleByChannel[ch.id] || [];
       if (state.hidePast) {
@@ -1764,28 +1148,30 @@
 
       const slotsEl = document.getElementById("daySlots");
       if (slots.length === 0) {
-        slotsEl.innerHTML = `<div class="empty-msg">Aucune émission restante à afficher.</div>`;
+        slotsEl.innerHTML = `<div class="empty-state">Aucune émission restante à afficher.</div>`;
         return;
       }
 
       slotsEl.innerHTML = slots.map((s) => {
         const isNow = now >= s.start && now < s.end;
         const isPast = now >= s.end;
-        const cls = isNow ? "slot-item is-now" : isPast ? "slot-item is-past" : "slot-item";
+        const cls = isNow ? "slot-row is-now" : isPast ? "slot-row is-past" : "slot-row";
 
         return `
           <div class="${cls}">
-            <div class="slot-hour">${formatHM(s.start)}</div>
-            <div class="slot-info">
-              <div class="slot-name">${s.title}</div>
-              <div class="slot-cat">${s.cat} • ${formatHM(s.start)} – ${formatHM(s.end)}</div>
+            <div class="slot-time">${formatHM(s.start)}</div>
+            <div class="slot-body">
+              <div class="slot-title">${s.title}</div>
+              <div class="slot-sub">${s.cat} · ${formatHM(s.start)} – ${formatHM(s.end)} (${s.durMin} min)</div>
             </div>
-            ${isNow ? `<span class="badge-now">EN COURS</span>` : ""}
+            ${isNow ? `<span class="live-pill"><span class="live-dot"></span>En cours</span>` : ""}
           </div>
         `;
       }).join("");
     }
 
+    updateClock();
+    setInterval(updateClock, 30000);
     renderCategories();
     render();
   </script>
