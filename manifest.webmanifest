@@ -1,11 +1,15 @@
 {
+  "background_color": "#090b10",
+  "dir": "ltr",
+  "display": "standalone",
   "name": "Guide TV",
   "short_name": "Guide TV",
-  "start_url": "./",
+  "orientation": "any",
   "scope": "./",
-  "display": "standalone",
-  "background_color": "#090b10",
+  "start_url": "./",
   "theme_color": "#090b10",
+  "description": "Guide TV en direct, grille des programmes et sport",
+  "lang": "fr",
   "icons": [
     {
       "src": "./icon-192.png",
