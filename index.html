@@ -458,14 +458,6 @@
       margin-top: 2px;
     }
 
-    .event-channel {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-align: right;
-      flex-shrink: 0;
-    }
-
     .filter-bar {
       display: flex;
       gap: 8px;
@@ -902,7 +894,7 @@
         <input
           id="searchInput"
           type="search"
-          placeholder="Rechercher un film, un Grand Prix F1, un combat UFC, une chaîne..."
+          placeholder="Rechercher un film, un Grand Prix F1, un combat, une chaîne..."
           oninput="render()"
         />
       </div>
@@ -916,7 +908,7 @@
             <span class="hub-kicker">Essais · Qualifs · Course</span>
             <div class="hub-name">Formule 1</div>
           </div>
-          <span class="hub-pill" id="pill-f1">Horaires</span>
+          <span class="hub-pill" id="pill-f1">Séances</span>
         </div>
       </div>
 
@@ -924,7 +916,7 @@
         <div class="hub-bg"></div>
         <div class="hub-overlay">
           <div>
-            <span class="hub-kicker">Carte complète & Combats</span>
+            <span class="hub-kicker">Liste de tous les combats</span>
             <div class="hub-name">UFC</div>
           </div>
           <span class="hub-pill" id="pill-ufc">Combats</span>
@@ -1063,97 +1055,132 @@
     const UPCOMING_EVENTS = {
       F1: [
         {
-          group: "Prochain Grand Prix · GP de Bahreïn (Circuit de Sakhir)",
-          when: "Vendredi 12 mars · 12h30 & 16h00",
+          group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
+          when: "Vendredi 12 mars",
           title: "Essais Libres 1 & Qualifications Sprint",
-          detail: "Week-end format Sprint · Ouverture de la saison",
-          channel: "Canal+ Sport"
+          detail: "Week-end format Sprint · Ouverture de la saison 2027"
         },
         {
-          group: "Prochain Grand Prix · GP de Bahreïn (Circuit de Sakhir)",
+          group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
           when: "Samedi 13 mars · 13h00",
           title: "Course Sprint — GP de Bahreïn",
-          detail: "15h00 heure locale (13h00 heure de Paris)",
-          channel: "Canal+ Sport"
+          detail: "15h00 heure locale (13h00 heure de Paris)"
         },
         {
-          group: "Prochain Grand Prix · GP de Bahreïn (Circuit de Sakhir)",
+          group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
           when: "Samedi 13 mars · 17h00",
           title: "Qualifications — GP de Bahreïn",
-          detail: "Q1, Q2, Q3 pour la grille de départ du dimanche",
-          channel: "Canal+ Sport"
+          detail: "19h00 heure locale (17h00 heure de Paris)"
         },
         {
-          group: "Prochain Grand Prix · GP de Bahreïn (Circuit de Sakhir)",
+          group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
           when: "Dimanche 14 mars · 16h00",
           title: "Course — Grand Prix de Bahreïn",
-          detail: "Départ à 18h00 heure locale (16h00 heure de Paris)",
-          channel: "Canal+ / Canal+ Sport"
+          detail: "18h00 heure locale (16h00 heure de Paris)"
         },
         {
           group: "Grands Prix suivants (Horaires Course · Heure de Paris)",
           when: "Dimanche 21 mars · 19h00",
-          title: "GP d'Arabie Saoudite (Djeddah) — Qualifs sam. 18h00",
-          detail: "Course nocturne sur le circuit de la Corniche",
-          channel: "Canal+ / Canal+ Sport"
+          title: "GP d'Arabie Saoudite (Djeddah)",
+          detail: "Qualifications samedi 18h00 · Course dimanche 19h00"
         },
         {
           group: "Grands Prix suivants (Horaires Course · Heure de Paris)",
           when: "Dimanche 4 avril · 07h00",
-          title: "GP d'Australie (Melbourne) — Sprint sam. 04h00 · Qualifs 08h00",
-          detail: "Circuit d'Albert Park · Week-end format Sprint",
-          channel: "Canal+ / Canal+ Sport"
+          title: "GP d'Australie (Melbourne)",
+          detail: "Sprint samedi 04h00 · Qualifications 08h00 · Course dimanche 07h00"
+        },
+        {
+          group: "Grands Prix suivants (Horaires Course · Heure de Paris)",
+          when: "Dimanche 11 avril · 08h00",
+          title: "GP du Japon (Suzuka)",
+          detail: "Week-end format Sprint"
+        },
+        {
+          group: "Grands Prix suivants (Horaires Course · Heure de Paris)",
+          when: "Dimanche 18 avril · 09h00",
+          title: "GP de Chine (Shanghai)",
+          detail: "Qualifications samedi 09h00 · Course dimanche 09h00"
         }
       ],
       UFC: [
         {
           group: "UFC 335 : Oliveira vs. Lopes · Carte Principale (Dim. 13 déc. · dès 03h00)",
-          when: "Dimanche 13 déc. · ~05h00",
-          title: "Charles Oliveira (c) vs. Diego Lopes",
-          detail: "Main Event · Championnat Poids Légers (Lightweight)",
-          channel: "RMC Sport 1"
+          when: "Main Event",
+          title: "Charles Oliveira vs. Diego Lopes",
+          detail: "Poids légers · Ceinture BMF"
         },
         {
           group: "UFC 335 : Oliveira vs. Lopes · Carte Principale (Dim. 13 déc. · dès 03h00)",
-          when: "Dimanche 13 déc. · ~04h30",
+          when: "Co-Main Event",
           title: "Alex Pereira vs. Sergei Pavlovich",
-          detail: "Co-Main Event · Poids Lourds (Heavyweight)",
-          channel: "RMC Sport 1"
+          detail: "Poids lourds"
         },
         {
           group: "UFC 335 : Oliveira vs. Lopes · Carte Principale (Dim. 13 déc. · dès 03h00)",
-          when: "Dimanche 13 déc. · ~04h00",
+          when: "Carte Principale",
           title: "Brandon Moreno vs. Charles Johnson",
-          detail: "Poids Mouches (Flyweight)",
-          channel: "RMC Sport 1"
+          detail: "Poids mouches"
         },
         {
           group: "UFC 335 : Oliveira vs. Lopes · Carte Principale (Dim. 13 déc. · dès 03h00)",
-          when: "Dimanche 13 déc. · ~03h30",
+          when: "Carte Principale",
           title: "King Green vs. Jared Gordon",
-          detail: "Poids Intermédiaire (Catchweight 165 lbs)",
-          channel: "RMC Sport 1"
+          detail: "Catchweight"
         },
         {
           group: "UFC 335 : Oliveira vs. Lopes · Carte Principale (Dim. 13 déc. · dès 03h00)",
-          when: "Dimanche 13 déc. · 03h00",
-          title: "Damian Pinas vs. Christopher Ewert",
-          detail: "Ouverture Carte Principale · Poids Mi-Lourds",
-          channel: "RMC Sport 1"
+          when: "Carte Principale",
+          title: "Damian Pinas vs. Chris Ewert",
+          detail: "Poids mi-lourds"
         },
         {
           group: "UFC 335 · Carte Préliminaire (Dim. 13 déc. · dès 01h00)",
-          when: "Dimanche 13 déc. · 01h00 – 03h00",
-          title: "Kyler Phillips vs. Ethyn Ewing · Chase Hooper vs. Chris Padilla",
-          detail: "Ainsi que Chris Gutiérrez vs. Cody Haddon et Quentin Pasley vs. Junior Tafa",
-          channel: "UFC Fight Pass / RMC Sport"
+          when: "Préliminaires",
+          title: "Kyler Phillips vs. Ethyn Ewing",
+          detail: "Poids coqs"
         },
         {
-          group: "UFC 335 · Préliminaires Matinales (Sam. 12 déc. · dès 23h00)",
-          when: "Samedi 12 déc. · 23h00 – 01h00",
-          title: "J. Cavalcanti vs. M. Montague · M. Wellmaker vs. J. Yannis",
-          detail: "Ainsi que Angela Hill vs. Shanelle Dyer et Roque Conceição Jr. vs. Nilson Rojas",
-          channel: "UFC Fight Pass"
+          group: "UFC 335 · Carte Préliminaire (Dim. 13 déc. · dès 01h00)",
+          when: "Préliminaires",
+          title: "Chase Hooper vs. Chris Padilla",
+          detail: "Poids légers"
+        },
+        {
+          group: "UFC 335 · Carte Préliminaire (Dim. 13 déc. · dès 01h00)",
+          when: "Préliminaires",
+          title: "Chris Gutiérrez vs. Cody Haddon",
+          detail: "Poids coqs"
+        },
+        {
+          group: "UFC 335 · Carte Préliminaire (Dim. 13 déc. · dès 01h00)",
+          when: "Préliminaires",
+          title: "Quentin Pasley vs. Junior Tafa",
+          detail: "Poids mi-lourds"
+        },
+        {
+          group: "UFC 335 · Carte Préliminaire Matinale (Sam. 12 déc. · dès 23h00)",
+          when: "Early Prelims",
+          title: "Jacqueline Cavalcanti vs. Michelle Montague",
+          detail: "Poids coqs féminins"
+        },
+        {
+          group: "UFC 335 · Carte Préliminaire Matinale (Sam. 12 déc. · dès 23h00)",
+          when: "Early Prelims",
+          title: "Malcolm Wellmaker vs. John Yannis",
+          detail: "Poids plumes"
+        },
+        {
+          group: "UFC 335 · Carte Préliminaire Matinale (Sam. 12 déc. · dès 23h00)",
+          when: "Early Prelims",
+          title: "Angela Hill vs. Shanelle Dyer",
+          detail: "Poids pailles féminins"
+        },
+        {
+          group: "UFC 335 · Carte Préliminaire Matinale (Sam. 12 déc. · dès 23h00)",
+          when: "Early Prelims",
+          title: "Roque Conceição vs. Nilson Rojas",
+          detail: "Poids mouches"
         }
       ]
     };
@@ -1246,4 +1273,482 @@
       if (text.includes("sport") || text.includes("foot") || text.includes("f1") || text.includes("ufc") || text.includes("équipe") || text.includes("bein") || text.includes("eurosport") || text.includes("golf") || text.includes("equidia") || text.includes("automoto")) {
         return "Sport";
       }
-      if (
+      if (text.includes("ciné") || text.includes("cine") || text.includes("film") || text.includes("box office") || text.includes("grand écran") || text.includes("13e rue") || text.includes("action")) {
+        return "Cinéma";
+      }
+      if (text.includes("gulli") || text.includes("kids") || text.includes("boomerang") || text.includes("canal j") || text.includes("cartoon") || text.includes("disney") || text.includes("dreamworks") || text.includes("jeunesse")) {
+        return "Jeunesse";
+      }
+      return "Généralistes";
+    }
+
+    function parseXmltvDate(str) {
+      if (!str) return null;
+      const match = str.trim().match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?\s*([+-]\d{4}|Z)?$/);
+      if (!match) return null;
+      const [, y, m, d, H, M, S = "00", tz] = match;
+      if (tz === "Z") return new Date(Date.UTC(+y, +m - 1, +d, +H, +M, +S));
+      if (tz && /^[+-]\d{4}$/.test(tz)) {
+        const sign = tz[0] === "-" ? -1 : 1;
+        const offMin = sign * (parseInt(tz.slice(1, 3), 10) * 60 + parseInt(tz.slice(3, 5), 10));
+        return new Date(Date.UTC(+y, +m - 1, +d, +H, +M, +S) - offMin * 60000);
+      }
+      return new Date(+y, +m - 1, +d, +H, +M, +S);
+    }
+
+    function parseXmltvText(xmlText, sourceLabel = "XMLTV") {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, "application/xml");
+      if (doc.querySelector("parsererror")) throw new Error("Fichier XMLTV invalide");
+
+      const chNodes = Array.from(doc.querySelectorAll("channel"));
+      const progNodes = Array.from(doc.querySelectorAll("programme"));
+      if (!chNodes.length && !progNodes.length) throw new Error("Aucune chaîne ou programme trouvé dans le XMLTV");
+
+      const parsedChannels = chNodes.map((node, idx) => {
+        const id = node.getAttribute("id") || `ch_${idx}`;
+        const displayName = node.querySelector("display-name")?.textContent?.trim() || id;
+        const short = displayName.replace(/[^A-Za-z0-9+]/g, "").slice(0, 4).toUpperCase() || "TV";
+        return {
+          id,
+          name: displayName,
+          cat: inferCategory(displayName),
+          short,
+          gradient: pickGradient(idx)
+        };
+      });
+
+      const knownIds = new Set(parsedChannels.map((c) => c.id));
+      const newSchedule = {};
+      for (const ch of parsedChannels) newSchedule[ch.id] = [];
+
+      for (const pNode of progNodes) {
+        const chId = pNode.getAttribute("channel");
+        if (!chId) continue;
+        if (!knownIds.has(chId)) {
+          knownIds.add(chId);
+          const idx = parsedChannels.length;
+          parsedChannels.push({
+            id: chId,
+            name: chId,
+            cat: inferCategory(chId),
+            short: chId.slice(0, 4).toUpperCase(),
+            gradient: pickGradient(idx)
+          });
+          newSchedule[chId] = [];
+        }
+
+        const start = parseXmltvDate(pNode.getAttribute("start"));
+        const stop = parseXmltvDate(pNode.getAttribute("stop"));
+        if (!start) continue;
+        const end = stop && stop > start ? stop : new Date(start.getTime() + 60 * 60000);
+        const title = pNode.querySelector("title")?.textContent?.trim() || "Programme";
+        const cat = pNode.querySelector("category")?.textContent?.trim() || inferCategory(title);
+        newSchedule[chId].push({ start, end, title, cat });
+      }
+
+      for (const chId of Object.keys(newSchedule)) {
+        newSchedule[chId].sort((a, b) => a.start - b.start);
+      }
+
+      channelsData = parsedChannels;
+      scheduleByChannel = newSchedule;
+      state.selectedChannelId = null;
+      document.getElementById("dayPanel").classList.remove("open");
+
+      const totalProgs = Object.values(newSchedule).reduce((acc, arr) => acc + arr.length, 0);
+      document.getElementById("xmltvStatus").textContent = `Source active : ${sourceLabel}`;
+      document.getElementById("xmltvStats").textContent = `${channelsData.length} chaînes · ${totalProgs} programmes`;
+      render();
+    }
+
+    async function loadXmltvFromUrl(url, saveToStorage = true) {
+      const statusEl = document.getElementById("xmltvStatus");
+      statusEl.textContent = `Chargement de ${url}...`;
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        parseXmltvText(text, url);
+        if (saveToStorage) localStorage.setItem(STORAGE_XMLTV_URL_KEY, url);
+      } catch (err) {
+        statusEl.textContent = `Échec du chargement (${err.message}). Repli sur la grille complète.`;
+        channelsData = [...DEFAULT_CHANNELS];
+        scheduleByChannel = buildFullDaySchedule(channelsData);
+        document.getElementById("xmltvStats").textContent = `${channelsData.length} chaînes`;
+        render();
+      }
+    }
+
+    function applyXmltvUrl() {
+      const url = document.getElementById("xmltvUrlInput").value.trim();
+      if (!url) return resetXmltvDefault();
+      loadXmltvFromUrl(url, true);
+    }
+
+    function handleXmltvFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.removeItem(STORAGE_XMLTV_URL_KEY);
+          document.getElementById("xmltvUrlInput").value = "";
+          parseXmltvText(String(reader.result || ""), `Fichier local (${file.name})`);
+        } catch (err) {
+          document.getElementById("xmltvStatus").textContent = `Erreur fichier : ${err.message}`;
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function resetXmltvDefault() {
+      localStorage.removeItem(STORAGE_XMLTV_URL_KEY);
+      document.getElementById("xmltvUrlInput").value = "";
+      channelsData = [...DEFAULT_CHANNELS];
+      scheduleByChannel = buildFullDaySchedule(channelsData);
+      document.getElementById("xmltvStatus").textContent = "Source active : Grille complète intégrée";
+      document.getElementById("xmltvStats").textContent = `${channelsData.length} chaînes`;
+      state.selectedChannelId = null;
+      document.getElementById("dayPanel").classList.remove("open");
+      render();
+    }
+
+    function applyTheme(theme) {
+      const normalized = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", normalized);
+      localStorage.setItem(STORAGE_THEME_KEY, normalized);
+      const btn = document.getElementById("themeBtn");
+      if (btn) {
+        btn.textContent = normalized === "dark" ? "☀️ Passer en mode clair" : "🌙 Passer en mode sombre";
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    function toggleSettings() {
+      document.getElementById("settingsPanel").classList.toggle("open");
+    }
+
+    function formatTime(date) {
+      return date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "short" });
+      document.getElementById("liveClock").textContent = `${dateStr} · ${formatTime(now)}`;
+    }
+
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(favorites));
+    }
+
+    function toggleFavorite(event, channelId) {
+      event.stopPropagation();
+      if (favorites.includes(channelId)) {
+        favorites = favorites.filter((id) => id !== channelId);
+      } else {
+        favorites.push(channelId);
+      }
+      saveFavorites();
+      render();
+    }
+
+    function getChannelSchedule(channelId) {
+      return scheduleByChannel[channelId] || [];
+    }
+
+    function getCurrentAndNext(slots, now = new Date()) {
+      if (!slots.length) {
+        return {
+          current: { title: "Programme indisponible", cat: "Direct", start: now, end: now },
+          next: null,
+          pct: 0,
+          isLive: false
+        };
+      }
+      let current = slots.find((s) => now >= s.start && now < s.end);
+      let next = null;
+      if (current) {
+        next = slots[slots.indexOf(current) + 1] || null;
+      } else {
+        next = slots.find((s) => s.start > now) || null;
+        current = next || slots[slots.length - 1];
+      }
+      const total = Math.max(1, current.end - current.start);
+      const elapsed = Math.min(total, Math.max(0, now - current.start));
+      const pct = now >= current.start && now < current.end ? Math.round((elapsed / total) * 100) : 0;
+      return { current, next, pct, isLive: now >= current.start && now < current.end };
+    }
+
+    function toggleHubEvents(hub) {
+      if (state.activeEventHub === hub) {
+        closeEventsPanel();
+        return;
+      }
+      state.activeEventHub = hub;
+      renderEventsPanel();
+    }
+
+    function closeEventsPanel() {
+      state.activeEventHub = null;
+      document.getElementById("eventsPanel").classList.remove("open");
+      renderHubs();
+    }
+
+    function renderEventsPanel() {
+      const panel = document.getElementById("eventsPanel");
+      const titleEl = document.getElementById("eventsTitle");
+      const subtitleEl = document.getElementById("eventsSubtitle");
+      const listEl = document.getElementById("eventsList");
+      renderHubs();
+
+      if (!state.activeEventHub) {
+        panel.classList.remove("open");
+        return;
+      }
+
+      const items = UPCOMING_EVENTS[state.activeEventHub] || [];
+      titleEl.textContent = state.activeEventHub === "F1"
+        ? "Formule 1 — Séances & Grands Prix"
+        : "UFC 335 — Liste de tous les combats";
+      subtitleEl.textContent = state.activeEventHub === "F1"
+        ? "Horaires en heure française (CET)"
+        : "T-Mobile Arena, Las Vegas · Nuit du sam. 12 au dim. 13 déc. (Heure de Paris)";
+
+      let html = "";
+      let lastGroup = "";
+      for (const ev of items) {
+        if (ev.group && ev.group !== lastGroup) {
+          html += `<div class="event-group-label">${ev.group}</div>`;
+          lastGroup = ev.group;
+        }
+        html += `
+          <div class="event-card">
+            <div>
+              <div class="event-when">${ev.when}</div>
+              <div class="event-name">${ev.title}</div>
+              ${ev.detail ? `<div class="event-detail">${ev.detail}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      listEl.innerHTML = html;
+      panel.classList.add("open");
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoriesBar");
+      bar.innerHTML = "";
+
+      const favBtn = document.createElement("button");
+      favBtn.type = "button";
+      favBtn.className = `fav-btn ${state.onlyFavs ? "active" : ""}`;
+      favBtn.title = "Chaînes favorites";
+      favBtn.textContent = state.onlyFavs ? "★" : "☆";
+      favBtn.onclick = () => {
+        state.onlyFavs = !state.onlyFavs;
+        render();
+      };
+      bar.appendChild(favBtn);
+
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-pill ${!state.onlyFavs && state.category === cat ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          state.onlyFavs = false;
+          state.category = cat;
+          render();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderHubs() {
+      const f1Card = document.getElementById("hub-f1");
+      const ufcCard = document.getElementById("hub-ufc");
+      const f1Pill = document.getElementById("pill-f1");
+      const ufcPill = document.getElementById("pill-ufc");
+
+      f1Card.classList.toggle("active", state.activeEventHub === "F1");
+      ufcCard.classList.toggle("active", state.activeEventHub === "UFC");
+      f1Pill.textContent = state.activeEventHub === "F1" ? "Ouvert" : "Séances";
+      ufcPill.textContent = state.activeEventHub === "UFC" ? "Ouvert" : "Combats";
+    }
+
+    function render() {
+      updateClock();
+      renderHubs();
+      renderCategories();
+
+      const now = new Date();
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const listEl = document.getElementById("channelList");
+      listEl.innerHTML = "";
+
+      const filtered = channelsData.filter((ch) => {
+        const slots = getChannelSchedule(ch.id);
+        if (state.onlyFavs && !favorites.includes(ch.id)) return false;
+        if (!state.onlyFavs && state.category !== "Tout" && ch.cat !== state.category) return false;
+        if (query) {
+          const matchCh = ch.name.toLowerCase().includes(query) || ch.cat.toLowerCase().includes(query);
+          const matchProg = slots.some((s) =>
+            s.title.toLowerCase().includes(query) || (s.cat && s.cat.toLowerCase().includes(query))
+          );
+          if (!matchCh && !matchProg) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">Aucune chaîne ou programme ne correspond à ce filtre.</div>`;
+        return;
+      }
+
+      filtered.forEach((ch) => {
+        const slots = getChannelSchedule(ch.id);
+        const { current, next, pct, isLive } = getCurrentAndNext(slots, now);
+        const isFav = favorites.includes(ch.id);
+        const isSelected = state.selectedChannelId === ch.id;
+
+        const card = document.createElement("article");
+        card.className = `channel-card ${isSelected ? "selected" : ""}`;
+        card.onclick = () => openDayPanel(ch.id);
+
+        card.innerHTML = `
+          <button
+            type="button"
+            class="star-toggle ${isFav ? "is-fav" : ""}"
+            title="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}"
+            aria-label="Favori"
+          >${isFav ? "★" : "☆"}</button>
+
+          <div class="channel-identity">
+            <div class="ch-logo" style="background:${ch.gradient};">${ch.short}</div>
+            <div class="ch-meta">
+              <div class="ch-name">${ch.name}</div>
+              <div class="ch-cat-label">${ch.cat}</div>
+            </div>
+          </div>
+
+          <div class="program-now">
+            <div class="program-top-line">
+              ${isLive ? `<span class="live-pill"><span class="live-dot"></span>Direct</span>` : ""}
+              <span class="prog-hour">${formatTime(current.start)}</span>
+              <span class="prog-title" title="${current.title}">${current.title}</span>
+            </div>
+            <div class="program-bottom-line">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%;"></div>
+              </div>
+              <span class="next-hint">${next ? `Ensuite ${formatTime(next.start)} · ${next.title}` : "Fin de grille"}</span>
+            </div>
+          </div>
+
+          <span class="chevron">›</span>
+        `;
+
+        card.querySelector(".star-toggle").onclick = (e) => toggleFavorite(e, ch.id);
+        listEl.appendChild(card);
+      });
+
+      if (state.selectedChannelId) {
+        renderDaySlots(state.selectedChannelId, now);
+      }
+    }
+
+    function openDayPanel(channelId) {
+      state.selectedChannelId = channelId;
+      const panel = document.getElementById("dayPanel");
+      panel.classList.add("open");
+      render();
+      renderDaySlots(channelId, new Date());
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeDayPanel() {
+      state.selectedChannelId = null;
+      document.getElementById("dayPanel").classList.remove("open");
+      render();
+    }
+
+    function toggleHidePast() {
+      state.hidePast = !state.hidePast;
+      document.getElementById("hidePastBtn").textContent = state.hidePast
+        ? "Afficher terminés"
+        : "Masquer terminés";
+      if (state.selectedChannelId) {
+        renderDaySlots(state.selectedChannelId, new Date());
+      }
+    }
+
+    function renderDaySlots(channelId, now = new Date()) {
+      const ch = channelsData.find((c) => c.id === channelId);
+      if (!ch) return;
+
+      const logoEl = document.getElementById("dayLogo");
+      logoEl.textContent = ch.short;
+      logoEl.style.background = ch.gradient;
+
+      document.getElementById("dayTitle").textContent = `${ch.name} — Programme de la journée`;
+      document.getElementById("daySubtitle").textContent = `${ch.cat} · Grille horaire complète`;
+
+      const slotsEl = document.getElementById("daySlots");
+      slotsEl.innerHTML = "";
+
+      let slots = getChannelSchedule(channelId);
+      if (state.hidePast) {
+        slots = slots.filter((s) => s.end > now);
+      }
+
+      if (!slots.length) {
+        slotsEl.innerHTML = `<div class="empty-state">Aucun programme restant sur ce créneau.</div>`;
+        return;
+      }
+
+      slots.forEach((slot) => {
+        const isNow = now >= slot.start && now < slot.end;
+        const isPast = now >= slot.end;
+
+        const row = document.createElement("div");
+        row.className = `slot-row ${isNow ? "is-now" : ""} ${isPast ? "is-past" : ""}`;
+        row.innerHTML = `
+          <div class="slot-time">${formatTime(slot.start)}</div>
+          <div class="slot-body">
+            <div class="slot-title">${slot.title}</div>
+            <div class="slot-sub">${slot.cat || ch.cat} · ${formatTime(slot.start)} – ${formatTime(slot.end)}</div>
+          </div>
+          ${isNow ? `<span class="live-pill"><span class="live-dot"></span>En cours</span>` : ""}
+        `;
+        slotsEl.appendChild(row);
+      });
+    }
+
+    applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || "dark");
+
+    const savedXmltvUrl = localStorage.getItem(STORAGE_XMLTV_URL_KEY);
+    if (savedXmltvUrl) {
+      document.getElementById("xmltvUrlInput").value = savedXmltvUrl;
+      loadXmltvFromUrl(savedXmltvUrl, false);
+    } else {
+      render();
+    }
+
+    setInterval(render, 30000);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
