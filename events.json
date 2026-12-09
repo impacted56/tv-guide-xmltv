@@ -1,0 +1,132 @@
+{
+  "F1": [
+    {
+      "group": "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
+      "when": "Vendredi 12 mars",
+      "title": "Essais Libres 1 & Qualifications Sprint",
+      "detail": "Week-end format Sprint · Ouverture de la saison 2027"
+    },
+    {
+      "group": "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
+      "when": "Samedi 13 mars · 13h00",
+      "title": "Course Sprint — GP de Bahreïn",
+      "detail": "15h00 heure locale (13h00 heure de Paris)"
+    },
+    {
+      "group": "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
+      "when": "Samedi 13 mars · 17h00",
+      "title": "Qualifications — GP de Bahreïn",
+      "detail": "19h00 heure locale (17h00 heure de Paris)"
+    },
+    {
+      "group": "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
+      "when": "Dimanche 14 mars · 16h00",
+      "title": "Course — Grand Prix de Bahreïn",
+      "detail": "18h00 heure locale (16h00 heure de Paris)"
+    },
+    {
+      "group": "Grands Prix suivants (Horaires Course · Heure de Paris)",
+      "when": "Dimanche 21 mars · 19h00",
+      "title": "GP d'Arabie Saoudite (Djeddah)",
+      "detail": "Qualifications samedi 18h00 · Course dimanche 19h00"
+    },
+    {
+      "group": "Grands Prix suivants (Horaires Course · Heure de Paris)",
+      "when": "Dimanche 4 avril · 07h00",
+      "title": "GP d'Australie (Melbourne)",
+      "detail": "Sprint samedi 04h00 · Qualifications 08h00 · Course dimanche 07h00"
+    },
+    {
+      "group": "Grands Prix suivants (Horaires Course · Heure de Paris)",
+      "when": "Dimanche 11 avril · 08h00",
+      "title": "GP du Japon (Suzuka)",
+      "detail": "Week-end format Sprint"
+    },
+    {
+      "group": "Grands Prix suivants (Horaires Course · Heure de Paris)",
+      "when": "Dimanche 18 avril · 09h00",
+      "title": "GP de Chine (Shanghai)",
+      "detail": "Qualifications samedi 09h00 · Course dimanche 09h00"
+    }
+  ],
+  "UFC": [
+    {
+      "group": "UFC 335 : Oliveira vs. Lopes · Carte Principale (Dim. 13 déc. · dès 03h00)",
+      "when": "Main Event",
+      "title": "Charles Oliveira vs. Diego Lopes",
+      "detail": "Poids légers · Ceinture BMF"
+    },
+    {
+      "group": "UFC 335 : Oliveira vs. Lopes · Carte Principale (Dim. 13 déc. · dès 03h00)",
+      "when": "Co-Main Event",
+      "title": "Alex Pereira vs. Sergei Pavlovich",
+      "detail": "Poids lourds"
+    },
+    {
+      "group": "UFC 335 : Oliveira vs. Lopes · Carte Principale (Dim. 13 déc. · dès 03h00)",
+      "when": "Carte Principale",
+      "title": "Brandon Moreno vs. Charles Johnson",
+      "detail": "Poids mouches"
+    },
+    {
+      "group": "UFC 335 : Oliveira vs. Lopes · Carte Principale (Dim. 13 déc. · dès 03h00)",
+      "when": "Carte Principale",
+      "title": "King Green vs. Jared Gordon",
+      "detail": "Catchweight"
+    },
+    {
+      "group": "UFC 335 : Oliveira vs. Lopes · Carte Principale (Dim. 13 déc. · dès 03h00)",
+      "when": "Carte Principale",
+      "title": "Damian Pinas vs. Chris Ewert",
+      "detail": "Poids mi-lourds"
+    },
+    {
+      "group": "UFC 335 · Carte Préliminaire (Dim. 13 déc. · dès 01h00)",
+      "when": "Préliminaires",
+      "title": "Kyler Phillips vs. Ethyn Ewing",
+      "detail": "Poids coqs"
+    },
+    {
+      "group": "UFC 335 · Carte Préliminaire (Dim. 13 déc. · dès 01h00)",
+      "when": "Préliminaires",
+      "title": "Chase Hooper vs. Chris Padilla",
+      "detail": "Poids légers"
+    },
+    {
+      "group": "UFC 335 · Carte Préliminaire (Dim. 13 déc. · dès 01h00)",
+      "when": "Préliminaires",
+      "title": "Chris Gutiérrez vs. Cody Haddon",
+      "detail": "Poids coqs"
+    },
+    {
+      "group": "UFC 335 · Carte Préliminaire (Dim. 13 déc. · dès 01h00)",
+      "when": "Préliminaires",
+      "title": "Quentin Pasley vs. Junior Tafa",
+      "detail": "Poids mi-lourds"
+    },
+    {
+      "group": "UFC 335 · Carte Préliminaire Matinale (Sam. 12 déc. · dès 23h00)",
+      "when": "Early Prelims",
+      "title": "Jacqueline Cavalcanti vs. Michelle Montague",
+      "detail": "Poids coqs féminins"
+    },
+    {
+      "group": "UFC 335 · Carte Préliminaire Matinale (Sam. 12 déc. · dès 23h00)",
+      "when": "Early Prelims",
+      "title": "Malcolm Wellmaker vs. John Yannis",
+      "detail": "Poids plumes"
+    },
+    {
+      "group": "UFC 335 · Carte Préliminaire Matinale (Sam. 12 déc. · dès 23h00)",
+      "when": "Early Prelims",
+      "title": "Angela Hill vs. Shanelle Dyer",
+      "detail": "Poids pailles féminins"
+    },
+    {
+      "group": "UFC 335 · Carte Préliminaire Matinale (Sam. 12 déc. · dès 23h00)",
+      "when": "Early Prelims",
+      "title": "Roque Conceição vs. Nilson Rojas",
+      "detail": "Poids mouches"
+    }
+  ]
+}
