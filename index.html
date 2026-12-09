@@ -1185,6 +1185,24 @@
       ]
     };
 
+    async function loadUpcomingEvents() {
+      try {
+        const res = await fetch("./events.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && (Array.isArray(data.F1) || Array.isArray(data.UFC))) {
+          if (Array.isArray(data.F1)) UPCOMING_EVENTS.F1 = data.F1;
+          if (Array.isArray(data.UFC)) UPCOMING_EVENTS.UFC = data.UFC;
+          render();
+          if (state.activeEventHub) {
+            renderEventsPanel();
+          }
+        }
+      } catch (e) {
+        // Garde les événements de secours si hors ligne
+      }
+    }
+
     function buildFullDaySchedule(channels = DEFAULT_CHANNELS) {
       const now = new Date();
       const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 6, 0, 0);
@@ -1742,6 +1760,7 @@
       render();
     }
 
+    loadUpcomingEvents();
     setInterval(render, 30000);
 
     if ("serviceWorker" in navigator) {
