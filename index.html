@@ -565,7 +565,7 @@
       place-items: center;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       letter-spacing: -0.02em;
       color: #ffffff;
       flex-shrink: 0;
@@ -689,7 +689,6 @@
       flex-shrink: 0;
     }
 
-    /* Modale flottante au-dessus de la liste des chaînes */
     .day-modal-backdrop {
       display: none;
       position: fixed;
@@ -1015,6 +1014,33 @@
     const STORAGE_XMLTV_CACHE_KEY = "tv_xmltv_fr_cache_v2";
     const XMLTV_REFRESH_MS = 6 * 60 * 60 * 1000;
 
+    const LIGUE1_PLUS_CHANNELS = Array.from({ length: 10 }, (_, idx) => {
+      const n = idx + 1;
+      const isMain = n === 1;
+      return {
+        id: isMain ? "ligue1plus" : `ligue1plus${n}`,
+        name: isMain ? "Ligue 1+" : `Ligue 1+ ${n}`,
+        aliases: isMain
+          ? ["ligue 1+", "ligue 1 plus", "ligue1+", "ligue 1+ 1", "ligue 1 plus 1"]
+          : [`ligue 1+ ${n}`, `ligue 1 plus ${n}`, `ligue1+ ${n}`],
+        cat: "Sport",
+        short: isMain ? "L1+" : `L1+${n}`,
+        gradient: "linear-gradient(135deg, #0ea5e9, #1e3a8a)"
+      };
+    });
+
+    const CANAL_LIVE_CHANNELS = Array.from({ length: 18 }, (_, idx) => {
+      const n = idx + 1;
+      return {
+        id: `canallive${n}`,
+        name: `CANAL+ LIVE ${n}`,
+        aliases: [`canal+ live ${n}`, `canal live ${n}`, `canalplus live ${n}`],
+        cat: "Sport",
+        short: `C+L${n}`,
+        gradient: "linear-gradient(135deg, #10b981, #064e3b)"
+      };
+    });
+
     const DEFAULT_CHANNELS = [
       { id: "tf1", name: "TF1", aliases: ["tf1", "tf1 hd"], cat: "Généralistes", short: "TF1", gradient: "linear-gradient(135deg, #2563eb, #1d4ed8)" },
       { id: "france2", name: "France 2", aliases: ["france 2", "france2", "f2"], cat: "Généralistes", short: "F2", gradient: "linear-gradient(135deg, #ef4444, #b91c1c)" },
@@ -1065,22 +1091,32 @@
       { id: "canalcinemas", name: "Canal+ Cinéma(s)", aliases: ["canal+ cinema", "canal+ cinéma", "canal+ cinemas"], cat: "Cinéma", short: "C+C", gradient: "linear-gradient(135deg, #9333ea, #581c87)" },
       { id: "canaldocs", name: "Canal+ Docs", aliases: ["canal+ docs", "canal docs"], cat: "Cinéma", short: "C+D", gradient: "linear-gradient(135deg, #0d9488, #134e4a)" },
       { id: "canalgrandecran", name: "Canal+ Grand Écran", aliases: ["canal+ grand ecran", "canal+ grand écran"], cat: "Cinéma", short: "C+GE", gradient: "linear-gradient(135deg, #be185d, #500724)" },
+      { id: "canalseries", name: "Canal+ Séries", aliases: ["canal+ series", "canal+ séries", "canal series"], cat: "Cinéma", short: "C+SE", gradient: "linear-gradient(135deg, #4f46e5, #1e1b4b)" },
+      { id: "cineplusocs", name: "Ciné+ OCS", aliases: ["cine+ ocs", "ciné+ ocs", "ocs"], cat: "Cinéma", short: "OCS", gradient: "linear-gradient(135deg, #ea580c, #7c2d12)" },
       { id: "cineplusclassic", name: "Ciné+ Classic", aliases: ["cine+ classic", "ciné+ classic"], cat: "Cinéma", short: "C+CL", gradient: "linear-gradient(135deg, #78350f, #292524)" },
       { id: "cineplusemotion", name: "Ciné+ Émotion", aliases: ["cine+ emotion", "ciné+ émotion"], cat: "Cinéma", short: "C+EM", gradient: "linear-gradient(135deg, #db2777, #831843)" },
       { id: "cineplusfamily", name: "Ciné+ Family", aliases: ["cine+ family", "ciné+ family"], cat: "Cinéma", short: "C+FA", gradient: "linear-gradient(135deg, #2563eb, #1e3a8a)" },
       { id: "cineplusfestival", name: "Ciné+ Festival", aliases: ["cine+ festival", "ciné+ festival"], cat: "Cinéma", short: "C+FE", gradient: "linear-gradient(135deg, #c026d3, #701a75)" },
       { id: "cineplusfrisson", name: "Ciné+ Frisson", aliases: ["cine+ frisson", "ciné+ frisson"], cat: "Cinéma", short: "C+FR", gradient: "linear-gradient(135deg, #b91c1c, #450a0a)" },
+      { id: "polarplus", name: "Polar+", aliases: ["polar+", "polar plus"], cat: "Cinéma", short: "POL+", gradient: "linear-gradient(135deg, #334155, #090b10)" },
+      { id: "serieclub", name: "Série Club", aliases: ["serie club", "série club"], cat: "Cinéma", short: "SC", gradient: "linear-gradient(135deg, #7c3aed, #3b0764)" },
       { id: "13erue", name: "13e Rue", aliases: ["13e rue", "13eme rue"], cat: "Cinéma", short: "13E", gradient: "linear-gradient(135deg, #475569, #090b10)" },
       { id: "action", name: "Action", aliases: ["action"], cat: "Cinéma", short: "ACT", gradient: "linear-gradient(135deg, #ea580c, #7c2d12)" },
 
       { id: "lequipe", name: "La chaîne L'Équipe", aliases: ["la chaine l'equipe", "l'equipe", "l'équipe", "la chaine l equipe"], cat: "Sport", short: "21", gradient: "linear-gradient(135deg, #0284c7, #0c4a6e)" },
+      ...LIGUE1_PLUS_CHANNELS,
       { id: "canalsport", name: "Canal+ Sport", aliases: ["canal+ sport", "canal sport"], cat: "Sport", short: "C+S", gradient: "linear-gradient(135deg, #059669, #064e3b)" },
       { id: "canalsport360", name: "Canal+ Sport 360", aliases: ["canal+ sport 360", "canal sport 360"], cat: "Sport", short: "360", gradient: "linear-gradient(135deg, #10b981, #065f46)" },
       { id: "canalfoot", name: "Canal+ Foot", aliases: ["canal+ foot", "canal foot"], cat: "Sport", short: "FOOT", gradient: "linear-gradient(135deg, #16a34a, #14532d)" },
       { id: "canalpremierleague", name: "Canal+ Premier League", aliases: ["canal+ premier league", "canal premier league"], cat: "Sport", short: "PL", gradient: "linear-gradient(135deg, #6d28d9, #3b0764)" },
+      ...CANAL_LIVE_CHANNELS,
       { id: "beinsports1", name: "beIN Sports 1", aliases: ["bein sports 1", "beinsports 1", "bein 1"], cat: "Sport", short: "bIN1", gradient: "linear-gradient(135deg, #6366f1, #312e81)" },
       { id: "beinsports2", name: "beIN Sports 2", aliases: ["bein sports 2", "beinsports 2", "bein 2"], cat: "Sport", short: "bIN2", gradient: "linear-gradient(135deg, #4f46e5, #1e1b4b)" },
       { id: "beinsports3", name: "beIN Sports 3", aliases: ["bein sports 3", "beinsports 3", "bein 3"], cat: "Sport", short: "bIN3", gradient: "linear-gradient(135deg, #4338ca, #1e1b4b)" },
+      { id: "rmcsport1", name: "RMC Sport 1", aliases: ["rmc sport 1", "rmcsport 1"], cat: "Sport", short: "RMC1", gradient: "linear-gradient(135deg, #dc2626, #7f1d1d)" },
+      { id: "rmcsportlive2", name: "RMC Sport Live 2", aliases: ["rmc sport live 2", "rmc sport 2"], cat: "Sport", short: "RMC2", gradient: "linear-gradient(135deg, #b91c1c, #450a0a)" },
+      { id: "rmcsportlive3", name: "RMC Sport Live 3", aliases: ["rmc sport live 3", "rmc sport 3"], cat: "Sport", short: "RMC3", gradient: "linear-gradient(135deg, #b91c1c, #450a0a)" },
+      { id: "rmcsportlive4", name: "RMC Sport Live 4", aliases: ["rmc sport live 4", "rmc sport 4"], cat: "Sport", short: "RMC4", gradient: "linear-gradient(135deg, #b91c1c, #450a0a)" },
       { id: "eurosport1", name: "Eurosport 1", aliases: ["eurosport 1", "eurosport1"], cat: "Sport", short: "E1", gradient: "linear-gradient(135deg, #2563eb, #1e3a8a)" },
       { id: "eurosport2", name: "Eurosport 2", aliases: ["eurosport 2", "eurosport2"], cat: "Sport", short: "E2", gradient: "linear-gradient(135deg, #1d4ed8, #172554)" },
       { id: "golfplus", name: "Golf+", aliases: ["golf+", "golf plus"], cat: "Sport", short: "GOLF", gradient: "linear-gradient(135deg, #15803d, #052e16)" },
