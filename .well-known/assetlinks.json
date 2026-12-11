@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.impacted56.guidetvfr",
+      "sha256_cert_fingerprints": [
+        "0B:CC:D2:0A:8A:41:6F:C9:BD:BF:69:A5:2B:A6:92:14:A6:B2:5D:CF:23:DA:5E:A1:61:66:47:A2:A4:81:9A:C0"
+      ]
+    }
+  }
+]
