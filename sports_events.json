@@ -1,0 +1,36 @@
+{
+  "updatedAt": "2026-12-11T17:12:55.443558+00:00",
+  "F1": [],
+  "UFC": [
+    {
+      "group": "UFC 335 · T-Mobile Arena, \n    Las Vegas\nUnited States (Dim. 13 déc. · 06h00 FR)",
+      "when": "Main Event · Lightweight Bout",
+      "title": "Charles Oliveira vs. Diego Lopes",
+      "detail": "T-Mobile Arena, \n    Las Vegas\nUnited States · Dim. 13 déc. · 06h00 FR"
+    },
+    {
+      "group": "UFC 335 · T-Mobile Arena, \n    Las Vegas\nUnited States (Dim. 13 déc. · 06h00 FR)",
+      "when": "Co-Main Event · Heavyweight Bout",
+      "title": "Alex Pereira vs. Sergei Pavlovich",
+      "detail": "T-Mobile Arena, \n    Las Vegas\nUnited States · Dim. 13 déc. · 06h00 FR"
+    },
+    {
+      "group": "UFC 335 · T-Mobile Arena, \n    Las Vegas\nUnited States (Dim. 13 déc. · 06h00 FR)",
+      "when": "Carte principale · Flyweight Bout",
+      "title": "Brandon Moreno vs. Charles Johnson",
+      "detail": "T-Mobile Arena, \n    Las Vegas\nUnited States · Dim. 13 déc. · 06h00 FR"
+    },
+    {
+      "group": "UFC 335 · T-Mobile Arena, \n    Las Vegas\nUnited States (Dim. 13 déc. · 06h00 FR)",
+      "when": "Carte principale · Catchweight Bout",
+      "title": "King Green vs. Jared Gordon",
+      "detail": "T-Mobile Arena, \n    Las Vegas\nUnited States · Dim. 13 déc. · 06h00 FR"
+    },
+    {
+      "group": "UFC 335 · T-Mobile Arena, \n    Las Vegas\nUnited States (Dim. 13 déc. · 06h00 FR)",
+      "when": "Carte principale · Light Heavyweight Bout",
+      "title": "Damian Pinas vs. Chris Ewert",
+      "detail": "T-Mobile Arena, \n    Las Vegas\nUnited States · Dim. 13 déc. · 06h00 FR"
+    }
+  ]
+}
