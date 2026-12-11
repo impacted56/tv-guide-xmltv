@@ -1,0 +1,40 @@
+name: Update Sports Events (F1 & UFC)
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-events:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Fetch next F1 GP and next UFC event
+        run: python scripts/update_sports_events.py
+
+      - name: Commit and push if sports_events.json changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sports_events.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update F1 and UFC upcoming events"
+            git push
+          else
+            echo "No changes in sports_events.json"
+          fi
