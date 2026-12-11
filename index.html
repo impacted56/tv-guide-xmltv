@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guide TV — Programme & Direct</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#090b10" />
@@ -17,7 +17,6 @@
       --surface: #121620;
       --surface-hover: #181e2c;
       --surface-elevated: #1c2333;
-      --backdrop: rgba(4, 6, 12, 0.76);
       --border: rgba(255, 255, 255, 0.09);
       --border-strong: rgba(255, 255, 255, 0.18);
       --text-primary: #f8fafc;
@@ -33,7 +32,6 @@
       --progress-bg: rgba(255, 255, 255, 0.1);
       --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
       --shadow-glow: 0 0 0 1px rgba(59, 130, 246, 0.45), 0 8px 28px rgba(37, 99, 235, 0.22);
-      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
 
     html[data-theme="light"] {
@@ -42,7 +40,6 @@
       --surface: #ffffff;
       --surface-hover: #f8fafc;
       --surface-elevated: #f1f5f9;
-      --backdrop: rgba(15, 23, 42, 0.52);
       --border: rgba(15, 23, 42, 0.14);
       --border-strong: rgba(15, 23, 42, 0.24);
       --text-primary: #0b1120;
@@ -58,7 +55,6 @@
       --progress-bg: rgba(15, 23, 42, 0.12);
       --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-glow: 0 0 0 1.5px rgba(29, 78, 216, 0.4), 0 10px 25px rgba(29, 78, 216, 0.14);
-      --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.28);
     }
 
     *, *::before, *::after {
@@ -73,13 +69,9 @@
       background-image: var(--bg-glow);
       background-attachment: fixed;
       color: var(--text-primary);
-      padding: 18px 16px 100px;
+      padding: 20px 16px 96px;
       line-height: 1.45;
       transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    body.modal-open {
-      overflow: hidden;
     }
 
     h1, h2, h3, .brand-font {
@@ -102,21 +94,19 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-      min-width: 0;
+      gap: 10px;
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       display: grid;
       place-items: center;
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.96rem;
-      flex-shrink: 0;
+      font-size: 0.95rem;
       box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
     }
 
@@ -125,29 +115,27 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       margin: 0;
-      line-height: 1.15;
     }
 
     .brand-sub {
       font-size: 0.8rem;
       color: var(--text-secondary);
       font-weight: 500;
-      margin-top: 2px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       background: var(--surface);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
-      border-radius: 13px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 11px 15px;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -158,12 +146,6 @@
       background: var(--surface-hover);
       border-color: var(--accent);
       transform: translateY(-1px);
-    }
-
-    .btn.is-active-filter {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
     }
 
     .btn-primary {
@@ -218,7 +200,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     @media (max-width: 560px) {
@@ -229,7 +211,7 @@
 
     .hub-card {
       position: relative;
-      height: 112px;
+      height: 114px;
       border-radius: 18px;
       overflow: hidden;
       cursor: pointer;
@@ -407,35 +389,18 @@
       margin-top: 2px;
     }
 
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
     .filter-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
       align-items: center;
       scrollbar-width: none;
-      flex: 1;
-      min-width: 0;
     }
 
     .filter-bar::-webkit-scrollbar {
       display: none;
-    }
-
-    .section-meta {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .fav-btn {
@@ -466,9 +431,9 @@
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
       border-radius: 12px;
-      padding: 8px 15px;
+      padding: 8px 16px;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -527,11 +492,6 @@
       cursor: pointer;
       color: var(--text-muted);
       flex-shrink: 0;
-      transition: transform 0.15s ease, color 0.15s ease;
-    }
-
-    .star-toggle:hover {
-      transform: scale(1.12);
     }
 
     .star-toggle.is-fav {
@@ -548,12 +508,7 @@
 
     @media (max-width: 640px) {
       .channel-identity {
-        width: 152px;
-      }
-
-      .channel-card {
-        gap: 11px;
-        padding: 12px 13px;
+        width: 156px;
       }
     }
 
@@ -689,46 +644,19 @@
       flex-shrink: 0;
     }
 
-    /* Modale flottante au-dessus de la liste des chaînes */
-    .day-modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: var(--backdrop);
-      backdrop-filter: blur(8px);
-      padding: 18px 14px 88px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .day-modal-backdrop.open {
-      display: flex;
-      animation: fadeBackdrop 0.18s ease;
-    }
-
-    @keyframes fadeBackdrop {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
     .day-panel {
-      width: 100%;
-      max-width: 680px;
-      max-height: min(84vh, 760px);
-      display: flex;
-      flex-direction: column;
+      display: none;
+      margin-top: 18px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-modal);
-      border-radius: 22px;
-      overflow: hidden;
-      animation: popModal 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--shadow-card);
+      border-radius: 20px;
+      padding: 20px;
     }
 
-    @keyframes popModal {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .day-panel.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
     }
 
     @keyframes fadeIn {
@@ -742,22 +670,20 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 16px 20px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      flex-shrink: 0;
     }
 
     .day-title-group {
       display: flex;
       align-items: center;
       gap: 12px;
-      min-width: 0;
     }
 
     .day-title {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.15rem;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
@@ -766,13 +692,6 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .day-modal-body {
-      padding: 14px 18px 20px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      flex: 1;
     }
 
     .slot-list {
@@ -785,7 +704,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid transparent;
       transition: background-color 0.15s ease;
@@ -797,17 +716,17 @@
 
     .slot-row.is-now {
       background: var(--accent-soft);
-      border-color: rgba(59, 130, 246, 0.38);
+      border-color: rgba(37, 99, 235, 0.35);
     }
 
     .slot-row.is-past {
-      opacity: 0.5;
+      opacity: 0.52;
     }
 
     .slot-time {
-      width: 56px;
+      width: 58px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
@@ -821,7 +740,7 @@
     .slot-title {
       font-family: "Plus Jakarta Sans", sans-serif;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--text-primary);
       margin-bottom: 2px;
     }
@@ -846,7 +765,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 90;
+      z-index: 40;
       background: var(--surface);
       border-top: 1px solid var(--border-strong);
       box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
@@ -970,15 +889,10 @@
       <div id="eventsList"></div>
     </section>
 
-    <div class="toolbar">
-      <nav class="filter-bar" id="categoriesBar"></nav>
-      <span class="section-meta" id="channelCountMeta"></span>
-    </div>
+    <nav class="filter-bar" id="categoriesBar"></nav>
 
     <main class="channel-list" id="channelList"></main>
-  </div>
 
-  <div class="day-modal-backdrop" id="dayModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="dayTitle" onclick="handleBackdropClick(event)">
     <section class="day-panel" id="dayPanel">
       <div class="day-header">
         <div class="day-title-group">
@@ -989,18 +903,13 @@
           </div>
         </div>
         <div class="day-actions">
-          <button class="btn" id="jumpNowBtn" type="button" onclick="jumpToCurrentSlot()">
-            En cours
-          </button>
           <button class="btn" id="hidePastBtn" type="button" onclick="toggleHidePast()">
             Masquer terminés
           </button>
           <button class="btn" type="button" onclick="closeDayPanel()">✕ Fermer</button>
         </div>
       </div>
-      <div class="day-modal-body" id="dayModalBody">
-        <div class="slot-list" id="daySlots"></div>
-      </div>
+      <div class="slot-list" id="daySlots"></div>
     </section>
   </div>
 
@@ -1141,11 +1050,11 @@
       ]
     };
 
-    const channelsData = [...DEFAULT_CHANNELS];
+    let channelsData = [...DEFAULT_CHANNELS];
     let xmltvScheduleByChannel = {};
     let favorites = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY) || "[]");
 
-    const state = {
+    let state = {
       category: "Généralistes",
       onlyFavs: false,
       activeEventHub: null,
@@ -1301,7 +1210,9 @@
           if (statusEl) statusEl.textContent = `${src.label} actif · ${count} programmes`;
           render();
           return;
-        } catch (err) {}
+        } catch (err) {
+          // Essaie la source suivante
+        }
       }
 
       try {
@@ -1436,10 +1347,6 @@
       if (btn) {
         btn.textContent = normalized === "dark" ? "☀️ Passer en mode clair" : "🌙 Passer en mode sombre";
       }
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) {
-        metaTheme.setAttribute("content", normalized === "dark" ? "#090b10" : "#eef2f7");
-      }
     }
 
     function toggleTheme() {
@@ -1512,7 +1419,6 @@
       if (offset !== 0 && state.hidePast) {
         state.hidePast = false;
         document.getElementById("hidePastBtn").textContent = "Masquer terminés";
-        document.getElementById("hidePastBtn").classList.remove("is-active-filter");
       }
       render();
     }
@@ -1589,6 +1495,23 @@
       panel.classList.add("open");
     }
 
+    async function syncSportsEvents() {
+      try {
+        const res = await fetch(`./sports_events.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.F1) && data.F1.length) {
+          UPCOMING_EVENTS.F1 = data.F1;
+        }
+        if (Array.isArray(data.UFC) && data.UFC.length) {
+          UPCOMING_EVENTS.UFC = data.UFC;
+        }
+        if (state.activeEventHub) {
+          renderEventsPanel();
+        }
+      } catch (e) {}
+    }
+
     function renderCategories() {
       const bar = document.getElementById("categoriesBar");
       bar.innerHTML = "";
@@ -1597,7 +1520,6 @@
       favBtn.type = "button";
       favBtn.className = `fav-btn ${state.onlyFavs ? "active" : ""}`;
       favBtn.title = "Chaînes favorites";
-      favBtn.setAttribute("aria-label", "Chaînes favorites");
       favBtn.textContent = state.onlyFavs ? "★" : "☆";
       favBtn.onclick = () => {
         state.onlyFavs = !state.onlyFavs;
@@ -1639,7 +1561,6 @@
 
       const now = new Date();
       const listEl = document.getElementById("channelList");
-      const countEl = document.getElementById("channelCountMeta");
       listEl.innerHTML = "";
 
       const filtered = channelsData.filter((ch) => {
@@ -1648,16 +1569,8 @@
         return true;
       });
 
-      if (countEl) {
-        countEl.textContent = `${filtered.length} chaîne${filtered.length > 1 ? "s" : ""}`;
-      }
-
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">${
-          state.onlyFavs
-            ? "Aucune chaîne en favori pour le moment. Appuie sur ☆ sur une chaîne pour l'ajouter."
-            : "Aucune chaîne ne correspond à ce filtre."
-        }</div>`;
+        listEl.innerHTML = `<div class="empty-state">Aucune chaîne ne correspond à ce filtre.</div>`;
         return;
       }
 
@@ -1711,55 +1624,36 @@
       });
 
       if (state.selectedChannelId) {
-        renderDaySlots(state.selectedChannelId, now, false);
+        renderDaySlots(state.selectedChannelId, now);
       }
     }
 
     function openDayPanel(channelId) {
       state.selectedChannelId = channelId;
-      const backdrop = document.getElementById("dayModalBackdrop");
-      backdrop.classList.add("open");
-      document.body.classList.add("modal-open");
+      const panel = document.getElementById("dayPanel");
+      panel.classList.add("open");
       render();
-      renderDaySlots(channelId, new Date(), true);
+      renderDaySlots(channelId, new Date());
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function closeDayPanel() {
       state.selectedChannelId = null;
-      const backdrop = document.getElementById("dayModalBackdrop");
-      backdrop.classList.remove("open");
-      document.body.classList.remove("modal-open");
+      document.getElementById("dayPanel").classList.remove("open");
       render();
-    }
-
-    function handleBackdropClick(event) {
-      if (event.target && event.target.id === "dayModalBackdrop") {
-        closeDayPanel();
-      }
-    }
-
-    function jumpToCurrentSlot() {
-      const bodyEl = document.getElementById("dayModalBody");
-      if (!bodyEl) return;
-      const nowRow = bodyEl.querySelector(".slot-row.is-now");
-      if (nowRow) {
-        nowRow.scrollIntoView({ behavior: "smooth", block: "center" });
-      } else {
-        bodyEl.scrollTo({ top: 0, behavior: "smooth" });
-      }
     }
 
     function toggleHidePast() {
       state.hidePast = !state.hidePast;
-      const btn = document.getElementById("hidePastBtn");
-      btn.textContent = state.hidePast ? "Afficher terminés" : "Masquer terminés";
-      btn.classList.toggle("is-active-filter", state.hidePast);
+      document.getElementById("hidePastBtn").textContent = state.hidePast
+        ? "Afficher terminés"
+        : "Masquer terminés";
       if (state.selectedChannelId) {
-        renderDaySlots(state.selectedChannelId, new Date(), true);
+        renderDaySlots(state.selectedChannelId, new Date());
       }
     }
 
-    function renderDaySlots(channelId, now = new Date(), shouldAutoScroll = false) {
+    function renderDaySlots(channelId, now = new Date()) {
       const ch = channelsData.find((c) => c.id === channelId);
       if (!ch) return;
 
@@ -1771,13 +1665,7 @@
       document.getElementById("dayTitle").textContent = `${ch.name} — ${dayLabel}`;
       document.getElementById("daySubtitle").textContent = `${ch.cat} · Grille horaire complète`;
 
-      const jumpBtn = document.getElementById("jumpNowBtn");
-      if (jumpBtn) {
-        jumpBtn.style.display = state.dayOffset === 0 ? "inline-flex" : "none";
-      }
-
       const slotsEl = document.getElementById("daySlots");
-      const bodyEl = document.getElementById("dayModalBody");
       slotsEl.innerHTML = "";
 
       let slots = getChannelSchedule(channelId, state.dayOffset, now);
@@ -1806,30 +1694,15 @@
         `;
         slotsEl.appendChild(row);
       });
-
-      if (shouldAutoScroll && bodyEl) {
-        requestAnimationFrame(() => {
-          const nowRow = bodyEl.querySelector(".slot-row.is-now");
-          if (nowRow) {
-            nowRow.scrollIntoView({ behavior: "smooth", block: "center" });
-          } else {
-            bodyEl.scrollTop = 0;
-          }
-        });
-      }
     }
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && state.selectedChannelId) {
-        closeDayPanel();
-      }
-    });
 
     applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || "dark");
     render();
     syncXmltvFeed(false);
+    syncSportsEvents();
     setInterval(render, 30000);
     setInterval(() => syncXmltvFeed(true), XMLTV_REFRESH_MS);
+    setInterval(syncSportsEvents, XMLTV_REFRESH_MS);
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
