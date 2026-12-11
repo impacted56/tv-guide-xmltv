@@ -847,7 +847,7 @@
         </button>
       </div>
       <div class="xmltv-status-bar">
-        <span id="xmltvStatus">Source : https://xmltvfr.fr/xmltv/xmltv_fr.xml</span>
+        <span id="xmltvStatus">Source : ./filtered_tv_guide.xml.gz</span>
         <button class="btn" type="button" style="padding: 6px 12px; font-size: 0.78rem;" onclick="syncXmltvFeed(true)">
           ↻ Actualiser les programmes
         </button>
@@ -916,11 +916,12 @@
   <nav class="bottom-day-bar" id="bottomDayBar" aria-label="Sélection du jour"></nav>
 
   <script>
-    const XMLTV_FEED_URL = "https://xmltvfr.fr/xmltv/xmltv_fr.xml";
+    const LOCAL_GZ_URL = "./filtered_tv_guide.xml.gz";
+    const REMOTE_XML_URL = "https://xmltvfr.fr/xmltv/xmltv_fr.xml";
     const CATEGORIES = ["Généralistes", "Sport", "Cinéma", "Jeunesse"];
     const STORAGE_FAVS_KEY = "tv_fav_channels_v2";
     const STORAGE_THEME_KEY = "tv_theme_v1";
-    const STORAGE_XMLTV_CACHE_KEY = "tv_xmltv_fr_cache_v1";
+    const STORAGE_XMLTV_CACHE_KEY = "tv_xmltv_fr_cache_v2";
     const XMLTV_REFRESH_MS = 6 * 60 * 60 * 1000;
 
     const DEFAULT_CHANNELS = [
@@ -1150,11 +1151,23 @@
       }
 
       if (totalPrograms === 0) {
-        throw new Error("Aucun programme exploitable trouvé dans le flux XMLTV");
+        throw new Error("Aucun programme exploitable trouvé");
       }
 
       xmltvScheduleByChannel = parsedMap;
       return totalPrograms;
+    }
+
+    async function decodeMaybeGzipResponse(res) {
+      const buf = await res.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      const isGzip = bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+      if (isGzip && typeof DecompressionStream !== "undefined") {
+        const ds = new DecompressionStream("gzip");
+        const decompressedStream = new Blob([buf]).stream().pipeThrough(ds);
+        return await new Response(decompressedStream).text();
+      }
+      return new TextDecoder("utf-8").decode(buf);
     }
 
     async function syncXmltvFeed(force = false) {
@@ -1165,48 +1178,58 @@
         const cachedRaw = localStorage.getItem(STORAGE_XMLTV_CACHE_KEY);
         if (cachedRaw && !force) {
           const cached = JSON.parse(cachedRaw);
-          if (cached && cached.xml && cached.fetchedAt && now - cached.fetchedAt < XMLTV_REFRESH_MS) {
+          if (cached?.xml && cached.fetchedAt && now - cached.fetchedAt < XMLTV_REFRESH_MS) {
             const count = parseXmltvText(cached.xml);
             const dateTxt = new Date(cached.fetchedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-            if (statusEl) statusEl.textContent = `XMLTV actif (${count} programmes · maj ${dateTxt})`;
+            if (statusEl) statusEl.textContent = `${cached.source || "XMLTV"} · ${count} programmes (maj ${dateTxt})`;
             render();
             return;
           }
         }
-      } catch (e) {
-        // Ignore cache corrompu
-      }
+      } catch (e) {}
 
-      if (statusEl) statusEl.textContent = "Mise à jour des programmes XMLTV...";
+      if (statusEl) statusEl.textContent = "Mise à jour des programmes...";
+
+      const sources = [
+        { url: `${LOCAL_GZ_URL}?t=${now}`, label: "filtered_tv_guide.xml.gz" },
+        { url: REMOTE_XML_URL, label: "xmltv_fr.xml" }
+      ];
+
+      for (const src of sources) {
+        try {
+          const res = await fetch(src.url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const xmlText = await decodeMaybeGzipResponse(res);
+          const count = parseXmltvText(xmlText);
+          try {
+            localStorage.setItem(
+              STORAGE_XMLTV_CACHE_KEY,
+              JSON.stringify({ fetchedAt: now, source: src.label, xml: xmlText })
+            );
+          } catch (e) {}
+          if (statusEl) statusEl.textContent = `${src.label} actif · ${count} programmes`;
+          render();
+          return;
+        } catch (err) {
+          // Essaie la source suivante
+        }
+      }
 
       try {
-        const res = await fetch(XMLTV_FEED_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const xmlText = await res.text();
-        const count = parseXmltvText(xmlText);
-        try {
-          localStorage.setItem(STORAGE_XMLTV_CACHE_KEY, JSON.stringify({ fetchedAt: now, xml: xmlText }));
-        } catch (e) {
-          // Ignore quota localStorage si fichier très volumineux
-        }
-        if (statusEl) statusEl.textContent = `XMLTV à jour (${count} programmes)`;
-        render();
-      } catch (err) {
-        try {
-          const cachedRaw = localStorage.getItem(STORAGE_XMLTV_CACHE_KEY);
-          if (cachedRaw) {
-            const cached = JSON.parse(cachedRaw);
-            if (cached?.xml) {
-              const count = parseXmltvText(cached.xml);
-              if (statusEl) statusEl.textContent = `Cache XMLTV utilisé (${count} programmes)`;
-              render();
-              return;
-            }
+        const cachedRaw = localStorage.getItem(STORAGE_XMLTV_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached?.xml) {
+            const count = parseXmltvText(cached.xml);
+            if (statusEl) statusEl.textContent = `Cache XMLTV actif · ${count} programmes`;
+            render();
+            return;
           }
-        } catch (e) {}
-        if (statusEl) statusEl.textContent = `Flux XMLTV indisponible (${err.message}) · Grille de secours`;
-        render();
-      }
+        }
+      } catch (e) {}
+
+      if (statusEl) statusEl.textContent = "Grille de secours active (XMLTV non chargé)";
+      render();
     }
 
     function getDayDate(offsetDays = 0, baseDate = new Date()) {
