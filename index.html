@@ -566,6 +566,7 @@
       border-radius: 12px;
       padding: 11px 14px;
       margin-bottom: 8px;
+      cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -703,17 +704,35 @@
       letter-spacing: -0.02em;
     }
 
-    .fb-vs {
+    .fb-score {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       padding: 4px 10px;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.84rem;
       font-weight: 800;
-      color: var(--text-secondary);
+      min-width: 56px;
       text-align: center;
       flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fb-scorers-row {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fb-scorers-hint {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .tv-badge {
@@ -1375,6 +1394,7 @@
     const LOCAL_GZ_URL = "./filtered_tv_guide.xml.gz";
     const REMOTE_XML_URL = "https://xmltvfr.fr/xmltv/xmltv_fr.xml";
     const FOOTBALL_ENDPOINT = "https://mute-wood-8c03.impacted56.workers.dev/football";
+    const MATCH_DETAIL_ENDPOINT = "https://mute-wood-8c03.impacted56.workers.dev/match";
     const FOOTBALL_LEAGUES = [
       "Ligue des Champions",
       "Premier League",
@@ -1430,7 +1450,7 @@
     const STORAGE_THEME_KEY = "tv_theme_v1";
     const STORAGE_XMLTV_CACHE_KEY = "tv_xmltv_fr_cache_v2";
     const XMLTV_REFRESH_MS = 6 * 60 * 60 * 1000;
-    const FOOTBALL_REFRESH_MS = 60 * 1000;
+    const FOOTBALL_REFRESH_MS = 45 * 1000;
 
     const LIGUE1_PLUS_CHANNELS = Array.from({ length: 10 }, (_, idx) => {
       const n = idx + 1;
@@ -1641,6 +1661,9 @@
     let favorites = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY) || "[]");
     let footballPayload = null;
     let footballLoading = false;
+    const matchScorersCache = {};
+    const matchScorersLoading = new Set();
+    const currentRenderedMatches = new Map();
 
     const state = {
       category: "Généralistes",
@@ -1757,6 +1780,104 @@
       `;
     }
 
+    function formatScorersList(rawScorers) {
+      if (!Array.isArray(rawScorers) || !rawScorers.length) return "";
+      return rawScorers
+        .map((g) => {
+          if (typeof g === "string") return g.trim();
+          const player = g?.player || g?.scorer || g?.name || "";
+          const min = g?.minute ? ` ${g.minute}` : "";
+          const team = g?.team ? ` (${g.team})` : "";
+          return `${player}${min}${team}`.trim();
+        })
+        .filter(Boolean)
+        .join(", ");
+    }
+
+    async function fetchMatchScorers(match, force = false) {
+      const key = match?.id ? String(match.id) : "";
+      if (!key) return;
+      if (!force && Object.prototype.hasOwnProperty.call(matchScorersCache, key)) {
+        return;
+      }
+      if (matchScorersLoading.has(key)) return;
+
+      matchScorersLoading.add(key);
+      if (state.activeEventHub === "FOOTBALL") {
+        renderEventsPanel();
+      }
+
+      try {
+        const params = new URLSearchParams({
+          id: key,
+          home: match.home || "",
+          away: match.away || "",
+          league: match.league || state.footballLeague || ""
+        });
+        const res = await fetch(`${MATCH_DETAIL_ENDPOINT}?${params.toString()}&t=${Date.now()}`, {
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        matchScorersCache[key] = Array.isArray(data?.scorers) ? data.scorers : [];
+      } catch (e) {
+        matchScorersCache[key] = [];
+      } finally {
+        matchScorersLoading.delete(key);
+        if (state.activeEventHub === "FOOTBALL") {
+          renderEventsPanel();
+        }
+      }
+    }
+
+    async function handleMatchCardClick(event, matchId) {
+      event.stopPropagation();
+      const key = String(matchId || "");
+      if (!key) return;
+      const matchObj = currentRenderedMatches.get(key) || { id: key };
+      await fetchMatchScorers(matchObj, true);
+    }
+
+    function renderScorersSectionHtml(match) {
+      if (match.status === "UPCOMING") {
+        return "";
+      }
+
+      const matchId = match?.id ? String(match.id) : "";
+      const directText = formatScorersList(match?.scorers ?? match?.goals);
+      if (directText) {
+        return `<div class="fb-scorers-row">⚽ ${directText}</div>`;
+      }
+
+      if (!matchId) {
+        return `<div class="fb-scorers-row">⚽ Aucun buteur disponible</div>`;
+      }
+
+      if (matchScorersLoading.has(matchId)) {
+        return `<div class="fb-scorers-row">⚽ Chargement des buteurs...</div>`;
+      }
+
+      if (Object.prototype.hasOwnProperty.call(matchScorersCache, matchId)) {
+        const formatted = formatScorersList(matchScorersCache[matchId]);
+        if (formatted) {
+          return `<div class="fb-scorers-row">⚽ ${formatted}</div>`;
+        }
+        return `
+          <div class="fb-scorers-hint">
+            <span>⚽ Aucun buteur disponible pour ce match</span>
+            <span>↻ Actualiser</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="fb-scorers-hint">
+          <span>⚽ Buteurs</span>
+          <span>Toucher pour afficher</span>
+        </div>
+      `;
+    }
+
     function getParisDayString(dateObj) {
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: "Europe/Paris",
@@ -1811,6 +1932,10 @@
     }
 
     function renderMatchCardHtml(m) {
+      if (m?.id) {
+        currentRenderedMatches.set(String(m.id), m);
+      }
+
       const isLive = m.status === "LIVE";
       const isFinished = m.status === "FINISHED";
       const statusClass = isLive ? "is-live" : (isFinished ? "is-finished" : "is-upcoming");
@@ -1825,9 +1950,13 @@
       const awayName = m.away || "Équipe 2";
       const homeLogo = m.homeLogo || m.home_logo || m.homeBadge || m.home_badge || "";
       const awayLogo = m.awayLogo || m.away_logo || m.awayBadge || m.away_badge || "";
+      const scorersHtml = renderScorersSectionHtml(m);
+      const clickAttr = m.status !== "UPCOMING" && m.id
+        ? `onclick="handleMatchCardClick(event, '${String(m.id)}')"`
+        : "";
 
       return `
-        <div class="fb-match-card ${cardClass}">
+        <div class="fb-match-card ${cardClass}" ${clickAttr}>
           <div class="fb-top-row">
             <span class="fb-status-chip ${statusClass}">${statusLabel}</span>
             <div style="display:flex;align-items:center;gap:8px;">
@@ -1840,12 +1969,13 @@
               <span class="fb-team-name">${homeName}</span>
               ${renderClubCrestHtml(homeName, homeLogo)}
             </div>
-            <div class="fb-vs">VS</div>
+            <div class="fb-score">${m.score || "vs"}</div>
             <div class="fb-team-away" title="${awayName}">
               ${renderClubCrestHtml(awayName, awayLogo)}
               <span class="fb-team-name">${awayName}</span>
             </div>
           </div>
+          ${scorersHtml}
         </div>
       `;
     }
@@ -2327,9 +2457,11 @@
     }
 
     function renderFootballContent(listEl, subtitleEl) {
+      currentRenderedMatches.clear();
+
       const updatedTxt = footballPayload?.updatedAt
         ? `Matchs du jour · Maj ${new Date(footballPayload.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
-        : "Matchs du jour · Actualisation auto 60s";
+        : "Matchs du jour · Actualisation auto 45s";
       subtitleEl.textContent = updatedTxt;
 
       const tabsHtml = FOOTBALL_LEAGUES.map((league) => {
@@ -2355,7 +2487,8 @@
 
       const todayParisKey = getParisDayString(new Date());
       const rawMatches = (footballPayload?.competitions?.[state.footballLeague] || [])
-        .filter((m) => isTodayMatch(m, todayParisKey));
+        .filter((m) => isTodayMatch(m, todayParisKey))
+        .map((m) => ({ ...m, league: state.footballLeague }));
 
       const liveMatches = rawMatches
         .filter((m) => m.status === "LIVE")
