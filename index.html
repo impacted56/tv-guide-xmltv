@@ -250,7 +250,7 @@
     }
 
     .hub-card.football .hub-bg {
-      background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.52), rgba(15, 23, 42, 0.82));
+      background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.48), rgba(15, 23, 42, 0.82)), url("./football_background.png");
     }
 
     .hub-card.ufc .hub-bg {
@@ -285,6 +285,27 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 8px;
+    }
+
+    .hub-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hub-logo-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
     .hub-kicker {
@@ -365,6 +386,25 @@
       top: 0;
       background: var(--surface);
       z-index: 2;
+    }
+
+    .events-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .events-header-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
     }
 
     .events-title {
@@ -1190,7 +1230,10 @@
         <div class="hub-overlay">
           <div>
             <span class="hub-kicker">Scores en direct · 6 ligues</span>
-            <div class="hub-name">Football</div>
+            <div class="hub-title-row">
+              <span class="hub-logo-badge" aria-hidden="true">⚽</span>
+              <span class="hub-name">Football</span>
+            </div>
           </div>
           <span class="hub-pill" id="pill-football">Direct</span>
         </div>
@@ -1222,9 +1265,12 @@
     <section class="events-panel" id="eventsPanel" role="dialog" aria-modal="true" aria-labelledby="eventsTitle">
       <div class="events-inner">
         <div class="events-header">
-          <div>
-            <h2 class="events-title" id="eventsTitle">Prochains événements</h2>
-            <div class="events-subtitle" id="eventsSubtitle">Horaires en heure française (CET)</div>
+          <div class="events-title-wrap">
+            <div class="events-header-logo" id="eventsLogoBadge" aria-hidden="true">⚽</div>
+            <div>
+              <h2 class="events-title" id="eventsTitle">Prochains événements</h2>
+              <div class="events-subtitle" id="eventsSubtitle">Horaires en heure française (CET)</div>
+            </div>
           </div>
           <button class="btn" type="button" onclick="closeEventsPanel()">✕ Fermer</button>
         </div>
@@ -2020,6 +2066,33 @@
       return ch ? buildFallbackDaySchedule(ch, dayOffset, now) : [];
     }
 
+    function pickPrimeTimeSlot(slots, targetDay) {
+      if (!slots.length) return null;
+
+      const at2100 = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), 21, 0, 0);
+      const start2030 = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), 20, 30, 0);
+      const end2130 = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), 21, 30, 0);
+      const start2000 = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), 20, 0, 0);
+      const end2215 = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), 22, 15, 0);
+
+      const primeWindow = slots.filter((s) => s.start >= start2030 && s.start <= end2130);
+      if (primeWindow.length) {
+        primeWindow.sort((a, b) => Math.abs(a.start - at2100) - Math.abs(b.start - at2100));
+        return primeWindow[0];
+      }
+
+      const covering2100 = slots.find((s) => s.start <= at2100 && s.end > at2100);
+      if (covering2100) return covering2100;
+
+      const eveningWindow = slots.filter((s) => s.start >= start2000 && s.start <= end2215);
+      if (eveningWindow.length) {
+        eveningWindow.sort((a, b) => Math.abs(a.start - at2100) - Math.abs(b.start - at2100));
+        return eveningWindow[0];
+      }
+
+      return slots[0];
+    }
+
     function applyTheme(theme) {
       const normalized = theme === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", normalized);
@@ -2093,10 +2166,11 @@
         return { current, next, pct, isLive: now >= current.start && now < current.end };
       }
 
-      const eveningSlot = slots.find((s) => s.start.getHours() >= 20) || slots[0];
-      const idx = slots.indexOf(eveningSlot);
+      const targetDay = getDayDate(dayOffset, now);
+      const primeSlot = pickPrimeTimeSlot(slots, targetDay);
+      const idx = slots.indexOf(primeSlot);
       const next = idx >= 0 ? slots[idx + 1] || null : null;
-      return { current: eveningSlot, next, pct: 0, isLive: false };
+      return { current: primeSlot, next, pct: 0, isLive: false };
     }
 
     function selectDay(offset) {
@@ -2191,7 +2265,6 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         footballPayload = await res.json();
       } catch (e) {
-        // Garde les données existantes ou affiche l'état d'erreur au rendu
       } finally {
         footballLoading = false;
         if (state.activeEventHub === "FOOTBALL") {
@@ -2319,6 +2392,7 @@
       const panel = document.getElementById("eventsPanel");
       const titleEl = document.getElementById("eventsTitle");
       const subtitleEl = document.getElementById("eventsSubtitle");
+      const logoBadgeEl = document.getElementById("eventsLogoBadge");
       const listEl = document.getElementById("eventsList");
       renderHubs();
 
@@ -2329,9 +2403,16 @@
       }
 
       if (state.activeEventHub === "FOOTBALL") {
+        if (logoBadgeEl) {
+          logoBadgeEl.style.display = "grid";
+          logoBadgeEl.textContent = "⚽";
+        }
         titleEl.textContent = "Football — Scores en direct & calendrier";
         renderFootballContent(listEl, subtitleEl);
       } else {
+        if (logoBadgeEl) {
+          logoBadgeEl.style.display = "none";
+        }
         const items = UPCOMING_EVENTS[state.activeEventHub] || [];
         titleEl.textContent = state.activeEventHub === "F1"
           ? "Formule 1 — Séances & Grands Prix"
