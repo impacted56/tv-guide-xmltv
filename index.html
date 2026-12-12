@@ -719,16 +719,20 @@
     }
 
     .fb-scorers-row {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
       padding-top: 6px;
       border-top: 1px solid var(--border);
     }
 
     .fb-scorers-hint {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      text-align: right;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .tv-badge {
@@ -1783,77 +1787,88 @@
           if (typeof g === "string") return g.trim();
           const player = g?.player || g?.scorer || g?.name || "";
           const min = g?.minute ? ` ${g.minute}` : "";
-          return `${player}${min}`.trim();
+          const team = g?.team ? ` (${g.team})` : "";
+          return `${player}${min}${team}`.trim();
         })
         .filter(Boolean)
         .join(", ");
     }
 
-    async function toggleMatchScorers(matchId) {
-      if (!matchId) return;
-      if (expandedMatchIds.has(matchId)) {
-        expandedMatchIds.delete(matchId);
-        renderEventsPanel();
+    async function fetchMatchScorers(matchId, force = false) {
+      const key = String(matchId);
+      if (!force && Object.prototype.hasOwnProperty.call(matchScorersCache, key)) {
         return;
       }
+      if (matchScorersLoading.has(key)) return;
 
-      expandedMatchIds.add(matchId);
-
-      if (Object.prototype.hasOwnProperty.call(matchScorersCache, matchId)) {
+      matchScorersLoading.add(key);
+      if (state.activeEventHub === "FOOTBALL") {
         renderEventsPanel();
-        return;
       }
-
-      if (matchScorersLoading.has(matchId)) {
-        renderEventsPanel();
-        return;
-      }
-
-      matchScorersLoading.add(matchId);
-      renderEventsPanel();
 
       try {
-        const res = await fetch(`${MATCH_DETAIL_ENDPOINT}?id=${encodeURIComponent(matchId)}`);
+        const res = await fetch(`${MATCH_DETAIL_ENDPOINT}?id=${encodeURIComponent(key)}&t=${Date.now()}`, {
+          cache: "no-store"
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        matchScorersCache[matchId] = Array.isArray(data?.scorers) ? data.scorers : [];
+        matchScorersCache[key] = Array.isArray(data?.scorers) ? data.scorers : [];
       } catch (e) {
-        matchScorersCache[matchId] = [];
+        matchScorersCache[key] = [];
       } finally {
-        matchScorersLoading.delete(matchId);
+        matchScorersLoading.delete(key);
         if (state.activeEventHub === "FOOTBALL") {
           renderEventsPanel();
         }
       }
     }
 
-    function renderScorersSectionHtml(match) {
-      const matchId = match?.id;
-      const directText = formatScorersList(match?.scorers ?? match?.goals);
+    async function handleMatchCardClick(event, matchId) {
+      event.stopPropagation();
+      if (!matchId) return;
+      const key = String(matchId);
+      expandedMatchIds.add(key);
+      await fetchMatchScorers(key, true);
+    }
 
+    function renderScorersSectionHtml(match) {
+      if (match.status === "UPCOMING") {
+        return "";
+      }
+
+      const matchId = match?.id ? String(match.id) : "";
+      const directText = formatScorersList(match?.scorers ?? match?.goals);
       if (directText) {
         return `<div class="fb-scorers-row">⚽ ${directText}</div>`;
       }
 
-      if (!matchId || match.status === "UPCOMING") {
-        return "";
-      }
-
-      if (!expandedMatchIds.has(matchId)) {
-        return `<div class="fb-scorers-hint">Toucher pour voir les buteurs</div>`;
+      if (!matchId) {
+        return `<div class="fb-scorers-row">⚽ Aucun buteur disponible</div>`;
       }
 
       if (matchScorersLoading.has(matchId)) {
-        return `<div class="fb-scorers-row">Chargement des buteurs...</div>`;
+        return `<div class="fb-scorers-row">⚽ Chargement des buteurs...</div>`;
       }
 
-      const cachedScorers = matchScorersCache[matchId] || [];
-      const formatted = formatScorersList(cachedScorers);
-      if (!formatted) {
-        return `<div class="fb-scorers-row">Aucun buteur détaillé disponible</div>`;
+      if (Object.prototype.hasOwnProperty.call(matchScorersCache, matchId)) {
+        const formatted = formatScorersList(matchScorersCache[matchId]);
+        if (formatted) {
+          return `<div class="fb-scorers-row">⚽ ${formatted}</div>`;
+        }
+        return `
+          <div class="fb-scorers-hint">
+            <span>⚽ Aucun buteur renseigné par la source</span>
+            <span>↻ Actualiser</span>
+          </div>
+        `;
       }
 
-      return `<div class="fb-scorers-row">⚽ ${formatted}</div>`;
+      return `
+        <div class="fb-scorers-hint">
+          <span>⚽ Buteurs</span>
+          <span>Toucher pour charger</span>
+        </div>
+      `;
     }
 
     function getParisDayString(dateObj) {
@@ -1925,7 +1940,9 @@
       const homeLogo = m.homeLogo || m.home_logo || m.homeBadge || m.home_badge || "";
       const awayLogo = m.awayLogo || m.away_logo || m.awayBadge || m.away_badge || "";
       const scorersHtml = renderScorersSectionHtml(m);
-      const clickAttr = m.id && m.status !== "UPCOMING" ? `onclick="toggleMatchScorers(${m.id})"` : "";
+      const clickAttr = m.status !== "UPCOMING"
+        ? `onclick="handleMatchCardClick(event, ${m.id ? JSON.stringify(m.id) : "null"})"`
+        : "";
 
       return `
         <div class="fb-match-card ${cardClass}" ${clickAttr}>
