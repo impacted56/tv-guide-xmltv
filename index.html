@@ -463,10 +463,22 @@
       border-color: transparent;
     }
 
+    .flag-img {
+      width: 18px;
+      height: 13px;
+      border-radius: 2px;
+      object-fit: cover;
+      display: inline-block;
+      vertical-align: middle;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
     .league-header-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
@@ -489,6 +501,62 @@
       flex-shrink: 0;
     }
 
+    .finished-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.12);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .finished-toggle-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    .finished-toggle-btn.active {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .fb-section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 14px 0 8px;
+      padding-left: 8px;
+      border-left: 3px solid currentColor;
+    }
+
+    .fb-section-heading:first-child {
+      margin-top: 2px;
+    }
+
+    .fb-section-heading.is-live {
+      color: #22c55e;
+    }
+
+    .fb-section-heading.is-upcoming {
+      color: #eab308;
+    }
+
+    .fb-section-heading.is-finished {
+      color: #ef4444;
+    }
+
     .fb-match-card {
       display: flex;
       flex-direction: column;
@@ -498,6 +566,25 @@
       border-radius: 12px;
       padding: 11px 14px;
       margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .fb-match-card.status-live {
+      border-left: 3px solid #22c55e;
+    }
+
+    .fb-match-card.status-upcoming {
+      border-left: 3px solid #eab308;
+    }
+
+    .fb-match-card.status-finished {
+      border-left: 3px solid #ef4444;
+    }
+
+    .fb-match-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
     }
 
     .fb-match-card:last-child {
@@ -515,8 +602,32 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .fb-live {
+    .fb-status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .fb-status-chip.is-live {
+      background: rgba(34, 197, 94, 0.16);
+      color: #22c55e;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .fb-status-chip.is-upcoming {
+      background: rgba(234, 179, 8, 0.16);
+      color: #eab308;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+    }
+
+    .fb-status-chip.is-finished {
+      background: rgba(239, 68, 68, 0.16);
       color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
     .fb-fixture-row {
@@ -612,6 +723,12 @@
       color: var(--text-secondary);
       padding-top: 6px;
       border-top: 1px solid var(--border);
+    }
+
+    .fb-scorers-hint {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: right;
     }
 
     .tv-badge {
@@ -1190,7 +1307,7 @@
         <div class="hub-bg"></div>
         <div class="hub-overlay">
           <div>
-            <span class="hub-kicker">Scores en direct · 6 ligues</span>
+            <span class="hub-kicker">Matchs du jour · 6 ligues</span>
             <div class="hub-name">Football</div>
           </div>
           <span class="hub-pill" id="pill-football">Direct</span>
@@ -1273,7 +1390,7 @@
     const LOCAL_GZ_URL = "./filtered_tv_guide.xml.gz";
     const REMOTE_XML_URL = "https://xmltvfr.fr/xmltv/xmltv_fr.xml";
     const FOOTBALL_ENDPOINT = "https://mute-wood-8c03.impacted56.workers.dev/football";
-    const SPORTSDB_SEARCH_URL = "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=";
+    const MATCH_DETAIL_ENDPOINT = "https://mute-wood-8c03.impacted56.workers.dev/match";
     const FOOTBALL_LEAGUES = [
       "Ligue des Champions",
       "Premier League",
@@ -1285,32 +1402,38 @@
     const LEAGUE_META = {
       "Ligue des Champions": {
         code: "UCL",
-        icon: "🏆",
+        emoji: "🏆",
+        flagCode: "",
         gradient: "linear-gradient(135deg, #1d4ed8, #0f172a)"
       },
       "Premier League": {
         code: "EPL",
-        icon: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+        emoji: "",
+        flagCode: "gb-eng",
         gradient: "linear-gradient(135deg, #6d28d9, #3b0764)"
       },
       "Ligue 1": {
         code: "L1",
-        icon: "🇫🇷",
+        emoji: "",
+        flagCode: "fr",
         gradient: "linear-gradient(135deg, #0284c7, #0f172a)"
       },
       "La Liga": {
         code: "LALIGA",
-        icon: "🇪🇸",
+        emoji: "",
+        flagCode: "es",
         gradient: "linear-gradient(135deg, #dc2626, #991b1b)"
       },
       "Serie A": {
         code: "SERIE A",
-        icon: "🇮🇹",
+        emoji: "",
+        flagCode: "it",
         gradient: "linear-gradient(135deg, #059669, #064e3b)"
       },
       "Bundesliga": {
         code: "BUNDES",
-        icon: "🇩🇪",
+        emoji: "",
+        flagCode: "de",
         gradient: "linear-gradient(135deg, #e11d48, #18181b)"
       }
     };
@@ -1322,7 +1445,6 @@
     const STORAGE_FAVS_KEY = "tv_fav_channels_v2";
     const STORAGE_THEME_KEY = "tv_theme_v1";
     const STORAGE_XMLTV_CACHE_KEY = "tv_xmltv_fr_cache_v2";
-    const STORAGE_SPORTSDB_BADGES_KEY = "tv_sportsdb_badges_v1";
     const XMLTV_REFRESH_MS = 6 * 60 * 60 * 1000;
     const FOOTBALL_REFRESH_MS = 45 * 1000;
 
@@ -1535,20 +1657,16 @@
     let favorites = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY) || "[]");
     let footballPayload = null;
     let footballLoading = false;
-    let sportsDbBadges = {};
-    const sportsDbPending = new Set();
-
-    try {
-      sportsDbBadges = JSON.parse(localStorage.getItem(STORAGE_SPORTSDB_BADGES_KEY) || "{}") || {};
-    } catch (e) {
-      sportsDbBadges = {};
-    }
+    const matchScorersCache = {};
+    const matchScorersLoading = new Set();
+    const expandedMatchIds = new Set();
 
     const state = {
       category: "Généralistes",
       onlyFavs: false,
       activeEventHub: null,
       footballLeague: FOOTBALL_LEAGUES[0],
+      showFinishedToday: false,
       selectedChannelId: null,
       hidePast: false,
       dayOffset: 0
@@ -1584,116 +1702,6 @@
         .trim();
     }
 
-    function buildSportsDbCandidateNames(teamName = "") {
-      const clean = teamName.trim();
-      const norm = normalizeChannelName(clean);
-      const variants = new Set();
-      if (clean) variants.add(clean);
-
-      const aliases = {
-        "psg": "Paris Saint-Germain",
-        "paris saint germain": "Paris Saint-Germain",
-        "om": "Marseille",
-        "olympique de marseille": "Marseille",
-        "ol": "Lyon",
-        "olympique lyonnais": "Lyon",
-        "olympique lyon": "Lyon",
-        "asm": "Monaco",
-        "as monaco": "Monaco",
-        "losc": "Lille",
-        "losc lille": "Lille",
-        "rc lens": "Lens",
-        "stade rennais": "Rennes",
-        "angers sco": "Angers",
-        "barca": "Barcelona",
-        "barça": "Barcelona",
-        "fc barcelone": "Barcelona",
-        "atletico madrid": "Atletico Madrid",
-        "atlético madrid": "Atletico Madrid",
-        "inter": "Inter Milan",
-        "ac milan": "AC Milan",
-        "naples": "Napoli",
-        "bayern": "Bayern Munich",
-        "dortmund": "Borussia Dortmund",
-        "leverkusen": "Bayer Leverkusen"
-      };
-
-      if (aliases[norm]) variants.add(aliases[norm]);
-      const stripped = clean
-        .replace(/^(fc|ac|as|rc|sc|cf|ud|cd|ssc|sv|vfb|rb)\s+/i, "")
-        .replace(/\s+(fc|sc|cf|united|city|albion)$/i, "")
-        .trim();
-      if (stripped && stripped !== clean) variants.add(stripped);
-
-      return Array.from(variants);
-    }
-
-    function saveSportsDbCache() {
-      try {
-        localStorage.setItem(STORAGE_SPORTSDB_BADGES_KEY, JSON.stringify(sportsDbBadges));
-      } catch (e) {}
-    }
-
-    async function fetchSportsDbBadgeForTeam(teamName = "") {
-      const norm = normalizeChannelName(teamName);
-      if (!norm) return "";
-      if (Object.prototype.hasOwnProperty.call(sportsDbBadges, norm)) {
-        return sportsDbBadges[norm] || "";
-      }
-      if (sportsDbPending.has(norm)) return "";
-
-      sportsDbPending.add(norm);
-      try {
-        const candidates = buildSportsDbCandidateNames(teamName);
-        for (const q of candidates) {
-          const res = await fetch(`${SPORTSDB_SEARCH_URL}${encodeURIComponent(q)}`);
-          if (!res.ok) continue;
-          const data = await res.json();
-          const teams = Array.isArray(data?.teams) ? data.teams : [];
-          const soccerTeam =
-            teams.find((t) => /soccer|football/i.test(t.strSport || "")) ||
-            teams[0];
-          const badgeUrl = soccerTeam?.strBadge || soccerTeam?.strTeamBadge || "";
-          if (badgeUrl) {
-            sportsDbBadges[norm] = badgeUrl;
-            saveSportsDbCache();
-            return badgeUrl;
-          }
-        }
-        sportsDbBadges[norm] = "";
-        saveSportsDbCache();
-        return "";
-      } catch (e) {
-        return "";
-      } finally {
-        sportsDbPending.delete(norm);
-      }
-    }
-
-    async function ensureMatchBadgesFromSportsDb(matches = []) {
-      const names = new Set();
-      for (const m of matches) {
-        if (m.home && !(m.homeLogo || m.home_logo || m.homeBadge || m.home_badge)) {
-          names.add(m.home);
-        }
-        if (m.away && !(m.awayLogo || m.away_logo || m.awayBadge || m.away_badge)) {
-          names.add(m.away);
-        }
-      }
-
-      const toFetch = Array.from(names).filter((n) => {
-        const key = normalizeChannelName(n);
-        return key && !Object.prototype.hasOwnProperty.call(sportsDbBadges, key) && !sportsDbPending.has(key);
-      });
-
-      if (!toFetch.length) return;
-
-      const results = await Promise.all(toFetch.map((n) => fetchSportsDbBadgeForTeam(n)));
-      if (results.some(Boolean) && state.activeEventHub === "FOOTBALL") {
-        renderEventsPanel();
-      }
-    }
-
     function getClubFallbackStyle(teamName = "") {
       const words = teamName.trim().split(/\s+/).filter(Boolean);
       const short = words.length >= 2
@@ -1716,9 +1724,7 @@
     }
 
     function renderClubCrestHtml(teamName = "", directLogoUrl = "") {
-      const norm = normalizeChannelName(teamName);
-      const cachedBadge = sportsDbBadges[norm] || "";
-      const cleanUrl = (typeof directLogoUrl === "string" && directLogoUrl.trim()) || cachedBadge;
+      const cleanUrl = typeof directLogoUrl === "string" ? directLogoUrl.trim() : "";
       const fallback = getClubFallbackStyle(teamName);
 
       if (!cleanUrl) {
@@ -1743,39 +1749,207 @@
       `;
     }
 
+    function renderLeagueFlagHtml(leagueName) {
+      const meta = LEAGUE_META[leagueName];
+      if (!meta) return "";
+      if (meta.flagCode) {
+        return `<img src="https://flagcdn.com/w20/${meta.flagCode}.png" alt="${leagueName}" class="flag-img" loading="lazy" />`;
+      }
+      if (meta.emoji) {
+        return `<span>${meta.emoji}</span>`;
+      }
+      return "";
+    }
+
     function renderLeagueBadgeHtml(leagueName) {
       const meta = LEAGUE_META[leagueName] || {
         code: leagueName,
-        icon: "",
+        emoji: "",
+        flagCode: "",
         gradient: "linear-gradient(135deg, #2563eb, #1e3a8a)"
       };
       return `
         <span class="league-badge-pill" style="background:${meta.gradient};">
-          ${meta.icon ? `<span>${meta.icon}</span>` : ""}
+          ${renderLeagueFlagHtml(leagueName)}
           <span>${leagueName}</span>
         </span>
       `;
     }
 
-    function renderScorersHtml(match) {
-      const raw = match?.scorers ?? match?.goals;
-      if (!raw) return "";
-      let text = "";
-      if (Array.isArray(raw)) {
-        text = raw
-          .map((g) => {
-            if (typeof g === "string") return g.trim();
-            const player = g?.player || g?.scorer || g?.name || "";
-            const min = g?.minute ? ` ${g.minute}'` : "";
-            return `${player}${min}`.trim();
-          })
-          .filter(Boolean)
-          .join(", ");
-      } else if (typeof raw === "string") {
-        text = raw.trim();
+    function formatScorersList(rawScorers) {
+      if (!Array.isArray(rawScorers) || !rawScorers.length) return "";
+      return rawScorers
+        .map((g) => {
+          if (typeof g === "string") return g.trim();
+          const player = g?.player || g?.scorer || g?.name || "";
+          const min = g?.minute ? ` ${g.minute}` : "";
+          return `${player}${min}`.trim();
+        })
+        .filter(Boolean)
+        .join(", ");
+    }
+
+    async function toggleMatchScorers(matchId) {
+      if (!matchId) return;
+      if (expandedMatchIds.has(matchId)) {
+        expandedMatchIds.delete(matchId);
+        renderEventsPanel();
+        return;
       }
-      if (!text) return "";
-      return `<div class="fb-scorers-row">⚽ ${text}</div>`;
+
+      expandedMatchIds.add(matchId);
+
+      if (Object.prototype.hasOwnProperty.call(matchScorersCache, matchId)) {
+        renderEventsPanel();
+        return;
+      }
+
+      if (matchScorersLoading.has(matchId)) {
+        renderEventsPanel();
+        return;
+      }
+
+      matchScorersLoading.add(matchId);
+      renderEventsPanel();
+
+      try {
+        const res = await fetch(`${MATCH_DETAIL_ENDPOINT}?id=${encodeURIComponent(matchId)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        matchScorersCache[matchId] = Array.isArray(data?.scorers) ? data.scorers : [];
+      } catch (e) {
+        matchScorersCache[matchId] = [];
+      } finally {
+        matchScorersLoading.delete(matchId);
+        if (state.activeEventHub === "FOOTBALL") {
+          renderEventsPanel();
+        }
+      }
+    }
+
+    function renderScorersSectionHtml(match) {
+      const matchId = match?.id;
+      const directText = formatScorersList(match?.scorers ?? match?.goals);
+
+      if (directText) {
+        return `<div class="fb-scorers-row">⚽ ${directText}</div>`;
+      }
+
+      if (!matchId || match.status === "UPCOMING") {
+        return "";
+      }
+
+      if (!expandedMatchIds.has(matchId)) {
+        return `<div class="fb-scorers-hint">Toucher pour voir les buteurs</div>`;
+      }
+
+      if (matchScorersLoading.has(matchId)) {
+        return `<div class="fb-scorers-row">Chargement des buteurs...</div>`;
+      }
+
+      const cachedScorers = matchScorersCache[matchId] || [];
+      const formatted = formatScorersList(cachedScorers);
+      if (!formatted) {
+        return `<div class="fb-scorers-row">Aucun buteur détaillé disponible</div>`;
+      }
+
+      return `<div class="fb-scorers-row">⚽ ${formatted}</div>`;
+    }
+
+    function getParisDayString(dateObj) {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Paris",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(dateObj);
+    }
+
+    function getMatchTimestamp(match) {
+      if (match?.utcDate) {
+        const t = Date.parse(match.utcDate);
+        if (!Number.isNaN(t)) return t;
+      }
+      if (typeof match?.time === "string" && /^\d{1,2}:\d{2}$/.test(match.time.trim())) {
+        const [hh, mm] = match.time.trim().split(":").map(Number);
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0).getTime();
+      }
+      return 0;
+    }
+
+    function isTodayMatch(match, todayParisKey) {
+      if (!match?.utcDate) return true;
+      const d = new Date(match.utcDate);
+      if (Number.isNaN(d.getTime())) return true;
+      return getParisDayString(d) === todayParisKey;
+    }
+
+    function formatMatchDayAndTime(match) {
+      const baseDate = match?.utcDate && !Number.isNaN(Date.parse(match.utcDate))
+        ? new Date(match.utcDate)
+        : new Date();
+      const dayPart = baseDate.toLocaleDateString("fr-FR", {
+        timeZone: "Europe/Paris",
+        weekday: "long",
+        day: "numeric",
+        month: "short"
+      });
+      const capDay = dayPart.charAt(0).toUpperCase() + dayPart.slice(1);
+      const timePart = match?.time || baseDate.toLocaleTimeString("fr-FR", {
+        timeZone: "Europe/Paris",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      return `${capDay} · ${timePart}`;
+    }
+
+    function toggleShowFinishedToday() {
+      state.showFinishedToday = !state.showFinishedToday;
+      renderEventsPanel();
+    }
+
+    function renderMatchCardHtml(m) {
+      const isLive = m.status === "LIVE";
+      const isFinished = m.status === "FINISHED";
+      const statusClass = isLive ? "is-live" : (isFinished ? "is-finished" : "is-upcoming");
+      const cardClass = isLive ? "status-live" : (isFinished ? "status-finished" : "status-upcoming");
+      const statusLabel = isLive
+        ? `● ${m.minute || "En direct"}`
+        : (isFinished ? "Terminé" : "À venir");
+
+      const dayAndTime = formatMatchDayAndTime(m);
+      const tvBadge = renderBroadcasterBadge(m, state.footballLeague);
+      const homeName = m.home || "Équipe 1";
+      const awayName = m.away || "Équipe 2";
+      const homeLogo = m.homeLogo || m.home_logo || m.homeBadge || m.home_badge || "";
+      const awayLogo = m.awayLogo || m.away_logo || m.awayBadge || m.away_badge || "";
+      const scorersHtml = renderScorersSectionHtml(m);
+      const clickAttr = m.id && m.status !== "UPCOMING" ? `onclick="toggleMatchScorers(${m.id})"` : "";
+
+      return `
+        <div class="fb-match-card ${cardClass}" ${clickAttr}>
+          <div class="fb-top-row">
+            <span class="fb-status-chip ${statusClass}">${statusLabel}</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${tvBadge}
+              <span>${dayAndTime}</span>
+            </div>
+          </div>
+          <div class="fb-fixture-row">
+            <div class="fb-team-home" title="${homeName}">
+              <span class="fb-team-name">${homeName}</span>
+              ${renderClubCrestHtml(homeName, homeLogo)}
+            </div>
+            <div class="fb-score">${m.score || "vs"}</div>
+            <div class="fb-team-away" title="${awayName}">
+              ${renderClubCrestHtml(awayName, awayLogo)}
+              <span class="fb-team-name">${awayName}</span>
+            </div>
+          </div>
+          ${scorersHtml}
+        </div>
+      `;
     }
 
     function buildChannelLookupMap(channels) {
@@ -2256,93 +2430,95 @@
 
     function renderFootballContent(listEl, subtitleEl) {
       const updatedTxt = footballPayload?.updatedAt
-        ? `Maj ${new Date(footballPayload.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })} · Actualisation auto 45s`
-        : "Scores & horaires · Actualisation auto 45s";
+        ? `Matchs du jour · Maj ${new Date(footballPayload.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
+        : "Matchs du jour · Actualisation auto 45s";
       subtitleEl.textContent = updatedTxt;
 
       const tabsHtml = FOOTBALL_LEAGUES.map((league) => {
-        const meta = LEAGUE_META[league];
         return `
           <button
             type="button"
             class="fb-tab ${state.footballLeague === league ? "active" : ""}"
             onclick="selectFootballLeague('${league.replace(/'/g, "\\'")}')"
           >
-            ${meta?.icon ? `<span>${meta.icon}</span>` : ""}
+            ${renderLeagueFlagHtml(league)}
             <span>${league}</span>
           </button>
         `;
       }).join("");
 
-      const leagueHeaderHtml = `
-        <div class="league-header-banner">
-          ${renderLeagueBadgeHtml(state.footballLeague)}
-          <span style="font-size:0.76rem;color:var(--text-secondary);font-weight:600;">
-            ${LEAGUE_DEFAULT_BROADCASTERS[state.footballLeague] ? `Diffuseur : ${LEAGUE_DEFAULT_BROADCASTERS[state.footballLeague]}` : "Écussons TheSportsDB"}
-          </span>
-        </div>
-      `;
-
       if (!footballPayload) {
         listEl.innerHTML = `
           <div class="football-tabs">${tabsHtml}</div>
-          ${leagueHeaderHtml}
-          <div class="empty-state">Chargement des scores de football...</div>
+          <div class="empty-state">Chargement des matchs du jour...</div>
         `;
         return;
       }
 
-      const matches = footballPayload?.competitions?.[state.footballLeague] || [];
-      ensureMatchBadgesFromSportsDb(matches);
+      const todayParisKey = getParisDayString(new Date());
+      const rawMatches = (footballPayload?.competitions?.[state.footballLeague] || [])
+        .filter((m) => isTodayMatch(m, todayParisKey));
 
-      const matchesHtml = matches.length
-        ? matches.map((m) => {
-            const isLive = m.status === "LIVE";
-            const statusText = isLive
-              ? `<span class="fb-live">● ${m.minute || "En cours"}</span>`
-              : (m.status === "FINISHED" ? "Terminé" : "À venir");
-            const timeText = m.time || "";
-            const tvBadge = renderBroadcasterBadge(m, state.footballLeague);
-            const homeName = m.home || "Équipe 1";
-            const awayName = m.away || "Équipe 2";
-            const homeLogo = m.homeLogo || m.home_logo || m.homeBadge || m.home_badge || "";
-            const awayLogo = m.awayLogo || m.away_logo || m.awayBadge || m.away_badge || "";
-            const scorersHtml = renderScorersHtml(m);
+      const liveMatches = rawMatches
+        .filter((m) => m.status === "LIVE")
+        .sort((a, b) => getMatchTimestamp(a) - getMatchTimestamp(b));
 
-            return `
-              <div class="fb-match-card">
-                <div class="fb-top-row">
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <span>${statusText}</span>
-                    <span>·</span>
-                    <span>${LEAGUE_META[state.footballLeague]?.code || state.footballLeague}</span>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    ${tvBadge}
-                    <span>${timeText}</span>
-                  </div>
-                </div>
-                <div class="fb-fixture-row">
-                  <div class="fb-team-home" title="${homeName}">
-                    <span class="fb-team-name">${homeName}</span>
-                    ${renderClubCrestHtml(homeName, homeLogo)}
-                  </div>
-                  <div class="fb-score">${m.score || "vs"}</div>
-                  <div class="fb-team-away" title="${awayName}">
-                    ${renderClubCrestHtml(awayName, awayLogo)}
-                    <span class="fb-team-name">${awayName}</span>
-                  </div>
-                </div>
-                ${scorersHtml}
-              </div>
-            `;
-          }).join("")
-        : `<div class="empty-state">Aucun match prévu ou récent pour ${state.footballLeague}.</div>`;
+      const upcomingMatches = rawMatches
+        .filter((m) => m.status === "UPCOMING")
+        .sort((a, b) => getMatchTimestamp(a) - getMatchTimestamp(b));
+
+      const finishedMatches = rawMatches
+        .filter((m) => m.status === "FINISHED")
+        .sort((a, b) => getMatchTimestamp(b) - getMatchTimestamp(a));
+
+      const finishedBtnHtml = finishedMatches.length
+        ? `<button type="button" class="finished-toggle-btn ${state.showFinishedToday ? "active" : ""}" onclick="toggleShowFinishedToday()">
+            ${state.showFinishedToday ? "Masquer terminés" : `Terminés aujourd'hui (${finishedMatches.length})`}
+           </button>`
+        : "";
+
+      const leagueHeaderHtml = `
+        <div class="league-header-banner">
+          ${renderLeagueBadgeHtml(state.footballLeague)}
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            ${finishedBtnHtml}
+          </div>
+        </div>
+      `;
+
+      let sectionsHtml = "";
+
+      if (liveMatches.length) {
+        sectionsHtml += `
+          <div class="fb-section-heading is-live">● En direct (${liveMatches.length})</div>
+          ${liveMatches.map(renderMatchCardHtml).join("")}
+        `;
+      }
+
+      if (upcomingMatches.length) {
+        sectionsHtml += `
+          <div class="fb-section-heading is-upcoming">À venir aujourd'hui (${upcomingMatches.length})</div>
+          ${upcomingMatches.map(renderMatchCardHtml).join("")}
+        `;
+      }
+
+      if (state.showFinishedToday && finishedMatches.length) {
+        sectionsHtml += `
+          <div class="fb-section-heading is-finished">Terminés aujourd'hui (${finishedMatches.length})</div>
+          ${finishedMatches.map(renderMatchCardHtml).join("")}
+        `;
+      }
+
+      if (!sectionsHtml) {
+        sectionsHtml = finishedMatches.length
+          ? `<div class="empty-state">Tous les matchs d'aujourd'hui en ${state.footballLeague} sont terminés. Clique sur <strong>Terminés aujourd'hui (${finishedMatches.length})</strong> pour les afficher.</div>`
+          : `<div class="empty-state">Aucun match prévu aujourd'hui en ${state.footballLeague}.</div>`;
+      }
 
       listEl.innerHTML = `
         <div class="football-tabs">${tabsHtml}</div>
         ${leagueHeaderHtml}
-        <div>${matchesHtml}</div>
+        <div>${sectionsHtml}</div>
       `;
     }
 
@@ -2380,7 +2556,7 @@
       }
 
       if (state.activeEventHub === "FOOTBALL") {
-        titleEl.textContent = "Football — Scores en direct & calendrier";
+        titleEl.textContent = "Football — Matchs du jour";
         renderFootballContent(listEl, subtitleEl);
       } else {
         const items = UPCOMING_EVENTS[state.activeEventHub] || [];
