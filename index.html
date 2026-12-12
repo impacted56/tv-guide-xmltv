@@ -238,7 +238,7 @@
       background-color: #111827;
       display: flex;
       align-items: flex-end;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .hub-bg {
@@ -246,27 +246,21 @@
       inset: 0;
       background-size: cover;
       background-position: center;
-      transition: transform 0.4s ease;
     }
 
     .hub-card.football .hub-bg {
-      background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.48), rgba(15, 23, 42, 0.82)), url("./football_background.png");
+      background-image: linear-gradient(to top, rgba(6, 8, 13, 0.72), rgba(6, 8, 13, 0.12)), url("./football_background.png");
     }
 
     .hub-card.ufc .hub-bg {
-      background-image: linear-gradient(135deg, rgba(217, 119, 6, 0.45), rgba(15, 23, 42, 0.78)), url("./ufc_background.png");
+      background-image: linear-gradient(to top, rgba(6, 8, 13, 0.72), rgba(6, 8, 13, 0.12)), url("./ufc_background.png");
     }
 
     .hub-card.f1 .hub-bg {
-      background-image: linear-gradient(135deg, rgba(220, 38, 38, 0.45), rgba(15, 23, 42, 0.78)), url("./f1_background.png");
-    }
-
-    .hub-card:hover .hub-bg {
-      transform: scale(1.05);
+      background-image: linear-gradient(to top, rgba(6, 8, 13, 0.72), rgba(6, 8, 13, 0.12)), url("./f1_background.png");
     }
 
     .hub-card:hover {
-      transform: translateY(-2px);
       border-color: var(--accent);
     }
 
@@ -280,32 +274,11 @@
       z-index: 1;
       width: 100%;
       padding: 12px 14px;
-      background: linear-gradient(to top, rgba(6, 8, 13, 0.94) 18%, rgba(6, 8, 13, 0.18));
+      background: linear-gradient(to top, rgba(6, 8, 13, 0.92) 20%, rgba(6, 8, 13, 0.08));
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 8px;
-    }
-
-    .hub-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hub-logo-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #10b981, #047857);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 0.92rem;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
     .hub-kicker {
@@ -386,25 +359,6 @@
       top: 0;
       background: var(--surface);
       z-index: 2;
-    }
-
-    .events-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .events-header-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #10b981, #047857);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-size: 1.05rem;
-      flex-shrink: 0;
     }
 
     .events-title {
@@ -651,6 +605,13 @@
       text-align: center;
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
+    }
+
+    .fb-scorers-row {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
     }
 
     .tv-badge {
@@ -1230,10 +1191,7 @@
         <div class="hub-overlay">
           <div>
             <span class="hub-kicker">Scores en direct · 6 ligues</span>
-            <div class="hub-title-row">
-              <span class="hub-logo-badge" aria-hidden="true">⚽</span>
-              <span class="hub-name">Football</span>
-            </div>
+            <div class="hub-name">Football</div>
           </div>
           <span class="hub-pill" id="pill-football">Direct</span>
         </div>
@@ -1265,12 +1223,9 @@
     <section class="events-panel" id="eventsPanel" role="dialog" aria-modal="true" aria-labelledby="eventsTitle">
       <div class="events-inner">
         <div class="events-header">
-          <div class="events-title-wrap">
-            <div class="events-header-logo" id="eventsLogoBadge" aria-hidden="true">⚽</div>
-            <div>
-              <h2 class="events-title" id="eventsTitle">Prochains événements</h2>
-              <div class="events-subtitle" id="eventsSubtitle">Horaires en heure française (CET)</div>
-            </div>
+          <div>
+            <h2 class="events-title" id="eventsTitle">Prochains événements</h2>
+            <div class="events-subtitle" id="eventsSubtitle">Horaires en heure française (CET)</div>
           </div>
           <button class="btn" type="button" onclick="closeEventsPanel()">✕ Fermer</button>
         </div>
@@ -1335,7 +1290,7 @@
       },
       "Premier League": {
         code: "EPL",
-        icon: "🦁",
+        icon: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
         gradient: "linear-gradient(135deg, #6d28d9, #3b0764)"
       },
       "Ligue 1": {
@@ -1791,15 +1746,36 @@
     function renderLeagueBadgeHtml(leagueName) {
       const meta = LEAGUE_META[leagueName] || {
         code: leagueName,
-        icon: "⚽",
+        icon: "",
         gradient: "linear-gradient(135deg, #2563eb, #1e3a8a)"
       };
       return `
         <span class="league-badge-pill" style="background:${meta.gradient};">
-          <span>${meta.icon}</span>
+          ${meta.icon ? `<span>${meta.icon}</span>` : ""}
           <span>${leagueName}</span>
         </span>
       `;
+    }
+
+    function renderScorersHtml(match) {
+      const raw = match?.scorers ?? match?.goals;
+      if (!raw) return "";
+      let text = "";
+      if (Array.isArray(raw)) {
+        text = raw
+          .map((g) => {
+            if (typeof g === "string") return g.trim();
+            const player = g?.player || g?.scorer || g?.name || "";
+            const min = g?.minute ? ` ${g.minute}'` : "";
+            return `${player}${min}`.trim();
+          })
+          .filter(Boolean)
+          .join(", ");
+      } else if (typeof raw === "string") {
+        text = raw.trim();
+      }
+      if (!text) return "";
+      return `<div class="fb-scorers-row">⚽ ${text}</div>`;
     }
 
     function buildChannelLookupMap(channels) {
@@ -2292,7 +2268,7 @@
             class="fb-tab ${state.footballLeague === league ? "active" : ""}"
             onclick="selectFootballLeague('${league.replace(/'/g, "\\'")}')"
           >
-            <span>${meta?.icon || "⚽"}</span>
+            ${meta?.icon ? `<span>${meta.icon}</span>` : ""}
             <span>${league}</span>
           </button>
         `;
@@ -2331,6 +2307,7 @@
             const awayName = m.away || "Équipe 2";
             const homeLogo = m.homeLogo || m.home_logo || m.homeBadge || m.home_badge || "";
             const awayLogo = m.awayLogo || m.away_logo || m.awayBadge || m.away_badge || "";
+            const scorersHtml = renderScorersHtml(m);
 
             return `
               <div class="fb-match-card">
@@ -2356,6 +2333,7 @@
                     <span class="fb-team-name">${awayName}</span>
                   </div>
                 </div>
+                ${scorersHtml}
               </div>
             `;
           }).join("")
@@ -2392,7 +2370,6 @@
       const panel = document.getElementById("eventsPanel");
       const titleEl = document.getElementById("eventsTitle");
       const subtitleEl = document.getElementById("eventsSubtitle");
-      const logoBadgeEl = document.getElementById("eventsLogoBadge");
       const listEl = document.getElementById("eventsList");
       renderHubs();
 
@@ -2403,16 +2380,9 @@
       }
 
       if (state.activeEventHub === "FOOTBALL") {
-        if (logoBadgeEl) {
-          logoBadgeEl.style.display = "grid";
-          logoBadgeEl.textContent = "⚽";
-        }
         titleEl.textContent = "Football — Scores en direct & calendrier";
         renderFootballContent(listEl, subtitleEl);
       } else {
-        if (logoBadgeEl) {
-          logoBadgeEl.style.display = "none";
-        }
         const items = UPCOMING_EVENTS[state.activeEventHub] || [];
         titleEl.textContent = state.activeEventHub === "F1"
           ? "Formule 1 — Séances & Grands Prix"
