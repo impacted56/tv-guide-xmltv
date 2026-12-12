@@ -214,7 +214,6 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Hubs sportifs : Football en 1er, UFC en 2e, F1 en 3e */
     .hubs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -326,19 +325,33 @@
       border-color: #3b82f6;
     }
 
+    /* Ouverture en plein écran dès le haut pour Football / UFC / F1 */
     .events-panel {
       display: none;
-      margin-bottom: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-card);
-      border-radius: 18px;
-      padding: 18px 20px;
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: var(--bg);
+      background-image: var(--bg-glow);
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(92px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .events-panel.open {
       display: block;
-      animation: fadeIn 0.2s ease;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .events-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-modal);
+      border-radius: 20px;
+      padding: 18px 20px;
+      min-height: calc(100dvh - 120px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     }
 
     .events-header {
@@ -347,13 +360,17 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 14px;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
     }
 
     .events-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 800;
     }
 
@@ -382,7 +399,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       background: var(--surface-elevated);
       margin-bottom: 8px;
@@ -412,7 +429,6 @@
       margin-top: 2px;
     }
 
-    /* Bloc Football dédié */
     .football-tabs {
       display: flex;
       gap: 8px;
@@ -431,9 +447,9 @@
       color: var(--text-secondary);
       border: 1px solid var(--border-strong);
       border-radius: 999px;
-      padding: 7px 13px;
+      padding: 8px 14px;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -459,7 +475,7 @@
       background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       margin-bottom: 8px;
     }
 
@@ -484,7 +500,7 @@
       flex: 1;
       min-width: 0;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -1053,7 +1069,6 @@
       </div>
     </div>
 
-    <!-- Ordre demandé : 1. Football, 2. UFC, 3. Formule 1 -->
     <section class="hubs">
       <div class="hub-card football" id="hub-football" onclick="toggleHubEvents('FOOTBALL')">
         <div class="hub-bg"></div>
@@ -1089,15 +1104,17 @@
       </div>
     </section>
 
-    <section class="events-panel" id="eventsPanel">
-      <div class="events-header">
-        <div>
-          <h2 class="events-title" id="eventsTitle">Prochains événements</h2>
-          <div class="events-subtitle" id="eventsSubtitle">Horaires en heure française (CET)</div>
+    <section class="events-panel" id="eventsPanel" role="dialog" aria-modal="true" aria-labelledby="eventsTitle">
+      <div class="events-inner">
+        <div class="events-header">
+          <div>
+            <h2 class="events-title" id="eventsTitle">Prochains événements</h2>
+            <div class="events-subtitle" id="eventsSubtitle">Horaires en heure française (CET)</div>
+          </div>
+          <button class="btn" type="button" onclick="closeEventsPanel()">✕ Fermer</button>
         </div>
-        <button class="btn" type="button" onclick="closeEventsPanel()">✕ Fermer</button>
+        <div id="eventsList"></div>
       </div>
-      <div id="eventsList"></div>
     </section>
 
     <div class="toolbar">
@@ -1368,6 +1385,11 @@
       hidePast: false,
       dayOffset: 0
     };
+
+    function syncBodyModalLock() {
+      const hasOpenModal = Boolean(state.activeEventHub || state.selectedChannelId);
+      document.body.classList.toggle("modal-open", hasOpenModal);
+    }
 
     function renderChannelLogoHtml(ch, extraClass = "") {
       return `
@@ -1848,7 +1870,9 @@
 
     function closeEventsPanel() {
       state.activeEventHub = null;
-      document.getElementById("eventsPanel").classList.remove("open");
+      const panel = document.getElementById("eventsPanel");
+      panel.classList.remove("open");
+      syncBodyModalLock();
       renderHubs();
     }
 
@@ -1861,42 +1885,44 @@
 
       if (!state.activeEventHub) {
         panel.classList.remove("open");
+        syncBodyModalLock();
         return;
       }
 
       if (state.activeEventHub === "FOOTBALL") {
         titleEl.textContent = "Football — Scores en direct & calendrier";
         renderFootballContent(listEl, subtitleEl);
-        panel.classList.add("open");
-        return;
-      }
+      } else {
+        const items = UPCOMING_EVENTS[state.activeEventHub] || [];
+        titleEl.textContent = state.activeEventHub === "F1"
+          ? "Formule 1 — Séances & Grands Prix"
+          : "UFC — Liste de tous les combats";
+        subtitleEl.textContent = "Horaires en heure française (CET)";
 
-      const items = UPCOMING_EVENTS[state.activeEventHub] || [];
-      titleEl.textContent = state.activeEventHub === "F1"
-        ? "Formule 1 — Séances & Grands Prix"
-        : "UFC — Liste de tous les combats";
-      subtitleEl.textContent = "Horaires en heure française (CET)";
-
-      let html = "";
-      let lastGroup = "";
-      for (const ev of items) {
-        if (ev.group && ev.group !== lastGroup) {
-          html += `<div class="event-group-label">${ev.group}</div>`;
-          lastGroup = ev.group;
-        }
-        html += `
-          <div class="event-card">
-            <div>
-              <div class="event-when">${ev.when}</div>
-              <div class="event-name">${ev.title}</div>
-              ${ev.detail ? `<div class="event-detail">${ev.detail}</div>` : ""}
+        let html = "";
+        let lastGroup = "";
+        for (const ev of items) {
+          if (ev.group && ev.group !== lastGroup) {
+            html += `<div class="event-group-label">${ev.group}</div>`;
+            lastGroup = ev.group;
+          }
+          html += `
+            <div class="event-card">
+              <div>
+                <div class="event-when">${ev.when}</div>
+                <div class="event-name">${ev.title}</div>
+                ${ev.detail ? `<div class="event-detail">${ev.detail}</div>` : ""}
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        }
+
+        listEl.innerHTML = html;
       }
 
-      listEl.innerHTML = html;
       panel.classList.add("open");
+      panel.scrollTop = 0;
+      syncBodyModalLock();
     }
 
     async function syncSportsEvents() {
@@ -2051,7 +2077,7 @@
       state.selectedChannelId = channelId;
       const backdrop = document.getElementById("dayModalBackdrop");
       backdrop.classList.add("open");
-      document.body.classList.add("modal-open");
+      syncBodyModalLock();
       render();
       renderDaySlots(channelId, new Date(), true);
     }
@@ -2060,7 +2086,7 @@
       state.selectedChannelId = null;
       const backdrop = document.getElementById("dayModalBackdrop");
       backdrop.classList.remove("open");
-      document.body.classList.remove("modal-open");
+      syncBodyModalLock();
       render();
     }
 
@@ -2159,8 +2185,12 @@
     }
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && state.selectedChannelId) {
-        closeDayPanel();
+      if (event.key === "Escape") {
+        if (state.activeEventHub) {
+          closeEventsPanel();
+        } else if (state.selectedChannelId) {
+          closeDayPanel();
+        }
       }
     });
 
