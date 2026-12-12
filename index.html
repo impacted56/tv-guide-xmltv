@@ -325,7 +325,6 @@
       border-color: #3b82f6;
     }
 
-    /* Ouverture en plein écran dès le haut pour Football / UFC / F1 */
     .events-panel {
       display: none;
       position: fixed;
@@ -469,13 +468,12 @@
 
     .fb-match-card {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       margin-bottom: 8px;
     }
 
@@ -483,40 +481,83 @@
       margin-bottom: 0;
     }
 
-    .fb-meta {
-      min-width: 78px;
-      font-size: 0.76rem;
+    .fb-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
     }
 
     .fb-live {
       color: #ef4444;
     }
 
-    .fb-teams {
-      flex: 1;
-      min-width: 0;
+    .fb-fixture-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fb-team-home {
+      text-align: right;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .fb-team-away {
+      text-align: left;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .fb-score {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
-      padding: 5px 10px;
+      padding: 4px 10px;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 0.84rem;
       font-weight: 800;
-      min-width: 58px;
+      min-width: 56px;
       text-align: center;
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
+    }
+
+    .tv-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tv-badge.is-guess {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-secondary);
+      border-color: var(--border);
     }
 
     .toolbar {
@@ -1333,25 +1374,29 @@
           group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
           when: "Vendredi 12 mars",
           title: "Essais Libres 1 & Qualifications Sprint",
-          detail: "Week-end format Sprint · Ouverture de la saison 2027"
+          detail: "Week-end format Sprint · Ouverture de la saison 2027",
+          broadcaster: "CANAL+ / CANAL+ SPORT 360"
         },
         {
           group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
           when: "Samedi 13 mars · 13h00",
           title: "Course Sprint — GP de Bahreïn",
-          detail: "15h00 heure locale (13h00 heure de Paris)"
+          detail: "15h00 heure locale (13h00 heure de Paris)",
+          broadcaster: "CANAL+ / CANAL+ SPORT 360"
         },
         {
           group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
           when: "Samedi 13 mars · 17h00",
           title: "Qualifications — GP de Bahreïn",
-          detail: "19h00 heure locale (17h00 heure de Paris)"
+          detail: "19h00 heure locale (17h00 heure de Paris)",
+          broadcaster: "CANAL+ / CANAL+ SPORT 360"
         },
         {
           group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
           when: "Dimanche 14 mars · 16h00",
           title: "Course — Grand Prix de Bahreïn",
-          detail: "18h00 heure locale (16h00 heure de Paris)"
+          detail: "18h00 heure locale (16h00 heure de Paris)",
+          broadcaster: "CANAL+"
         }
       ],
       UFC: [
@@ -1359,13 +1404,15 @@
           group: "UFC 335 : Oliveira vs. Lopes · Carte Principale",
           when: "Main Event",
           title: "Charles Oliveira vs. Diego Lopes",
-          detail: "Poids légers · Ceinture BMF"
+          detail: "Poids légers · Ceinture BMF",
+          broadcaster: "RMC Sport 1"
         },
         {
           group: "UFC 335 : Oliveira vs. Lopes · Carte Principale",
           when: "Co-Main Event",
           title: "Alex Pereira vs. Sergei Pavlovich",
-          detail: "Poids lourds"
+          detail: "Poids lourds",
+          broadcaster: "RMC Sport 1"
         }
       ]
     };
@@ -1786,6 +1833,58 @@
       }
     }
 
+    function extractBroadcaster(item) {
+      if (!item) return { label: "", isGuess: false };
+      const raw =
+        item.broadcaster ||
+        item.channel ||
+        item.tv ||
+        item.diffusion ||
+        (Array.isArray(item.channels) ? item.channels.join(" / ") : "") ||
+        (Array.isArray(item.broadcasters) ? item.broadcasters.join(" / ") : "");
+
+      if (typeof raw === "string" && raw.trim()) {
+        return { label: raw.trim(), isGuess: false };
+      }
+      return { label: "", isGuess: false };
+    }
+
+    function inferBroadcasterFromXmltv(matchTimeStr, home = "", away = "") {
+      if (!matchTimeStr || !/^\d{1,2}:\d{2}$/.test(matchTimeStr.trim())) return "";
+      const [hh, mm] = matchTimeStr.trim().split(":").map(Number);
+      const now = new Date();
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+      const sportChannels = channelsData.filter((c) => c.cat === "Sport");
+      const hNorm = normalizeChannelName(home);
+      const aNorm = normalizeChannelName(away);
+
+      const matched = [];
+      for (const ch of sportChannels) {
+        const slots = xmltvScheduleByChannel[ch.id] || [];
+        const slot = slots.find((s) => target >= s.start && target < s.end);
+        if (!slot) continue;
+        const titleNorm = normalizeChannelName(slot.title);
+        if ((hNorm && titleNorm.includes(hNorm)) || (aNorm && titleNorm.includes(aNorm))) {
+          matched.push(ch.name);
+        }
+      }
+      return matched.slice(0, 2).join(" / ");
+    }
+
+    function renderBroadcasterBadge(matchOrEvent) {
+      const direct = extractBroadcaster(matchOrEvent);
+      let label = direct.label;
+      let isGuess = false;
+
+      if (!label && matchOrEvent && ("home" in matchOrEvent || "away" in matchOrEvent)) {
+        label = inferBroadcasterFromXmltv(matchOrEvent.time, matchOrEvent.home, matchOrEvent.away);
+        isGuess = Boolean(label);
+      }
+
+      if (!label) return "";
+      return `<span class="tv-badge ${isGuess ? "is-guess" : ""}" title="${isGuess ? "Détecté via XMLTV" : "Chaîne de diffusion"}">📺 ${label}</span>`;
+    }
+
     async function syncFootballFeed(force = false) {
       if (footballLoading && !force) return;
       footballLoading = true;
@@ -1836,15 +1935,26 @@
       const matchesHtml = matches.length
         ? matches.map((m) => {
             const isLive = m.status === "LIVE";
-            const metaText = isLive
-              ? `<span class="fb-live">● ${m.minute || "DIRECT"}</span>`
-              : (m.status === "FINISHED" ? `FIN · ${m.time || ""}` : (m.time || "À venir"));
+            const statusText = isLive
+              ? `<span class="fb-live">● ${m.minute || "En cours"}</span>`
+              : (m.status === "FINISHED" ? "Terminé" : "À venir");
+            const timeText = m.time || "";
+            const tvBadge = renderBroadcasterBadge(m);
 
             return `
               <div class="fb-match-card">
-                <div class="fb-meta">${metaText}</div>
-                <div class="fb-teams">${m.home || "Équipe 1"} — ${m.away || "Équipe 2"}</div>
-                <div class="fb-score">${m.score || "vs"}</div>
+                <div class="fb-top-row">
+                  <span>${statusText}</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    ${tvBadge}
+                    <span>${timeText}</span>
+                  </div>
+                </div>
+                <div class="fb-fixture-row">
+                  <div class="fb-team-home" title="${m.home || "Équipe 1"}">${m.home || "Équipe 1"}</div>
+                  <div class="fb-score">${m.score || "vs"}</div>
+                  <div class="fb-team-away" title="${m.away || "Équipe 2"}">${m.away || "Équipe 2"}</div>
+                </div>
               </div>
             `;
           }).join("")
@@ -1906,6 +2016,7 @@
             html += `<div class="event-group-label">${ev.group}</div>`;
             lastGroup = ev.group;
           }
+          const tvBadge = renderBroadcasterBadge(ev);
           html += `
             <div class="event-card">
               <div>
@@ -1913,6 +2024,7 @@
                 <div class="event-name">${ev.title}</div>
                 ${ev.detail ? `<div class="event-detail">${ev.detail}</div>` : ""}
               </div>
+              ${tvBadge}
             </div>
           `;
         }
