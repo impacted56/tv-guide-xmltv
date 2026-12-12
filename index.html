@@ -558,9 +558,11 @@
     }
 
     .ch-logo {
-      width: 40px;
-      height: 40px;
+      position: relative;
+      width: 44px;
+      height: 44px;
       border-radius: 11px;
+      overflow: hidden;
       display: grid;
       place-items: center;
       font-family: "Plus Jakarta Sans", sans-serif;
@@ -570,6 +572,25 @@
       color: #ffffff;
       flex-shrink: 0;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .ch-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: rgba(15, 23, 42, 0.82);
+      padding: 4px;
+      display: block;
+    }
+
+    .ch-logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2px;
     }
 
     .ch-meta {
@@ -1190,6 +1211,21 @@
       dayOffset: 0
     };
 
+    function renderChannelLogoHtml(ch, extraClass = "") {
+      return `
+        <div class="ch-logo ${extraClass}" style="background:${ch.gradient};">
+          <img
+            src="./logos/${ch.id}.png"
+            alt="${ch.name}"
+            class="ch-logo-img"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <span class="ch-logo-fallback">${ch.short}</span>
+        </div>
+      `;
+    }
+
     function normalizeChannelName(str = "") {
       return str
         .toLowerCase()
@@ -1733,7 +1769,7 @@
           >${isFav ? "★" : "☆"}</button>
 
           <div class="channel-identity">
-            <div class="ch-logo" style="background:${ch.gradient};">${ch.short}</div>
+            ${renderChannelLogoHtml(ch)}
             <div class="ch-meta">
               <div class="ch-name">${ch.name}</div>
               <div class="ch-cat-label">${ch.cat}</div>
@@ -1817,8 +1853,15 @@
       if (!ch) return;
 
       const logoEl = document.getElementById("dayLogo");
-      logoEl.textContent = ch.short;
-      logoEl.style.background = ch.gradient;
+      logoEl.outerHTML = `<div class="ch-logo" id="dayLogo" style="background:${ch.gradient};">
+        <img
+          src="./logos/${ch.id}.png"
+          alt="${ch.name}"
+          class="ch-logo-img"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        />
+        <span class="ch-logo-fallback">${ch.short}</span>
+      </div>`;
 
       const dayLabel = formatFullDayLabel(state.dayOffset, now);
       document.getElementById("dayTitle").textContent = `${ch.name} — ${dayLabel}`;
