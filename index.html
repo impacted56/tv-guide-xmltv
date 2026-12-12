@@ -214,14 +214,15 @@
       border-top: 1px solid var(--border);
     }
 
+    /* Hubs sportifs : Football en 1er, UFC en 2e, F1 en 3e */
     .hubs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
       margin-bottom: 20px;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 720px) {
       .hubs {
         grid-template-columns: 1fr;
       }
@@ -229,8 +230,8 @@
 
     .hub-card {
       position: relative;
-      height: 112px;
-      border-radius: 18px;
+      height: 102px;
+      border-radius: 16px;
       overflow: hidden;
       cursor: pointer;
       border: 1px solid var(--border-strong);
@@ -249,12 +250,16 @@
       transition: transform 0.4s ease;
     }
 
-    .hub-card.f1 .hub-bg {
-      background-image: linear-gradient(135deg, rgba(220, 38, 38, 0.45), rgba(15, 23, 42, 0.78)), url("./f1_background.png");
+    .hub-card.football .hub-bg {
+      background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.52), rgba(15, 23, 42, 0.82));
     }
 
     .hub-card.ufc .hub-bg {
       background-image: linear-gradient(135deg, rgba(217, 119, 6, 0.45), rgba(15, 23, 42, 0.78)), url("./ufc_background.png");
+    }
+
+    .hub-card.f1 .hub-bg {
+      background-image: linear-gradient(135deg, rgba(220, 38, 38, 0.45), rgba(15, 23, 42, 0.78)), url("./f1_background.png");
     }
 
     .hub-card:hover .hub-bg {
@@ -275,20 +280,20 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 14px;
       background: linear-gradient(to top, rgba(6, 8, 13, 0.94) 18%, rgba(6, 8, 13, 0.18));
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 10px;
+      gap: 8px;
     }
 
     .hub-kicker {
       display: block;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: #bfdbfe;
       margin-bottom: 3px;
       white-space: nowrap;
@@ -298,7 +303,7 @@
       font-family: "Plus Jakarta Sans", sans-serif;
       color: #ffffff;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.12rem;
       letter-spacing: -0.02em;
       line-height: 1.1;
       white-space: nowrap;
@@ -306,12 +311,12 @@
 
     .hub-pill {
       color: #ffffff;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       flex-shrink: 0;
     }
@@ -405,6 +410,97 @@
       font-size: 0.78rem;
       color: var(--text-secondary);
       margin-top: 2px;
+    }
+
+    /* Bloc Football dédié */
+    .football-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .football-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fb-tab {
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .fb-tab:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .fb-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .fb-match-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+    }
+
+    .fb-match-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .fb-meta {
+      min-width: 78px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .fb-live {
+      color: #ef4444;
+    }
+
+    .fb-teams {
+      flex: 1;
+      min-width: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .fb-score {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      min-width: 58px;
+      text-align: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
 
     .toolbar {
@@ -957,15 +1053,16 @@
       </div>
     </div>
 
+    <!-- Ordre demandé : 1. Football, 2. UFC, 3. Formule 1 -->
     <section class="hubs">
-      <div class="hub-card f1" id="hub-f1" onclick="toggleHubEvents('F1')">
+      <div class="hub-card football" id="hub-football" onclick="toggleHubEvents('FOOTBALL')">
         <div class="hub-bg"></div>
         <div class="hub-overlay">
           <div>
-            <span class="hub-kicker">Essais · Qualifs · Course</span>
-            <div class="hub-name">Formule 1</div>
+            <span class="hub-kicker">Scores en direct · 6 ligues</span>
+            <div class="hub-name">Football</div>
           </div>
-          <span class="hub-pill" id="pill-f1">Séances</span>
+          <span class="hub-pill" id="pill-football">Direct</span>
         </div>
       </div>
 
@@ -977,6 +1074,17 @@
             <div class="hub-name">UFC</div>
           </div>
           <span class="hub-pill" id="pill-ufc">Combats</span>
+        </div>
+      </div>
+
+      <div class="hub-card f1" id="hub-f1" onclick="toggleHubEvents('F1')">
+        <div class="hub-bg"></div>
+        <div class="hub-overlay">
+          <div>
+            <span class="hub-kicker">Essais · Qualifs · Course</span>
+            <div class="hub-name">Formule 1</div>
+          </div>
+          <span class="hub-pill" id="pill-f1">Séances</span>
         </div>
       </div>
     </section>
@@ -1031,11 +1139,21 @@
   <script>
     const LOCAL_GZ_URL = "./filtered_tv_guide.xml.gz";
     const REMOTE_XML_URL = "https://xmltvfr.fr/xmltv/xmltv_fr.xml";
+    const FOOTBALL_ENDPOINT = "https://mute-wood-8c03.impacted56.workers.dev/football";
+    const FOOTBALL_LEAGUES = [
+      "Ligue des Champions",
+      "Premier League",
+      "Ligue 1",
+      "La Liga",
+      "Serie A",
+      "Bundesliga"
+    ];
     const CATEGORIES = ["Généralistes", "Sport", "Cinéma", "Jeunesse"];
     const STORAGE_FAVS_KEY = "tv_fav_channels_v2";
     const STORAGE_THEME_KEY = "tv_theme_v1";
     const STORAGE_XMLTV_CACHE_KEY = "tv_xmltv_fr_cache_v2";
     const XMLTV_REFRESH_MS = 6 * 60 * 60 * 1000;
+    const FOOTBALL_REFRESH_MS = 45 * 1000;
 
     const LIGUE1_PLUS_CHANNELS = Array.from({ length: 10 }, (_, idx) => {
       const n = idx + 1;
@@ -1238,11 +1356,14 @@
     const channelsData = [...DEFAULT_CHANNELS];
     let xmltvScheduleByChannel = {};
     let favorites = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY) || "[]");
+    let footballPayload = null;
+    let footballLoading = false;
 
     const state = {
       category: "Généralistes",
       onlyFavs: false,
       activeEventHub: null,
+      footballLeague: FOOTBALL_LEAGUES[0],
       selectedChannelId: null,
       hidePast: false,
       dayOffset: 0
@@ -1643,12 +1764,85 @@
       }
     }
 
+    async function syncFootballFeed(force = false) {
+      if (footballLoading && !force) return;
+      footballLoading = true;
+      try {
+        const res = await fetch(`${FOOTBALL_ENDPOINT}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        footballPayload = await res.json();
+      } catch (e) {
+        // Garde les données existantes ou affiche l'état d'erreur au rendu
+      } finally {
+        footballLoading = false;
+        if (state.activeEventHub === "FOOTBALL") {
+          renderEventsPanel();
+        }
+      }
+    }
+
+    function selectFootballLeague(league) {
+      state.footballLeague = league;
+      renderEventsPanel();
+    }
+
+    function renderFootballContent(listEl, subtitleEl) {
+      const updatedTxt = footballPayload?.updatedAt
+        ? `Maj ${new Date(footballPayload.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })} · Actualisation auto 45s`
+        : "Scores & horaires · Actualisation auto 45s";
+      subtitleEl.textContent = updatedTxt;
+
+      const tabsHtml = FOOTBALL_LEAGUES.map(
+        (league) => `
+          <button
+            type="button"
+            class="fb-tab ${state.footballLeague === league ? "active" : ""}"
+            onclick="selectFootballLeague('${league.replace(/'/g, "\\'")}')"
+          >${league}</button>
+        `
+      ).join("");
+
+      if (!footballPayload) {
+        listEl.innerHTML = `
+          <div class="football-tabs">${tabsHtml}</div>
+          <div class="empty-state">Chargement des scores de football...</div>
+        `;
+        return;
+      }
+
+      const matches = footballPayload?.competitions?.[state.footballLeague] || [];
+      const matchesHtml = matches.length
+        ? matches.map((m) => {
+            const isLive = m.status === "LIVE";
+            const metaText = isLive
+              ? `<span class="fb-live">● ${m.minute || "DIRECT"}</span>`
+              : (m.status === "FINISHED" ? `FIN · ${m.time || ""}` : (m.time || "À venir"));
+
+            return `
+              <div class="fb-match-card">
+                <div class="fb-meta">${metaText}</div>
+                <div class="fb-teams">${m.home || "Équipe 1"} — ${m.away || "Équipe 2"}</div>
+                <div class="fb-score">${m.score || "vs"}</div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="empty-state">Aucun match prévu ou récent pour ${state.footballLeague}.</div>`;
+
+      listEl.innerHTML = `
+        <div class="football-tabs">${tabsHtml}</div>
+        <div>${matchesHtml}</div>
+      `;
+    }
+
     function toggleHubEvents(hub) {
       if (state.activeEventHub === hub) {
         closeEventsPanel();
         return;
       }
       state.activeEventHub = hub;
+      if (hub === "FOOTBALL") {
+        syncFootballFeed(false);
+      }
       renderEventsPanel();
     }
 
@@ -1667,6 +1861,13 @@
 
       if (!state.activeEventHub) {
         panel.classList.remove("open");
+        return;
+      }
+
+      if (state.activeEventHub === "FOOTBALL") {
+        titleEl.textContent = "Football — Scores en direct & calendrier";
+        renderFootballContent(listEl, subtitleEl);
+        panel.classList.add("open");
         return;
       }
 
@@ -1709,7 +1910,7 @@
         if (Array.isArray(data.UFC) && data.UFC.length) {
           UPCOMING_EVENTS.UFC = data.UFC;
         }
-        if (state.activeEventHub) {
+        if (state.activeEventHub && state.activeEventHub !== "FOOTBALL") {
           renderEventsPanel();
         }
       } catch (e) {}
@@ -1746,15 +1947,20 @@
     }
 
     function renderHubs() {
-      const f1Card = document.getElementById("hub-f1");
+      const fbCard = document.getElementById("hub-football");
       const ufcCard = document.getElementById("hub-ufc");
-      const f1Pill = document.getElementById("pill-f1");
+      const f1Card = document.getElementById("hub-f1");
+      const fbPill = document.getElementById("pill-football");
       const ufcPill = document.getElementById("pill-ufc");
+      const f1Pill = document.getElementById("pill-f1");
 
-      f1Card.classList.toggle("active", state.activeEventHub === "F1");
+      fbCard.classList.toggle("active", state.activeEventHub === "FOOTBALL");
       ufcCard.classList.toggle("active", state.activeEventHub === "UFC");
-      f1Pill.textContent = state.activeEventHub === "F1" ? "Ouvert" : "Séances";
+      f1Card.classList.toggle("active", state.activeEventHub === "F1");
+
+      fbPill.textContent = state.activeEventHub === "FOOTBALL" ? "Ouvert" : "Direct";
       ufcPill.textContent = state.activeEventHub === "UFC" ? "Ouvert" : "Combats";
+      f1Pill.textContent = state.activeEventHub === "F1" ? "Ouvert" : "Séances";
     }
 
     function render() {
@@ -1962,7 +2168,9 @@
     render();
     syncXmltvFeed(false);
     syncSportsEvents();
+    syncFootballFeed(false);
     setInterval(render, 30000);
+    setInterval(() => syncFootballFeed(false), FOOTBALL_REFRESH_MS);
     setInterval(() => syncXmltvFeed(true), XMLTV_REFRESH_MS);
     setInterval(syncSportsEvents, XMLTV_REFRESH_MS);
 
