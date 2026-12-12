@@ -1064,6 +1064,18 @@
       };
     });
 
+    const BEIN_MAX_CHANNELS = Array.from({ length: 7 }, (_, idx) => {
+      const n = idx + 4;
+      return {
+        id: `beinsportsmax${n}`,
+        name: `beIN Sports MAX ${n}`,
+        aliases: [`bein sports max ${n}`, `beinsports max ${n}`, `bein max ${n}`],
+        cat: "Sport",
+        short: `MAX${n}`,
+        gradient: "linear-gradient(135deg, #4338ca, #1e1b4b)"
+      };
+    });
+
     const DEFAULT_CHANNELS = [
       { id: "tf1", name: "TF1", aliases: ["tf1", "tf1 hd"], cat: "Généralistes", short: "TF1", gradient: "linear-gradient(135deg, #2563eb, #1d4ed8)" },
       { id: "france2", name: "France 2", aliases: ["france 2", "france2", "f2"], cat: "Généralistes", short: "F2", gradient: "linear-gradient(135deg, #ef4444, #b91c1c)" },
@@ -1092,7 +1104,6 @@
       { id: "comedieplus", name: "Comédie+", aliases: ["comedie+", "comédie+"], cat: "Généralistes", short: "COM+", gradient: "linear-gradient(135deg, #facc15, #a16207)" },
       { id: "comedycentral", name: "Comedy Central", aliases: ["comedy central"], cat: "Généralistes", short: "CC", gradient: "linear-gradient(135deg, #f97316, #9a3412)" },
       { id: "ab1", name: "AB1", aliases: ["ab1"], cat: "Généralistes", short: "AB1", gradient: "linear-gradient(135deg, #0ea5e9, #1e3a8a)" },
-      { id: "rtl9", name: "RTL9", aliases: ["rtl9", "rtl 9"], cat: "Généralistes", short: "RTL9", gradient: "linear-gradient(135deg, #2563eb, #0f172a)" },
       { id: "teva", name: "Téva", aliases: ["teva", "téva"], cat: "Généralistes", short: "TEVA", gradient: "linear-gradient(135deg, #ec4899, #831843)" },
       { id: "tvbreizh", name: "TV Breizh", aliases: ["tv breizh"], cat: "Généralistes", short: "BRZ", gradient: "linear-gradient(135deg, #0284c7, #1e3a8a)" },
       { id: "tv5monde", name: "TV5 Monde", aliases: ["tv5 monde", "tv5monde"], cat: "Généralistes", short: "TV5", gradient: "linear-gradient(135deg, #38bdf8, #0369a1)" },
@@ -1106,8 +1117,15 @@
       { id: "crimedistrict", name: "Crime District", aliases: ["crime district"], cat: "Généralistes", short: "CRIME", gradient: "linear-gradient(135deg, #991b1b, #18181b)" },
       { id: "discoverychannel", name: "Discovery Channel", aliases: ["discovery channel", "discovery"], cat: "Généralistes", short: "DISC", gradient: "linear-gradient(135deg, #2563eb, #0f172a)" },
       { id: "histoiretv", name: "Histoire TV", aliases: ["histoire tv", "histoire"], cat: "Généralistes", short: "HIST", gradient: "linear-gradient(135deg, #b45309, #451a03)" },
-      { id: "id", name: "ID", aliases: ["id", "investigation discovery"], cat: "Généralistes", short: "ID", gradient: "linear-gradient(135deg, #7c3aed, #312e81)" },
       { id: "kto", name: "KTO", aliases: ["kto"], cat: "Généralistes", short: "KTO", gradient: "linear-gradient(135deg, #4f46e5, #1e1b4b)" },
+      { id: "planeteplus", name: "Planète+", aliases: ["planete+", "planète+", "planete plus"], cat: "Généralistes", short: "PL+", gradient: "linear-gradient(135deg, #0284c7, #1e3a8a)" },
+      { id: "planetepluscrime", name: "Planète+ Crime", aliases: ["planete+ crime", "planète+ crime", "planete crime"], cat: "Généralistes", short: "PL+C", gradient: "linear-gradient(135deg, #991b1b, #18181b)" },
+      { id: "planeteplusaventure", name: "Planète+ Aventure", aliases: ["planete+ aventure", "planète+ aventure", "planete aventure"], cat: "Généralistes", short: "PL+A", gradient: "linear-gradient(135deg, #0d9488, #115e59)" },
+      { id: "nationalgeographic", name: "National Geographic", aliases: ["national geographic", "nat geo"], cat: "Généralistes", short: "NATGEO", gradient: "linear-gradient(135deg, #eab308, #854d0e)" },
+      { id: "natgeowild", name: "National Geographic Wild", aliases: ["national geographic wild", "nat geo wild"], cat: "Généralistes", short: "WILD", gradient: "linear-gradient(135deg, #ca8a04, #365314)" },
+      { id: "ushuaiatv", name: "Ushuaïa TV", aliases: ["ushuaiatv", "ushuaia tv", "ushuaïa tv"], cat: "Généralistes", short: "USH", gradient: "linear-gradient(135deg, #0ea5e9, #15803d)" },
+      { id: "toutelhistoire", name: "Toute l'Histoire", aliases: ["toute l'histoire", "toute l histoire"], cat: "Généralistes", short: "TLH", gradient: "linear-gradient(135deg, #b45309, #451a03)" },
+      { id: "museumtv", name: "Museum TV", aliases: ["museum tv", "museum"], cat: "Généralistes", short: "MUS", gradient: "linear-gradient(135deg, #334155, #0f172a)" },
 
       { id: "canalplus", name: "Canal+", aliases: ["canal+", "canal plus"], cat: "Cinéma", short: "C+", gradient: "linear-gradient(135deg, #334155, #0f172a)" },
       { id: "canalboxoffice", name: "Canal+ Box Office", aliases: ["canal+ box office", "canal box office"], cat: "Cinéma", short: "C+BO", gradient: "linear-gradient(135deg, #4338ca, #1e1b4b)" },
@@ -1125,6 +1143,12 @@
       { id: "serieclub", name: "Série Club", aliases: ["serie club", "série club"], cat: "Cinéma", short: "SC", gradient: "linear-gradient(135deg, #7c3aed, #3b0764)" },
       { id: "13erue", name: "13e Rue", aliases: ["13e rue", "13eme rue"], cat: "Cinéma", short: "13E", gradient: "linear-gradient(135deg, #475569, #090b10)" },
       { id: "action", name: "Action", aliases: ["action"], cat: "Cinéma", short: "ACT", gradient: "linear-gradient(135deg, #ea580c, #7c2d12)" },
+      { id: "warnertv", name: "Warner TV", aliases: ["warner tv", "warnertv"], cat: "Cinéma", short: "WTV", gradient: "linear-gradient(135deg, #2563eb, #1e3a8a)" },
+      { id: "tcmcinema", name: "TCM Cinéma", aliases: ["tcm cinema", "tcm cinéma", "tcm"], cat: "Cinéma", short: "TCM", gradient: "linear-gradient(135deg, #b45309, #451a03)" },
+      { id: "paramountchannel", name: "Paramount Channel", aliases: ["paramount channel", "paramount"], cat: "Cinéma", short: "PARA", gradient: "linear-gradient(135deg, #0284c7, #0c4a6e)" },
+      { id: "syfy", name: "Syfy", aliases: ["syfy", "sci fi"], cat: "Cinéma", short: "SYFY", gradient: "linear-gradient(135deg, #0891b2, #164e63)" },
+      { id: "mtv", name: "MTV", aliases: ["mtv"], cat: "Cinéma", short: "MTV", gradient: "linear-gradient(135deg, #facc15, #18181b)" },
+      { id: "bet", name: "BET", aliases: ["bet"], cat: "Cinéma", short: "BET", gradient: "linear-gradient(135deg, #475569, #090b10)" },
 
       { id: "lequipe", name: "La chaîne L'Équipe", aliases: ["la chaine l'equipe", "l'equipe", "l'équipe", "la chaine l equipe"], cat: "Sport", short: "21", gradient: "linear-gradient(135deg, #0284c7, #0c4a6e)" },
       ...LIGUE1_PLUS_CHANNELS,
@@ -1136,6 +1160,11 @@
       { id: "beinsports1", name: "beIN Sports 1", aliases: ["bein sports 1", "beinsports 1", "bein 1"], cat: "Sport", short: "bIN1", gradient: "linear-gradient(135deg, #6366f1, #312e81)" },
       { id: "beinsports2", name: "beIN Sports 2", aliases: ["bein sports 2", "beinsports 2", "bein 2"], cat: "Sport", short: "bIN2", gradient: "linear-gradient(135deg, #4f46e5, #1e1b4b)" },
       { id: "beinsports3", name: "beIN Sports 3", aliases: ["bein sports 3", "beinsports 3", "bein 3"], cat: "Sport", short: "bIN3", gradient: "linear-gradient(135deg, #4338ca, #1e1b4b)" },
+      ...BEIN_MAX_CHANNELS,
+      { id: "dazn1", name: "DAZN 1", aliases: ["dazn 1", "dazn1"], cat: "Sport", short: "DZ1", gradient: "linear-gradient(135deg, #facc15, #18181b)" },
+      { id: "dazn2", name: "DAZN 2", aliases: ["dazn 2", "dazn2"], cat: "Sport", short: "DZ2", gradient: "linear-gradient(135deg, #eab308, #18181b)" },
+      { id: "nbatv", name: "NBA TV", aliases: ["nba tv", "nbatv"], cat: "Sport", short: "NBA", gradient: "linear-gradient(135deg, #2563eb, #dc2626)" },
+      { id: "motogp", name: "MotoGP", aliases: ["motogp", "moto gp"], cat: "Sport", short: "MGP", gradient: "linear-gradient(135deg, #dc2626, #18181b)" },
       { id: "rmcsport1", name: "RMC Sport 1", aliases: ["rmc sport 1", "rmcsport 1"], cat: "Sport", short: "RMC1", gradient: "linear-gradient(135deg, #dc2626, #7f1d1d)" },
       { id: "rmcsportlive2", name: "RMC Sport Live 2", aliases: ["rmc sport live 2", "rmc sport 2"], cat: "Sport", short: "RMC2", gradient: "linear-gradient(135deg, #b91c1c, #450a0a)" },
       { id: "rmcsportlive3", name: "RMC Sport Live 3", aliases: ["rmc sport live 3", "rmc sport 3"], cat: "Sport", short: "RMC3", gradient: "linear-gradient(135deg, #b91c1c, #450a0a)" },
@@ -1154,7 +1183,13 @@
       { id: "cartoonnetwork", name: "Cartoon Network", aliases: ["cartoon network"], cat: "Jeunesse", short: "CN", gradient: "linear-gradient(135deg, #111827, #374151)" },
       { id: "cartoonito", name: "Cartoonito", aliases: ["cartoonito"], cat: "Jeunesse", short: "CITO", gradient: "linear-gradient(135deg, #22c55e, #15803d)" },
       { id: "disneychannel", name: "Disney Channel", aliases: ["disney channel", "disney"], cat: "Jeunesse", short: "DISN", gradient: "linear-gradient(135deg, #3b82f6, #1d4ed8)" },
-      { id: "dreamworkstv", name: "DreamWorks TV", aliases: ["dreamworks tv", "dreamworks"], cat: "Jeunesse", short: "DWTV", gradient: "linear-gradient(135deg, #0ea5e9, #1e3a8a)" }
+      { id: "dreamworkstv", name: "DreamWorks TV", aliases: ["dreamworks tv", "dreamworks"], cat: "Jeunesse", short: "DWTV", gradient: "linear-gradient(135deg, #0ea5e9, #1e3a8a)" },
+      { id: "nickelodeon", name: "Nickelodeon", aliases: ["nickelodeon"], cat: "Jeunesse", short: "NICK", gradient: "linear-gradient(135deg, #f97316, #c2410c)" },
+      { id: "nickelodeonjunior", name: "Nickelodeon Junior", aliases: ["nickelodeon junior", "nick jr"], cat: "Jeunesse", short: "NKJR", gradient: "linear-gradient(135deg, #0ea5e9, #0369a1)" },
+      { id: "nickelodeonteen", name: "Nickelodeon Teen", aliases: ["nickelodeon teen", "nick teen"], cat: "Jeunesse", short: "NKTN", gradient: "linear-gradient(135deg, #8b5cf6, #5b21b6)" },
+      { id: "tiji", name: "TiJi", aliases: ["tiji"], cat: "Jeunesse", short: "TIJI", gradient: "linear-gradient(135deg, #ec4899, #be185d)" },
+      { id: "piwiplus", name: "Piwi+", aliases: ["piwi+", "piwi plus"], cat: "Jeunesse", short: "PIWI+", gradient: "linear-gradient(135deg, #22c55e, #0d9488)" },
+      { id: "mangas", name: "Mangas", aliases: ["mangas"], cat: "Jeunesse", short: "MANG", gradient: "linear-gradient(135deg, #ef4444, #991b1b)" }
     ];
 
     const UPCOMING_EVENTS = {
