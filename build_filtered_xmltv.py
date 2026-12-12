@@ -190,9 +190,15 @@ def main() -> None:
             root.remove(prog_elem)
             continue
 
-        title_text = ((prog_elem.find("title") or {}).text or "").strip() if prog_elem.find("title") is not None else "Programme"
-        cat_text = ((prog_elem.find("category") or {}).text or "").strip() if prog_elem.find("category") is not None else ""
-        desc_text = ((prog_elem.find("desc") or {}).text or "").strip() if prog_elem.find("desc") is not None else ""
+        title_elem = prog_elem.find("title")
+        cat_elem = prog_elem.find("category")
+        desc_elem = prog_elem.find("desc")
+
+        title_text = (title_elem.text or "").strip() if title_elem is not None else ""
+        if not title_text:
+            title_text = "Programme"
+        cat_text = (cat_elem.text or "").strip() if cat_elem is not None else ""
+        desc_text = (desc_elem.text or "").strip() if desc_elem is not None else ""
 
         programmes_out[ch_ref].append({
             "start": prog_elem.attrib.get("start", ""),
