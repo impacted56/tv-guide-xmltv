@@ -1039,17 +1039,23 @@
 
     .slot-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 14px;
       padding: 11px 13px;
       border-radius: 12px;
       border: 1px solid transparent;
-      transition: background-color 0.15s ease;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .slot-row:hover { background: var(--surface-hover); }
     .slot-row.is-now { background: var(--accent-soft); border-color: rgba(59, 130, 246, 0.38); }
     .slot-row.is-past { opacity: 0.5; }
+    .slot-row.is-expanded {
+      opacity: 1;
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
 
     .slot-time {
       width: 56px;
@@ -1058,6 +1064,7 @@
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
+      padding-top: 1px;
     }
 
     .slot-body { flex: 1; min-width: 0; }
@@ -1073,6 +1080,22 @@
     .slot-sub {
       font-size: 0.78rem;
       color: var(--text-secondary);
+    }
+
+    .slot-desc {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    .slot-row.is-expanded .slot-desc {
+      display: block;
+      animation: fadeIn 0.16s ease;
     }
 
     .empty-state {
@@ -1217,7 +1240,7 @@
           <div class="ch-logo" id="dayLogo">TV</div>
           <div>
             <h2 class="day-title" id="dayTitle">Programme de la journée</h2>
-            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="daySubtitle">Grille horaire complète</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary);" id="daySubtitle">Grille horaire complète · Toucher un programme pour le résumé</div>
           </div>
         </div>
         <div class="day-actions">
@@ -1247,7 +1270,8 @@
     const SPORT_HUB_ENDPOINTS = {
       CYCLISME: `${WORKER_BASE_URL}/cyclisme`,
       TENNIS: `${WORKER_BASE_URL}/tennis`,
-      UFC: `${WORKER_BASE_URL}/ufc`
+      UFC: `${WORKER_BASE_URL}/ufc`,
+      F1: `${WORKER_BASE_URL}/f1`
     };
     const FOOTBALL_LEAGUES = [
       "Bundesliga",
@@ -1542,7 +1566,8 @@
     const sportHubPayloads = {
       CYCLISME: null,
       TENNIS: null,
-      UFC: null
+      UFC: null,
+      F1: null
     };
     const sportHubLoading = new Set();
     const matchScorersCache = {};
@@ -2356,15 +2381,32 @@
       const fallbackBroadcaster = fallbackEvents[0]?.broadcaster || "";
 
       if (liveData && Array.isArray(liveData.events) && liveData.events.length > 0) {
+        const mapped = [];
+        for (const ev of liveData.events) {
+          if (Array.isArray(ev.fights) && ev.fights.length > 0) {
+            for (const f of ev.fights) {
+              mapped.push({
+                group: `${ev.title}${ev.when ? ` · ${ev.when}` : ""}`,
+                when: [f.weightClass, f.round, f.time].filter(Boolean).join(" · "),
+                title: f.outcome,
+                detail: f.method || "",
+                score: f.method || "",
+                broadcaster: ev.broadcaster || fallbackBroadcaster
+              });
+            }
+          } else {
+            mapped.push({
+              group: ev.league || liveData.sport || hubKey,
+              when: ev.when || formatMatchDayAndTime(ev),
+              title: ev.title || `${ev.home || ""} vs ${ev.away || ""}`.trim(),
+              detail: ev.detail || "",
+              score: ev.score && ev.score !== "vs" ? ev.score : "",
+              broadcaster: ev.broadcaster || fallbackBroadcaster
+            });
+          }
+        }
         return {
-          items: liveData.events.map((ev) => ({
-            group: ev.league || liveData.sport || hubKey,
-            when: ev.when || formatMatchDayAndTime(ev),
-            title: ev.title || `${ev.home || ""} vs ${ev.away || ""}`.trim(),
-            detail: ev.detail || "",
-            score: ev.score && ev.score !== "vs" ? ev.score : "",
-            broadcaster: ev.broadcaster || fallbackBroadcaster
-          })),
+          items: mapped,
           isLiveApi: true,
           updatedAt: liveData.updatedAt || ""
         };
@@ -2782,7 +2824,7 @@
 
       const dayLabel = formatFullDayLabel(state.dayOffset, now);
       document.getElementById("dayTitle").textContent = `${ch.name} — ${dayLabel}`;
-      document.getElementById("daySubtitle").textContent = `${ch.cat} · Grille horaire complète`;
+      document.getElementById("daySubtitle").textContent = `${ch.cat} · Toucher un programme pour le résumé`;
 
       const jumpBtn = document.getElementById("jumpNowBtn");
       if (jumpBtn) {
@@ -2806,6 +2848,9 @@
       slots.forEach((slot) => {
         const isNow = state.dayOffset === 0 && now >= slot.start && now < slot.end;
         const isPast = state.dayOffset === 0 && now >= slot.end;
+        const summaryText = slot.desc && slot.desc.trim()
+          ? slot.desc.trim()
+          : "Aucun résumé disponible dans le guide TV.";
 
         const row = document.createElement("div");
         row.className = `slot-row ${isNow ? "is-now" : ""} ${isPast ? "is-past" : ""}`;
@@ -2814,9 +2859,13 @@
           <div class="slot-body">
             <div class="slot-title">${slot.title}</div>
             <div class="slot-sub">${slot.cat || ch.cat} · ${formatTime(slot.start)} – ${formatTime(slot.end)}</div>
+            <div class="slot-desc">${summaryText}</div>
           </div>
           ${isNow ? `<span class="live-pill"><span class="live-dot"></span>En cours</span>` : ""}
         `;
+        row.onclick = () => {
+          row.classList.toggle("is-expanded");
+        };
         slotsEl.appendChild(row);
       });
 
