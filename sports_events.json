@@ -1,36 +1,42 @@
 {
-  "updatedAt": "2026-12-13T07:22:04.453741+00:00",
+  "updatedAt": "2026-12-13T12:30:53.191364+00:00",
   "F1": [],
   "UFC": [
     {
-      "group": "UFC 335 · T-Mobile Arena, \n    Las Vegas\nUnited States (Dim. 13 déc. · 06h00 FR)",
-      "when": "Main Event · Lightweight Bout",
-      "title": "Charles Oliveira vs. Diego Lopes",
-      "detail": "T-Mobile Arena, \n    Las Vegas\nUnited States · Dim. 13 déc. · 06h00 FR"
+      "group": "UFC Fight Night · American Airlines Center, \n    Dallas\nUnited States (Dim. 17 janv. · 05h00 FR)",
+      "when": "Main Event · Featherweight Bout",
+      "title": "Yair Rodriguez vs. Steve Garcia",
+      "detail": "American Airlines Center, \n    Dallas\nUnited States · Dim. 17 janv. · 05h00 FR"
     },
     {
-      "group": "UFC 335 · T-Mobile Arena, \n    Las Vegas\nUnited States (Dim. 13 déc. · 06h00 FR)",
-      "when": "Co-Main Event · Heavyweight Bout",
-      "title": "Alex Pereira vs. Sergei Pavlovich",
-      "detail": "T-Mobile Arena, \n    Las Vegas\nUnited States · Dim. 13 déc. · 06h00 FR"
+      "group": "UFC Fight Night · American Airlines Center, \n    Dallas\nUnited States (Dim. 17 janv. · 05h00 FR)",
+      "when": "Co-Main Event · Welterweight Bout",
+      "title": "Daniel Rodriguez vs. Roberto Soldić",
+      "detail": "American Airlines Center, \n    Dallas\nUnited States · Dim. 17 janv. · 05h00 FR"
     },
     {
-      "group": "UFC 335 · T-Mobile Arena, \n    Las Vegas\nUnited States (Dim. 13 déc. · 06h00 FR)",
-      "when": "Carte principale · Flyweight Bout",
-      "title": "Brandon Moreno vs. Charles Johnson",
-      "detail": "T-Mobile Arena, \n    Las Vegas\nUnited States · Dim. 13 déc. · 06h00 FR"
+      "group": "UFC Fight Night · American Airlines Center, \n    Dallas\nUnited States (Dim. 17 janv. · 05h00 FR)",
+      "when": "Carte principale · Welterweight Bout",
+      "title": "Geoff Neal vs. Chris Curtis",
+      "detail": "American Airlines Center, \n    Dallas\nUnited States · Dim. 17 janv. · 05h00 FR"
     },
     {
-      "group": "UFC 335 · T-Mobile Arena, \n    Las Vegas\nUnited States (Dim. 13 déc. · 06h00 FR)",
-      "when": "Carte principale · Catchweight Bout",
-      "title": "King Green vs. Jared Gordon",
-      "detail": "T-Mobile Arena, \n    Las Vegas\nUnited States · Dim. 13 déc. · 06h00 FR"
+      "group": "UFC Fight Night · American Airlines Center, \n    Dallas\nUnited States (Dim. 17 janv. · 05h00 FR)",
+      "when": "Carte principale · Welterweight Bout",
+      "title": "Chidi Njokuani vs. Ignacio Bahamondes",
+      "detail": "American Airlines Center, \n    Dallas\nUnited States · Dim. 17 janv. · 05h00 FR"
     },
     {
-      "group": "UFC 335 · T-Mobile Arena, \n    Las Vegas\nUnited States (Dim. 13 déc. · 06h00 FR)",
-      "when": "Carte principale · 13",
-      "title": "Damian Pinas vs. Chris Ewert Hub",
-      "detail": "T-Mobile Arena, \n    Las Vegas\nUnited States · Dim. 13 déc. · 06h00 FR"
+      "group": "UFC Fight Night · American Airlines Center, \n    Dallas\nUnited States (Dim. 17 janv. · 05h00 FR)",
+      "when": "Carte principale · Heavyweight Bout",
+      "title": "Ryan Spann vs. Louie Sutherland",
+      "detail": "American Airlines Center, \n    Dallas\nUnited States · Dim. 17 janv. · 05h00 FR"
+    },
+    {
+      "group": "UFC Fight Night · American Airlines Center, \n    Dallas\nUnited States (Dim. 17 janv. · 05h00 FR)",
+      "when": "Carte principale · Heavyweight Bout",
+      "title": "Kennedy Nzechukwu vs. Elisha Ellison",
+      "detail": "American Airlines Center, \n    Dallas\nUnited States · Dim. 17 janv. · 05h00 FR"
     }
   ]
 }
