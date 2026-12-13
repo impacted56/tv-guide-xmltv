@@ -2433,7 +2433,15 @@
             ev.fights.forEach((f, idx) => {
               const fightKey = `${ev.id || ev.title}_${idx}`;
               const rawOutcome = String(f.outcome || "").trim();
-              const hasResult = /\bdef\.?\b/i.test(rawOutcome) || Boolean(f.method || f.winner);
+              const parts = rawOutcome.split(/\s+def\.?\s+/i);
+              const extractedWinner = String(f.winner || (parts.length >= 2 ? parts[0] : "")).trim();
+              const rawMethod = String(f.method || f.finish || f.resultMethod || "").trim();
+              const roundTime = [f.round, f.time].filter(Boolean).join(" ");
+              const methodSummary = rawMethod ? (roundTime ? `${rawMethod} · ${roundTime}` : rawMethod) : roundTime;
+              const winnerBadge = extractedWinner
+                ? (rawMethod ? `${extractedWinner} (${rawMethod})` : `Victoire : ${extractedWinner}`)
+                : rawMethod;
+              const hasResult = Boolean(extractedWinner || rawMethod || /\bdef\.?\b/i.test(rawOutcome));
               const neutralTitle = rawOutcome.replace(/\s+def\.?\s+/i, " vs ");
               mapped.push({
                 fightKey,
@@ -2442,8 +2450,8 @@
                 when: [f.weightClass, f.round, f.time].filter(Boolean).join(" · "),
                 neutralTitle,
                 title: rawOutcome,
-                detail: [f.method, f.round, f.time].filter(Boolean).join(" · "),
-                score: f.method || "",
+                detail: methodSummary,
+                score: winnerBadge,
                 broadcaster: ev.broadcaster || fallbackBroadcaster
               });
             });
