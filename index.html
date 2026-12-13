@@ -2432,15 +2432,16 @@
           if (Array.isArray(ev.fights) && ev.fights.length > 0) {
             ev.fights.forEach((f, idx) => {
               const fightKey = `${ev.id || ev.title}_${idx}`;
-              const hasResult = /\bdef\.\b/i.test(f.outcome || "") || Boolean(f.method);
-              const neutralTitle = String(f.outcome || "").replace(/\s+def\.\s+/i, " vs ");
+              const rawOutcome = String(f.outcome || "").trim();
+              const hasResult = /\bdef\.?\b/i.test(rawOutcome) || Boolean(f.method || f.winner);
+              const neutralTitle = rawOutcome.replace(/\s+def\.?\s+/i, " vs ");
               mapped.push({
                 fightKey,
                 isUfcSpoiler: hasResult,
                 group: `${ev.title}${ev.when ? ` · ${ev.when}` : ""}${ev.location ? ` · ${ev.location}` : ""}`,
                 when: [f.weightClass, f.round, f.time].filter(Boolean).join(" · "),
                 neutralTitle,
-                title: f.outcome,
+                title: rawOutcome,
                 detail: [f.method, f.round, f.time].filter(Boolean).join(" · "),
                 score: f.method || "",
                 broadcaster: ev.broadcaster || fallbackBroadcaster
