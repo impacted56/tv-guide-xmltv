@@ -194,19 +194,16 @@
       cursor: pointer;
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
-      background-color: var(--surface);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 7px 6px;
+      background-color: #ffffff;
+      padding: 0;
       transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .hub-bg {
       position: absolute;
-      inset: 0;
-      background-size: cover;
+      inset: 4px;
+      background-size: contain;
+      background-repeat: no-repeat;
       background-position: center;
       pointer-events: none;
     }
@@ -239,48 +236,6 @@
     .hub-card.active {
       border-color: var(--accent);
       box-shadow: var(--shadow-glow);
-    }
-
-    .hub-content {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .hub-name {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.72rem;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
-    .hub-pill {
-      color: #ffffff;
-      font-size: 0.58rem;
-      font-weight: 700;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .hub-card.active .hub-pill {
-      background: #3b82f6;
-      border-color: #3b82f6;
     }
 
     .settings-icon-btn {
@@ -1261,44 +1216,24 @@
   <div class="app">
     <div class="sports-top-bar">
       <section class="hubs" aria-label="Sports">
-        <button type="button" class="hub-card football" id="hub-football" onclick="toggleHubEvents('FOOTBALL')">
+        <button type="button" class="hub-card football" id="hub-football" aria-label="Football" onclick="toggleHubEvents('FOOTBALL')">
           <div class="hub-bg"></div>
-          <div class="hub-content">
-            <span class="hub-name">Football</span>
-            <span class="hub-pill" id="pill-football">Direct</span>
-          </div>
         </button>
 
-        <button type="button" class="hub-card ufc" id="hub-ufc" onclick="toggleHubEvents('UFC')">
+        <button type="button" class="hub-card ufc" id="hub-ufc" aria-label="UFC" onclick="toggleHubEvents('UFC')">
           <div class="hub-bg"></div>
-          <div class="hub-content">
-            <span class="hub-name">UFC</span>
-            <span class="hub-pill" id="pill-ufc">Combats</span>
-          </div>
         </button>
 
-        <button type="button" class="hub-card f1" id="hub-f1" onclick="toggleHubEvents('F1')">
+        <button type="button" class="hub-card f1" id="hub-f1" aria-label="Formule 1" onclick="toggleHubEvents('F1')">
           <div class="hub-bg"></div>
-          <div class="hub-content">
-            <span class="hub-name">F1</span>
-            <span class="hub-pill" id="pill-f1">Séances</span>
-          </div>
         </button>
 
-        <button type="button" class="hub-card tennis" id="hub-tennis" onclick="toggleHubEvents('TENNIS')">
+        <button type="button" class="hub-card tennis" id="hub-tennis" aria-label="Tennis" onclick="toggleHubEvents('TENNIS')">
           <div class="hub-bg"></div>
-          <div class="hub-content">
-            <span class="hub-name">Tennis</span>
-            <span class="hub-pill" id="pill-tennis">Tournois</span>
-          </div>
         </button>
 
-        <button type="button" class="hub-card cyclisme" id="hub-cyclisme" onclick="toggleHubEvents('CYCLISME')">
+        <button type="button" class="hub-card cyclisme" id="hub-cyclisme" aria-label="Cyclisme" onclick="toggleHubEvents('CYCLISME')">
           <div class="hub-bg"></div>
-          <div class="hub-content">
-            <span class="hub-name">Cyclisme</span>
-            <span class="hub-pill" id="pill-cyclisme">Étapes</span>
-          </div>
         </button>
       </section>
 
@@ -2689,19 +2624,17 @@
 
     function renderHubs() {
       const hubs = [
-        { key: "FOOTBALL", id: "hub-football", pillId: "pill-football", idleText: "Direct" },
-        { key: "UFC", id: "hub-ufc", pillId: "pill-ufc", idleText: "Combats" },
-        { key: "F1", id: "hub-f1", pillId: "pill-f1", idleText: "Séances" },
-        { key: "TENNIS", id: "hub-tennis", pillId: "pill-tennis", idleText: "Tournois" },
-        { key: "CYCLISME", id: "hub-cyclisme", pillId: "pill-cyclisme", idleText: "Étapes" }
+        { key: "FOOTBALL", id: "hub-football" },
+        { key: "UFC", id: "hub-ufc" },
+        { key: "F1", id: "hub-f1" },
+        { key: "TENNIS", id: "hub-tennis" },
+        { key: "CYCLISME", id: "hub-cyclisme" }
       ];
 
       for (const h of hubs) {
         const card = document.getElementById(h.id);
-        const pill = document.getElementById(h.pillId);
         const isActive = state.activeEventHub === h.key;
         if (card) card.classList.toggle("active", isActive);
-        if (pill) pill.textContent = isActive ? "Ouvert" : h.idleText;
       }
     }
 
