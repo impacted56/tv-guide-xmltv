@@ -194,12 +194,12 @@
       cursor: pointer;
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
-      background-color: #111827;
+      background-color: var(--surface);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 7px 4px;
+      justify-content: center;
+      padding: 7px 6px;
       transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
@@ -208,37 +208,27 @@
       inset: 0;
       background-size: cover;
       background-position: center;
-      opacity: 0.26;
       pointer-events: none;
     }
 
-    .hub-card.football {
-      background: linear-gradient(180deg, rgba(29, 78, 216, 0.32), rgba(18, 22, 32, 0.96));
-    }
     .hub-card.football .hub-bg {
       background-image: url("./football_background.png");
     }
 
-    .hub-card.ufc {
-      background: linear-gradient(180deg, rgba(153, 27, 27, 0.32), rgba(18, 22, 32, 0.96));
-    }
     .hub-card.ufc .hub-bg {
       background-image: url("./ufc_background.png");
     }
 
-    .hub-card.f1 {
-      background: linear-gradient(180deg, rgba(185, 28, 28, 0.3), rgba(18, 22, 32, 0.96));
-    }
     .hub-card.f1 .hub-bg {
       background-image: url("./f1_background.png");
     }
 
-    .hub-card.tennis {
-      background: linear-gradient(180deg, rgba(21, 128, 61, 0.32), rgba(18, 22, 32, 0.96));
+    .hub-card.tennis .hub-bg {
+      background-image: url("./tennis_background.png");
     }
 
-    .hub-card.cyclisme {
-      background: linear-gradient(180deg, rgba(161, 98, 7, 0.32), rgba(18, 22, 32, 0.96));
+    .hub-card.cyclisme .hub-bg {
+      background-image: url("./cyclisme_background.png");
     }
 
     .hub-card:hover {
@@ -259,19 +249,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-    }
-
-    .hub-icon {
-      font-size: 0.95rem;
-      line-height: 1;
+      justify-content: center;
+      gap: 5px;
     }
 
     .hub-name {
       font-family: "Plus Jakarta Sans", sans-serif;
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       letter-spacing: -0.01em;
       line-height: 1.1;
       text-align: center;
@@ -285,9 +271,9 @@
       color: #ffffff;
       font-size: 0.58rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -767,8 +753,7 @@
     .toolbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
@@ -785,14 +770,6 @@
 
     .filter-bar::-webkit-scrollbar {
       display: none;
-    }
-
-    .section-meta {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .fav-btn {
@@ -1287,7 +1264,6 @@
         <button type="button" class="hub-card football" id="hub-football" onclick="toggleHubEvents('FOOTBALL')">
           <div class="hub-bg"></div>
           <div class="hub-content">
-            <span class="hub-icon">⚽</span>
             <span class="hub-name">Football</span>
             <span class="hub-pill" id="pill-football">Direct</span>
           </div>
@@ -1296,7 +1272,6 @@
         <button type="button" class="hub-card ufc" id="hub-ufc" onclick="toggleHubEvents('UFC')">
           <div class="hub-bg"></div>
           <div class="hub-content">
-            <span class="hub-icon">🥊</span>
             <span class="hub-name">UFC</span>
             <span class="hub-pill" id="pill-ufc">Combats</span>
           </div>
@@ -1305,7 +1280,6 @@
         <button type="button" class="hub-card f1" id="hub-f1" onclick="toggleHubEvents('F1')">
           <div class="hub-bg"></div>
           <div class="hub-content">
-            <span class="hub-icon">🏎️</span>
             <span class="hub-name">F1</span>
             <span class="hub-pill" id="pill-f1">Séances</span>
           </div>
@@ -1314,7 +1288,6 @@
         <button type="button" class="hub-card tennis" id="hub-tennis" onclick="toggleHubEvents('TENNIS')">
           <div class="hub-bg"></div>
           <div class="hub-content">
-            <span class="hub-icon">🎾</span>
             <span class="hub-name">Tennis</span>
             <span class="hub-pill" id="pill-tennis">Tournois</span>
           </div>
@@ -1323,7 +1296,6 @@
         <button type="button" class="hub-card cyclisme" id="hub-cyclisme" onclick="toggleHubEvents('CYCLISME')">
           <div class="hub-bg"></div>
           <div class="hub-content">
-            <span class="hub-icon">🚴</span>
             <span class="hub-name">Cyclisme</span>
             <span class="hub-pill" id="pill-cyclisme">Étapes</span>
           </div>
@@ -1368,7 +1340,6 @@
 
     <div class="toolbar">
       <nav class="filter-bar" id="categoriesBar"></nav>
-      <span class="section-meta" id="channelCountMeta"></span>
     </div>
 
     <main class="channel-list" id="channelList"></main>
@@ -1867,25 +1838,25 @@
       const matchId = match?.id ? String(match.id) : "";
       const directText = formatScorersList(match?.scorers ?? match?.goals);
       if (directText) {
-        return `<div class="fb-scorers-row">⚽ ${directText}</div>`;
+        return `<div class="fb-scorers-row">${directText}</div>`;
       }
 
       if (!matchId) {
-        return `<div class="fb-scorers-row">⚽ Aucun buteur disponible</div>`;
+        return `<div class="fb-scorers-row">Aucun buteur disponible</div>`;
       }
 
       if (matchScorersLoading.has(matchId)) {
-        return `<div class="fb-scorers-row">⚽ Chargement des buteurs...</div>`;
+        return `<div class="fb-scorers-row">Chargement des buteurs...</div>`;
       }
 
       if (Object.prototype.hasOwnProperty.call(matchScorersCache, matchId)) {
         const formatted = formatScorersList(matchScorersCache[matchId]);
         if (formatted) {
-          return `<div class="fb-scorers-row">⚽ ${formatted}</div>`;
+          return `<div class="fb-scorers-row">${formatted}</div>`;
         }
         return `
           <div class="fb-scorers-hint">
-            <span>⚽ Aucun buteur disponible pour ce match</span>
+            <span>Aucun buteur disponible pour ce match</span>
             <span>↻ Actualiser</span>
           </div>
         `;
@@ -1893,7 +1864,7 @@
 
       return `
         <div class="fb-scorers-hint">
-          <span>⚽ Buteurs</span>
+          <span>Buteurs</span>
           <span>Toucher pour afficher</span>
         </div>
       `;
@@ -1962,7 +1933,7 @@
       const statusClass = isLive ? "is-live" : (isFinished ? "is-finished" : "is-upcoming");
       const cardClass = isLive ? "status-live" : (isFinished ? "status-finished" : "status-upcoming");
       const statusLabel = isLive
-        ? `● ${m.minute || "En direct"}`
+        ? `${m.minute || "En direct"}`
         : (isFinished ? "Terminé" : "À venir");
 
       const dayAndTime = formatMatchDayAndTime(m);
@@ -2456,7 +2427,7 @@
       }
 
       if (!label) return "";
-      return `<span class="tv-badge ${isGuess ? "is-guess" : ""}" title="${isGuess ? "Diffuseur de la compétition" : "Chaîne de diffusion"}">📺 ${label}</span>`;
+      return `<span class="tv-badge ${isGuess ? "is-guess" : ""}" title="${isGuess ? "Diffuseur de la compétition" : "Chaîne de diffusion"}">${label}</span>`;
     }
 
     async function syncFootballFeed(force = false) {
@@ -2538,7 +2509,7 @@
 
         if (liveMatches.length) {
           matchesBodyHtml += `
-            <div class="fb-section-heading is-live">● En direct (${liveMatches.length})</div>
+            <div class="fb-section-heading is-live">En direct (${liveMatches.length})</div>
             ${liveMatches.map((m) => renderMatchCardHtml(m, league)).join("")}
           `;
         }
@@ -2741,7 +2712,6 @@
 
       const now = new Date();
       const listEl = document.getElementById("channelList");
-      const countEl = document.getElementById("channelCountMeta");
       listEl.innerHTML = "";
 
       const filtered = channelsData.filter((ch) => {
@@ -2749,10 +2719,6 @@
         if (!state.onlyFavs && ch.cat !== state.category) return false;
         return true;
       });
-
-      if (countEl) {
-        countEl.textContent = `${filtered.length} chaîne${filtered.length > 1 ? "s" : ""}`;
-      }
 
       if (!filtered.length) {
         listEl.innerHTML = `<div class="empty-state">${
