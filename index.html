@@ -173,7 +173,6 @@
     .sports-top-bar {
       display: flex;
       align-items: stretch;
-      gap: 7px;
       margin-bottom: 14px;
     }
 
@@ -181,14 +180,14 @@
       flex: 1;
       min-width: 0;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
     }
 
     .hub-card {
       position: relative;
-      height: 82px;
-      border-radius: 12px;
+      height: 66px;
+      border-radius: 11px;
       overflow: hidden;
       cursor: pointer;
       border: 1px solid var(--border-strong);
@@ -213,6 +212,7 @@
     .hub-card.f1 .hub-bg { background-image: url("./f1_background.png"); }
     .hub-card.tennis .hub-bg { background-image: url("./tennis_background.png"); }
     .hub-card.cyclisme .hub-bg { background-image: url("./cyclisme_background.png"); }
+    .hub-card.basket .hub-bg { background-image: url("./basket_background.png"); }
 
     .hub-card:hover {
       border-color: var(--accent);
@@ -230,17 +230,18 @@
 
     .settings-icon-btn {
       width: 38px;
-      min-width: 38px;
-      height: 82px;
+      height: 38px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text-primary);
       box-shadow: var(--shadow-card);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
+      margin-left: auto;
       transition: all 0.18s ease;
     }
 
@@ -701,7 +702,7 @@
 
     .filter-bar {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
       align-items: center;
@@ -740,9 +741,9 @@
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
       border-radius: 12px;
-      padding: 8px 15px;
+      padding: 8px 12px;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -1215,11 +1216,11 @@
         <button type="button" class="hub-card cyclisme" id="hub-cyclisme" aria-label="Cyclisme" onclick="toggleHubEvents('CYCLISME')">
           <div class="hub-bg"></div>
         </button>
-      </section>
 
-      <button class="settings-icon-btn" type="button" title="Paramètres" aria-label="Paramètres" onclick="toggleSettings()">
-        <span>⚙️</span>
-      </button>
+        <button type="button" class="hub-card basket" id="hub-basket" aria-label="Basket" onclick="toggleHubEvents('BASKET')">
+          <div class="hub-bg"></div>
+        </button>
+      </section>
     </div>
 
     <div class="settings-panel" id="settingsPanel">
@@ -1298,7 +1299,8 @@
       CYCLISME: `${WORKER_BASE_URL}/cyclisme`,
       TENNIS: `${WORKER_BASE_URL}/tennis`,
       UFC: `${WORKER_BASE_URL}/ufc`,
-      F1: `${WORKER_BASE_URL}/f1`
+      F1: `${WORKER_BASE_URL}/f1`,
+      BASKET: `${WORKER_BASE_URL}/basket`
     };
     const FOOTBALL_LEAGUES = [
       "Bundesliga",
@@ -1558,7 +1560,7 @@
           neutralTitle: "Diego Lopes vs Charles Oliveira (c)",
           title: "Diego Lopes def. Charles Oliveira (c)",
           detail: "KO (crochet gauche) · R1 0:58",
-          score: "KO",
+          score: "Diego Lopes (KO)",
           broadcaster: "RMC Sport 1"
         },
         {
@@ -1569,7 +1571,7 @@
           neutralTitle: "Alex Pereira vs Sergei Pavlovich",
           title: "Alex Pereira def. Sergei Pavlovich",
           detail: "KO (crochet gauche) · R2 2:28",
-          score: "KO",
+          score: "Alex Pereira (KO)",
           broadcaster: "RMC Sport 1"
         }
       ],
@@ -1590,6 +1592,15 @@
           detail: "Reprise des courses à étapes prochainement",
           broadcaster: "Eurosport 1 / La chaîne L'Équipe"
         }
+      ],
+      BASKET: [
+        {
+          group: "NBA & Betclic ÉLITE",
+          when: "Ce soir",
+          title: "Affiches NBA & Championnat de France",
+          detail: "Programmation à venir",
+          broadcaster: "beIN Sports 1 / DAZN"
+        }
       ]
     };
 
@@ -1602,7 +1613,8 @@
       CYCLISME: null,
       TENNIS: null,
       UFC: null,
-      F1: null
+      F1: null,
+      BASKET: null
     };
     const sportHubLoading = new Set();
     const revealedUfcFights = new Set();
@@ -1615,7 +1627,7 @@
       category: "Généralistes",
       onlyFavs: false,
       activeEventHub: null,
-      showFinishedToday: false,
+      showFinishedToday: true,
       selectedChannelId: null,
       hidePast: false,
       dayOffset: 0
@@ -1654,7 +1666,7 @@
       return str
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[̀-ͯ]/g, "")
         .replace(/[^a-z0-9+]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
@@ -2433,16 +2445,17 @@
             ev.fights.forEach((f, idx) => {
               const fightKey = `${ev.id || ev.title}_${idx}`;
               const rawOutcome = String(f.outcome || "").trim();
-              const parts = rawOutcome.split(/\s+def\.?\s+/i);
-              const extractedWinner = String(f.winner || (parts.length >= 2 ? parts[0] : "")).trim();
-              const rawMethod = String(f.method || f.finish || f.resultMethod || "").trim();
-              const roundTime = [f.round, f.time].filter(Boolean).join(" ");
-              const methodSummary = rawMethod ? (roundTime ? `${rawMethod} · ${roundTime}` : rawMethod) : roundTime;
-              const winnerBadge = extractedWinner
-                ? (rawMethod ? `${extractedWinner} (${rawMethod})` : `Victoire : ${extractedWinner}`)
-                : rawMethod;
-              const hasResult = Boolean(extractedWinner || rawMethod || /\bdef\.?\b/i.test(rawOutcome));
-              const neutralTitle = rawOutcome.replace(/\s+def\.?\s+/i, " vs ");
+              const defMatch = rawOutcome.match(/^(.+?)\s+def\.?\s+(.+)$/i);
+              const winnerName = String(f.winner || (defMatch ? defMatch[1] : "")).trim();
+              const methodText = String(f.method || f.finish || f.resultMethod || "").trim();
+              const hasResult = Boolean(defMatch || winnerName || methodText);
+              const neutralTitle = defMatch
+                ? `${defMatch[1].trim()} vs ${defMatch[2].trim()}`
+                : rawOutcome.replace(/\s+def\.?\s+/i, " vs ");
+              const scoreText = winnerName && methodText
+                ? `${winnerName} (${methodText})`
+                : (methodText || (winnerName ? `Victoire : ${winnerName}` : ""));
+
               mapped.push({
                 fightKey,
                 isUfcSpoiler: hasResult,
@@ -2450,8 +2463,8 @@
                 when: [f.weightClass, f.round, f.time].filter(Boolean).join(" · "),
                 neutralTitle,
                 title: rawOutcome,
-                detail: methodSummary,
-                score: winnerBadge,
+                detail: [methodText, f.round, f.time].filter(Boolean).join(" · "),
+                score: scoreText,
                 broadcaster: ev.broadcaster || fallbackBroadcaster
               });
             });
@@ -2543,7 +2556,7 @@
       const finishedBtnHtml = totalFinishedToday > 0
         ? `<div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
             <button type="button" class="finished-toggle-btn ${state.showFinishedToday ? "active" : ""}" onclick="toggleShowFinishedToday()">
-              ${state.showFinishedToday ? "Masquer terminés" : `Terminés aujourd'hui (${totalFinishedToday})`}
+              ${state.showFinishedToday ? `Masquer terminés (${totalFinishedToday})` : `Afficher terminés (${totalFinishedToday})`}
             </button>
            </div>`
         : "";
@@ -2575,13 +2588,13 @@
 
         if (!matchesBodyHtml) {
           matchesBodyHtml = finishedMatches.length
-            ? `<div class="event-detail">Tous les matchs d'aujourd'hui sont terminés.</div>`
+            ? `<div class="event-detail">Les matchs terminés sont masqués.</div>`
             : `<div class="event-detail">Aucun match prévu aujourd'hui.</div>`;
         }
 
         return `
           <div class="fb-league-item">
-            <div class="fb-league-row" onclick="toggleLeagueAccordion('${league.replace(/'/g, "\\'")}')">
+            <div class="fb-league-row" onclick="toggleLeagueAccordion('${league.replace(/'/g, "\'")}')">
               <div class="fb-league-left">
                 ${renderLeagueFlagHtml(league)}
                 <div>
@@ -2647,7 +2660,8 @@
           F1: "Formule 1 — Résultats (48h) & Prochain GP",
           UFC: "UFC — Résultats (48h) & Prochains combats",
           TENNIS: "Tennis — Programme sur 5 jours & Résultats",
-          CYCLISME: "Cyclisme — Programme sur 5 jours & Résultats"
+          CYCLISME: "Cyclisme — Programme sur 5 jours & Résultats",
+          BASKET: "Basket — Programme & Résultats"
         };
         titleEl.textContent = titles[state.activeEventHub] || state.activeEventHub;
 
@@ -2658,7 +2672,9 @@
           const { items, isLiveApi, updatedAt } = getHubDisplayEvents(state.activeEventHub);
           const baseSub = (state.activeEventHub === "TENNIS" || state.activeEventHub === "CYCLISME")
             ? "Aujourd'hui + 4 jours suivants (heure de Paris)"
-            : "Résultats affichés 48h après fin · Appuyer sur « Voir résultat »";
+            : (state.activeEventHub === "UFC"
+              ? "Résultats affichés 48h après fin · Appuyer sur « Voir résultat »"
+              : "Horaires en heure de Paris");
 
           if (isLiveApi && updatedAt) {
             const majTxt = new Date(updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
@@ -2684,7 +2700,7 @@
               ? `<span class="event-score-pill">${ev.score}</span>`
               : "";
             const spoilerBtn = isSpoilerCard
-              ? `<button type="button" class="spoiler-reveal-btn" onclick="toggleUfcFightSpoiler('${ev.fightKey.replace(/'/g, "\\'")}')">
+              ? `<button type="button" class="spoiler-reveal-btn" onclick="toggleUfcFightSpoiler('${ev.fightKey.replace(/'/g, "\'")}')">
                   ${isRevealed ? "Masquer" : "👁️ Voir résultat"}
                 </button>`
               : "";
@@ -2723,6 +2739,7 @@
         if (Array.isArray(data.UFC) && data.UFC.length) UPCOMING_EVENTS.UFC = data.UFC;
         if (Array.isArray(data.TENNIS) && data.TENNIS.length) UPCOMING_EVENTS.TENNIS = data.TENNIS;
         if (Array.isArray(data.CYCLISME) && data.CYCLISME.length) UPCOMING_EVENTS.CYCLISME = data.CYCLISME;
+        if (Array.isArray(data.BASKET) && data.BASKET.length) UPCOMING_EVENTS.BASKET = data.BASKET;
         if (state.activeEventHub && state.activeEventHub !== "FOOTBALL") {
           renderEventsPanel();
         }
@@ -2757,6 +2774,15 @@
         };
         bar.appendChild(btn);
       });
+
+      const settingsBtn = document.createElement("button");
+      settingsBtn.type = "button";
+      settingsBtn.className = "settings-icon-btn";
+      settingsBtn.title = "Paramètres";
+      settingsBtn.setAttribute("aria-label", "Paramètres");
+      settingsBtn.innerHTML = "<span>⚙️</span>";
+      settingsBtn.onclick = () => toggleSettings();
+      bar.appendChild(settingsBtn);
     }
 
     function renderHubs() {
@@ -2765,7 +2791,8 @@
         { key: "UFC", id: "hub-ufc" },
         { key: "F1", id: "hub-f1" },
         { key: "TENNIS", id: "hub-tennis" },
-        { key: "CYCLISME", id: "hub-cyclisme" }
+        { key: "CYCLISME", id: "hub-cyclisme" },
+        { key: "BASKET", id: "hub-basket" }
       ];
 
       for (const h of hubs) {
@@ -2998,4 +3025,4 @@
     }
   </script>
 </body>
-</html>
+</html
