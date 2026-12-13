@@ -300,12 +300,14 @@
 
     .event-group-label {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      margin: 14px 0 8px;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 16px 0 8px;
+      padding-left: 8px;
+      border-left: 3px solid var(--accent);
     }
 
     .event-group-label:first-child {
@@ -329,9 +331,9 @@
     }
 
     .event-when {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--text-secondary);
       margin-bottom: 2px;
     }
 
@@ -1497,62 +1499,64 @@
           group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
           when: "Vendredi 12 mars",
           title: "Essais Libres 1 & Qualifications Sprint",
-          detail: "Week-end format Sprint · Ouverture de la saison 2027",
+          detail: "Circuit international de Bahreïn, Sakhir",
           broadcaster: "CANAL+ / CANAL+ SPORT 360"
         },
         {
           group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
-          when: "Samedi 13 mars · 13h00",
+          when: "Samedi 13 mars · 13:00",
           title: "Course Sprint — GP de Bahreïn",
-          detail: "15h00 heure locale (13h00 heure de Paris)",
+          detail: "Circuit international de Bahreïn, Sakhir",
           broadcaster: "CANAL+ / CANAL+ SPORT 360"
         },
         {
           group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
-          when: "Samedi 13 mars · 17h00",
+          when: "Samedi 13 mars · 17:00",
           title: "Qualifications — GP de Bahreïn",
-          detail: "19h00 heure locale (17h00 heure de Paris)",
+          detail: "Circuit international de Bahreïn, Sakhir",
           broadcaster: "CANAL+ / CANAL+ SPORT 360"
         },
         {
           group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
-          when: "Dimanche 14 mars · 16h00",
+          when: "Dimanche 14 mars · 16:00",
           title: "Course — Grand Prix de Bahreïn",
-          detail: "18h00 heure locale (16h00 heure de Paris)",
+          detail: "Circuit international de Bahreïn, Sakhir",
           broadcaster: "CANAL+"
         }
       ],
       UFC: [
         {
-          group: "UFC 335 : Oliveira vs. Lopes · Carte Principale",
-          when: "Main Event",
-          title: "Charles Oliveira vs. Diego Lopes",
-          detail: "Poids légers · Ceinture BMF",
+          group: "UFC 335 : Oliveira vs. Lopes · T-Mobile Arena, Las Vegas",
+          when: "Poids légers",
+          title: "Diego Lopes def. Charles Oliveira (c)",
+          detail: "KO (punches)",
+          score: "KO",
           broadcaster: "RMC Sport 1"
         },
         {
-          group: "UFC 335 : Oliveira vs. Lopes · Carte Principale",
-          when: "Co-Main Event",
-          title: "Alex Pereira vs. Sergei Pavlovich",
-          detail: "Poids lourds",
+          group: "UFC 335 : Oliveira vs. Lopes · T-Mobile Arena, Las Vegas",
+          when: "Poids lourds",
+          title: "Alex Pereira def. Sergei Pavlovich",
+          detail: "KO (punches)",
+          score: "KO",
           broadcaster: "RMC Sport 1"
         }
       ],
       TENNIS: [
         {
-          group: "Tournois ATP / WTA & Grands Chelems",
-          when: "À venir",
-          title: "Affiches & Tableaux du jour",
-          detail: "Suivi des tournois et diffusions TV",
-          broadcaster: "Eurosport 1 / Eurosport 2"
+          group: "Aujourd'hui · Dimanche 13 déc.",
+          when: "17:00 · Next Gen ATP Finals · Finale",
+          title: "Martín Landaluce vs Darwin Blanch",
+          detail: "Simple messieurs · Finale",
+          broadcaster: "Eurosport 1"
         }
       ],
       CYCLISME: [
         {
-          group: "Courses par étapes & Classiques",
-          when: "À venir",
-          title: "Étapes, Profils & Classements",
-          detail: "Suivi des courses et diffusions TV",
+          group: "Aujourd'hui · Dimanche 13 déc.",
+          when: "Calendrier UCI",
+          title: "Aucune épreuve WorldTour programmée aujourd'hui",
+          detail: "Reprise des courses à étapes prochainement",
           broadcaster: "Eurosport 1 / La chaîne L'Équipe"
         }
       ]
@@ -2379,6 +2383,7 @@
       const liveData = sportHubPayloads[hubKey];
       const fallbackEvents = UPCOMING_EVENTS[hubKey] || [];
       const fallbackBroadcaster = fallbackEvents[0]?.broadcaster || "";
+      const isFiveDaySport = hubKey === "TENNIS" || hubKey === "CYCLISME";
 
       if (liveData && Array.isArray(liveData.events) && liveData.events.length > 0) {
         const mapped = [];
@@ -2386,7 +2391,7 @@
           if (Array.isArray(ev.fights) && ev.fights.length > 0) {
             for (const f of ev.fights) {
               mapped.push({
-                group: `${ev.title}${ev.when ? ` · ${ev.when}` : ""}`,
+                group: `${ev.title}${ev.when ? ` · ${ev.when}` : ""}${ev.location ? ` · ${ev.location}` : ""}`,
                 when: [f.weightClass, f.round, f.time].filter(Boolean).join(" · "),
                 title: f.outcome,
                 detail: f.method || "",
@@ -2394,13 +2399,24 @@
                 broadcaster: ev.broadcaster || fallbackBroadcaster
               });
             }
+          } else if (isFiveDaySport) {
+            const dayGroup = ev.dayHeader || "À venir";
+            const timeAndTour = [ev.time, ev.league].filter(Boolean).join(" · ");
+            mapped.push({
+              group: dayGroup,
+              when: timeAndTour || ev.when || "",
+              title: ev.title || `${ev.home || ""} vs ${ev.away || ""}`.trim(),
+              detail: ev.detail && ev.detail !== ev.league ? ev.detail : "",
+              score: ev.status === "FINISHED" && ev.score ? ev.score : "",
+              broadcaster: ev.broadcaster || fallbackBroadcaster
+            });
           } else {
             mapped.push({
               group: ev.league || liveData.sport || hubKey,
               when: ev.when || formatMatchDayAndTime(ev),
               title: ev.title || `${ev.home || ""} vs ${ev.away || ""}`.trim(),
-              detail: ev.detail || "",
-              score: ev.score && ev.score !== "vs" ? ev.score : "",
+              detail: ev.detail || ev.location || "",
+              score: ev.status === "FINISHED" && ev.score ? ev.score : "",
               broadcaster: ev.broadcaster || fallbackBroadcaster
             });
           }
@@ -2572,10 +2588,10 @@
         renderFootballContent(listEl, subtitleEl);
       } else {
         const titles = {
-          F1: "Formule 1 — Séances & Grands Prix",
-          UFC: "UFC — Liste de tous les combats",
-          TENNIS: "Tennis — Tournois & Directs",
-          CYCLISME: "Cyclisme — Courses & Étapes"
+          F1: "Formule 1 — Résultats (48h) & Prochain GP",
+          UFC: "UFC — Résultats (48h) & Prochains combats",
+          TENNIS: "Tennis — Programme sur 5 jours & Résultats",
+          CYCLISME: "Cyclisme — Programme sur 5 jours & Résultats"
         };
         titleEl.textContent = titles[state.activeEventHub] || state.activeEventHub;
 
@@ -2584,11 +2600,15 @@
           listEl.innerHTML = `<div class="empty-state">Chargement des événements...</div>`;
         } else {
           const { items, isLiveApi, updatedAt } = getHubDisplayEvents(state.activeEventHub);
+          const baseSub = (state.activeEventHub === "TENNIS" || state.activeEventHub === "CYCLISME")
+            ? "Aujourd'hui + 4 jours suivants (heure de Paris)"
+            : "Résultats affichés 48h après l'événement · Heure de Paris";
+
           if (isLiveApi && updatedAt) {
             const majTxt = new Date(updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-            subtitleEl.textContent = `Horaires en heure française (CET) · Maj ${majTxt}`;
+            subtitleEl.textContent = `${baseSub} · Maj ${majTxt}`;
           } else {
-            subtitleEl.textContent = "Horaires en heure française (CET)";
+            subtitleEl.textContent = baseSub;
           }
 
           let html = "";
@@ -2603,7 +2623,7 @@
             html += `
               <div class="event-card">
                 <div>
-                  <div class="event-when">${ev.when}</div>
+                  ${ev.when ? `<div class="event-when">${ev.when}</div>` : ""}
                   <div class="event-name">${ev.title}</div>
                   ${ev.detail ? `<div class="event-detail">${ev.detail}</div>` : ""}
                 </div>
