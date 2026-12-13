@@ -187,7 +187,7 @@
 
     .hub-card {
       position: relative;
-      height: 76px;
+      height: 82px;
       border-radius: 12px;
       overflow: hidden;
       cursor: pointer;
@@ -200,11 +200,12 @@
 
     .hub-bg {
       position: absolute;
-      inset: 4px;
-      background-size: contain;
+      inset: 0;
+      background-size: cover;
       background-repeat: no-repeat;
       background-position: center;
       pointer-events: none;
+      transition: transform 0.16s ease;
     }
 
     .hub-card.football .hub-bg { background-image: url("./football_background.png"); }
@@ -218,6 +219,10 @@
       transform: translateY(-1px);
     }
 
+    .hub-card:hover .hub-bg {
+      transform: scale(1.05);
+    }
+
     .hub-card.active {
       border-color: var(--accent);
       box-shadow: var(--shadow-glow);
@@ -226,7 +231,7 @@
     .settings-icon-btn {
       width: 38px;
       min-width: 38px;
-      height: 76px;
+      height: 82px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
