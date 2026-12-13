@@ -372,6 +372,26 @@
       white-space: nowrap;
     }
 
+    .spoiler-reveal-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .spoiler-reveal-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
     .fb-leagues-list {
       display: flex;
       flex-direction: column;
@@ -1531,18 +1551,24 @@
       ],
       UFC: [
         {
+          fightKey: "ufc335_0",
+          isUfcSpoiler: true,
           group: "UFC 335 : Oliveira vs. Lopes · T-Mobile Arena, Las Vegas",
           when: "Poids légers",
+          neutralTitle: "Diego Lopes vs Charles Oliveira (c)",
           title: "Diego Lopes def. Charles Oliveira (c)",
-          detail: "KO (punches)",
+          detail: "KO (crochet gauche) · R1 0:58",
           score: "KO",
           broadcaster: "RMC Sport 1"
         },
         {
+          fightKey: "ufc335_1",
+          isUfcSpoiler: true,
           group: "UFC 335 : Oliveira vs. Lopes · T-Mobile Arena, Las Vegas",
           when: "Poids lourds",
+          neutralTitle: "Alex Pereira vs Sergei Pavlovich",
           title: "Alex Pereira def. Sergei Pavlovich",
-          detail: "KO (punches)",
+          detail: "KO (crochet gauche) · R2 2:28",
           score: "KO",
           broadcaster: "RMC Sport 1"
         }
@@ -1579,6 +1605,7 @@
       F1: null
     };
     const sportHubLoading = new Set();
+    const revealedUfcFights = new Set();
     const matchScorersCache = {};
     const matchScorersLoading = new Set();
     const currentRenderedMatches = new Map();
@@ -1593,6 +1620,15 @@
       hidePast: false,
       dayOffset: 0
     };
+
+    function toggleUfcFightSpoiler(fightKey) {
+      if (revealedUfcFights.has(fightKey)) {
+        revealedUfcFights.delete(fightKey);
+      } else {
+        revealedUfcFights.add(fightKey);
+      }
+      renderEventsPanel();
+    }
 
     function syncBodyModalLock() {
       const hasOpenModal = Boolean(state.activeEventHub || state.selectedChannelId);
@@ -2394,16 +2430,22 @@
         const mapped = [];
         for (const ev of liveData.events) {
           if (Array.isArray(ev.fights) && ev.fights.length > 0) {
-            for (const f of ev.fights) {
+            ev.fights.forEach((f, idx) => {
+              const fightKey = `${ev.id || ev.title}_${idx}`;
+              const hasResult = /\bdef\.\b/i.test(f.outcome || "") || Boolean(f.method);
+              const neutralTitle = String(f.outcome || "").replace(/\s+def\.\s+/i, " vs ");
               mapped.push({
+                fightKey,
+                isUfcSpoiler: hasResult,
                 group: `${ev.title}${ev.when ? ` · ${ev.when}` : ""}${ev.location ? ` · ${ev.location}` : ""}`,
                 when: [f.weightClass, f.round, f.time].filter(Boolean).join(" · "),
+                neutralTitle,
                 title: f.outcome,
-                detail: f.method || "",
+                detail: [f.method, f.round, f.time].filter(Boolean).join(" · "),
                 score: f.method || "",
                 broadcaster: ev.broadcaster || fallbackBroadcaster
               });
-            }
+            });
           } else if (isFiveDaySport) {
             const dayGroup = ev.dayHeader || "À venir";
             const timeAndTour = [ev.time, ev.league].filter(Boolean).join(" · ");
@@ -2607,7 +2649,7 @@
           const { items, isLiveApi, updatedAt } = getHubDisplayEvents(state.activeEventHub);
           const baseSub = (state.activeEventHub === "TENNIS" || state.activeEventHub === "CYCLISME")
             ? "Aujourd'hui + 4 jours suivants (heure de Paris)"
-            : "Résultats affichés 48h après l'événement · Heure de Paris";
+            : "Résultats affichés 48h après fin · Appuyer sur « Voir résultat »";
 
           if (isLiveApi && updatedAt) {
             const majTxt = new Date(updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
@@ -2624,15 +2666,29 @@
               lastGroup = ev.group;
             }
             const tvBadge = renderBroadcasterBadge(ev);
-            const scoreBadge = ev.score ? `<span class="event-score-pill">${ev.score}</span>` : "";
+            const isSpoilerCard = Boolean(ev.isUfcSpoiler && ev.fightKey);
+            const isRevealed = isSpoilerCard && revealedUfcFights.has(ev.fightKey);
+
+            const displayedTitle = isSpoilerCard && !isRevealed ? ev.neutralTitle : ev.title;
+            const displayedDetail = isSpoilerCard && !isRevealed ? "" : (ev.detail || "");
+            const scoreBadge = (!isSpoilerCard || isRevealed) && ev.score
+              ? `<span class="event-score-pill">${ev.score}</span>`
+              : "";
+            const spoilerBtn = isSpoilerCard
+              ? `<button type="button" class="spoiler-reveal-btn" onclick="toggleUfcFightSpoiler('${ev.fightKey.replace(/'/g, "\\'")}')">
+                  ${isRevealed ? "Masquer" : "👁️ Voir résultat"}
+                </button>`
+              : "";
+
             html += `
               <div class="event-card">
                 <div>
                   ${ev.when ? `<div class="event-when">${ev.when}</div>` : ""}
-                  <div class="event-name">${ev.title}</div>
-                  ${ev.detail ? `<div class="event-detail">${ev.detail}</div>` : ""}
+                  <div class="event-name">${displayedTitle}</div>
+                  ${displayedDetail ? `<div class="event-detail">${displayedDetail}</div>` : ""}
                 </div>
                 <div class="event-meta-right">
+                  ${spoilerBtn}
                   ${scoreBadge}
                   ${tvBadge}
                 </div>
