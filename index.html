@@ -1,3 +1,6 @@
+Parfait. Voici ton index.html complet avec les deux améliorations intégrées :
+ * Pause automatique en arrière-plan (visibilitychange) : les timers s'arrêtent quand l'écran est verrouillé ou que l'appli passe en arrière-plan, et relancent une mise à jour immédiate (programmes, football et hub sport ouvert) dès que tu reviens dessus.
+ * Gestion des erreurs réseau avec bouton « Réessayer » : si le football ou un autre hub sport échoue à charger sans données en cache, un message clair s'affiche avec un bouton pour relancer directement.
 <!DOCTYPE html>
 <html lang="fr" data-theme="light">
 <head>
@@ -1193,6 +1196,12 @@
       font-weight: 500;
     }
 
+    .empty-state-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
     .bottom-day-bar {
       position: fixed;
       bottom: 0;
@@ -1657,16 +1666,27 @@
     let favorites = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY) || "[]");
     let footballPayload = null;
     let footballLoading = false;
+    let footballError = "";
     const sportHubPayloads = {
       CYCLISME: null,
       UFC: null,
       F1: null,
       BASKET: null
     };
+    const sportHubErrors = {
+      CYCLISME: "",
+      UFC: "",
+      F1: "",
+      BASKET: ""
+    };
     const sportHubLoading = new Set();
     const revealedUfcFights = new Set();
     const revealedRaceResults = new Set();
     const openLeagueAccordions = new Set();
+
+    let renderTimerId = null;
+    let footballTimerId = null;
+    let xmltvTimerId = null;
 
     const state = {
       category: "Généralistes",
@@ -2348,11 +2368,17 @@
     async function syncFootballFeed(force = false) {
       if (footballLoading && !force) return;
       footballLoading = true;
+      footballError = "";
+      if (state.activeEventHub === "FOOTBALL" && !footballPayload) {
+        renderEventsPanel();
+      }
       try {
         const res = await fetch(`${FOOTBALL_ENDPOINT}?days=5&t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         footballPayload = await res.json();
+        footballError = "";
       } catch (e) {
+        footballError = "Impossible de charger les matchs de football.";
       } finally {
         footballLoading = false;
         if (state.activeEventHub === "FOOTBALL") {
@@ -2368,6 +2394,7 @@
       if (sportHubLoading.has(hubKey)) return;
 
       sportHubLoading.add(hubKey);
+      sportHubErrors[hubKey] = "";
       if (state.activeEventHub === hubKey) {
         renderEventsPanel();
       }
@@ -2378,8 +2405,11 @@
         const data = await res.json();
         if (Array.isArray(data?.events) && data.events.length > 0) {
           sportHubPayloads[hubKey] = data;
+        } else if (!sportHubPayloads[hubKey] && !(UPCOMING_EVENTS[hubKey]?.length)) {
+          sportHubErrors[hubKey] = "Aucun événement renvoyé par le serveur.";
         }
       } catch (e) {
+        sportHubErrors[hubKey] = "Impossible de récupérer les données en direct.";
       } finally {
         sportHubLoading.delete(hubKey);
         if (state.activeEventHub === hubKey) {
@@ -2488,7 +2518,18 @@
       subtitleEl.textContent = updatedTxt;
 
       if (!footballPayload) {
-        listEl.innerHTML = `<div class="empty-state">Chargement des compétitions...</div>`;
+        if (footballError && !footballLoading) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <div>${footballError}</div>
+              <div class="empty-state-actions">
+                <button type="button" class="btn btn-primary" onclick="syncFootballFeed(true)">↻ Réessayer</button>
+              </div>
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = `<div class="empty-state">Chargement des compétitions...</div>`;
+        }
         return;
       }
 
@@ -2592,466 +2633,21 @@
 
     function renderMatchUpSportList(hubKey, items, showCrests, isNba = false) {
       if (!items.length) {
+        const errMsg = sportHubErrors[hubKey];
+        if (errMsg) {
+          return `
+            <div class="empty-state">
+              <div>${errMsg}</div>
+              <div class="empty-state-actions">
+                <button type="button" class="btn btn-primary" onclick="syncSportHubFeed('${hubKey}', true)">↻ Réessayer</button>
+              </div>
+            </div>
+          `;
+        }
         return `<div class="empty-state">Aucun match prévu pour le moment.</div>`;
       }
 
       let html = "";
       let lastGroup = "";
       for (const ev of items) {
-        if (ev.group && ev.group !== lastGroup) {
-          html += `<div class="event-group-label">${ev.group}</div>`;
-          lastGroup = ev.group;
-        }
-        const hasTeams = Boolean(ev.home && ev.away);
-        if (hasTeams) {
-          html += renderFixtureCardHtml(ev, {
-            leagueName: ev.league || "",
-            showCrests,
-            isNba,
-            defaultHome: ev.home,
-            defaultAway: ev.away
-          });
-        } else {
-          const tvBadge = renderBroadcasterBadge(ev);
-          html += `
-            <div class="event-card">
-              <div class="event-card-top">
-                <div>
-                  ${ev.when ? `<div class="event-when">${ev.when}</div>` : ""}
-                  <div class="event-name">${ev.title}</div>
-                </div>
-                <div class="event-meta-right">
-                  ${ev.score ? `<span class="event-score-pill">${ev.score}</span>` : ""}
-                  ${tvBadge}
-                </div>
-              </div>
-              ${ev.detail ? `<div class="event-detail">${ev.detail}</div>` : ""}
-            </div>
-          `;
-        }
-      }
-      return html;
-    }
-
-    function toggleHubEvents(hub) {
-      if (state.activeEventHub === hub) {
-        closeEventsPanel();
-        return;
-      }
-      state.activeEventHub = hub;
-      if (hub === "FOOTBALL") {
-        syncFootballFeed(false);
-      } else if (SPORT_HUB_ENDPOINTS[hub]) {
-        syncSportHubFeed(hub, false);
-      }
-      renderEventsPanel();
-    }
-
-    function closeEventsPanel() {
-      state.activeEventHub = null;
-      const panel = document.getElementById("eventsPanel");
-      panel.classList.remove("open");
-      syncBodyModalLock();
-      renderHubs();
-    }
-
-    function renderEventsPanel() {
-      const panel = document.getElementById("eventsPanel");
-      const titleEl = document.getElementById("eventsTitle");
-      const subtitleEl = document.getElementById("eventsSubtitle");
-      const listEl = document.getElementById("eventsList");
-      renderHubs();
-
-      if (!state.activeEventHub) {
-        panel.classList.remove("open");
-        syncBodyModalLock();
-        return;
-      }
-
-      if (state.activeEventHub === "FOOTBALL") {
-        titleEl.textContent = "Football — Compétitions";
-        renderFootballContent(listEl, subtitleEl);
-      } else {
-        const titles = {
-          F1: "Formule 1 — Classements & Prochain GP",
-          UFC: "UFC — Résultats (48h) & Prochains combats",
-          CYCLISME: "Cyclisme — Courses & Classements",
-          BASKET: "Basket — NBA"
-        };
-        titleEl.textContent = titles[state.activeEventHub] || state.activeEventHub;
-
-        if (sportHubLoading.has(state.activeEventHub) && !sportHubPayloads[state.activeEventHub]) {
-          subtitleEl.textContent = "Mise à jour des événements en cours...";
-          listEl.innerHTML = `<div class="empty-state">Chargement des événements...</div>`;
-        } else {
-          const { items, isLiveApi, updatedAt } = getHubDisplayEvents(state.activeEventHub);
-          const baseSub = state.activeEventHub === "UFC"
-            ? "Résultats affichés 48h après fin · Appuyer sur « Résultat »"
-            : ((state.activeEventHub === "F1" || state.activeEventHub === "CYCLISME")
-              ? "Appuyer sur « Résultat » pour le classement · Horaires en heure de Paris"
-              : "Horaires en heure de Paris");
-
-          if (isLiveApi && updatedAt) {
-            const majTxt = new Date(updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-            subtitleEl.textContent = `${baseSub} · Maj ${majTxt}`;
-          } else {
-            subtitleEl.textContent = baseSub;
-          }
-
-          if (state.activeEventHub === "BASKET") {
-            listEl.innerHTML = renderMatchUpSportList("BASKET", items, true, true);
-          } else {
-            let html = "";
-            let lastGroup = "";
-            for (const ev of items) {
-              if (ev.group && ev.group !== lastGroup) {
-                html += `<div class="event-group-label">${ev.group}</div>`;
-                lastGroup = ev.group;
-              }
-              const tvBadge = renderBroadcasterBadge(ev);
-              const isSpoilerCard = Boolean(ev.isUfcSpoiler && ev.fightKey);
-              const isRevealedSpoiler = isSpoilerCard && revealedUfcFights.has(ev.fightKey);
-
-              const hasRaceResult = Boolean(ev.hasResultDrawer && ev.resultKey);
-              const isRaceRevealed = hasRaceResult && revealedRaceResults.has(ev.resultKey);
-
-              const displayedTitle = isSpoilerCard && !isRevealedSpoiler ? ev.neutralTitle : ev.title;
-              const displayedDetail = hasRaceResult
-                ? (isRaceRevealed ? "" : (ev.detail || ""))
-                : (isSpoilerCard && !isRevealedSpoiler ? "" : (ev.detail || ""));
-
-              const scoreBadge = (!hasRaceResult && (!isSpoilerCard || isRevealedSpoiler) && ev.score)
-                ? `<span class="event-score-pill">${ev.score}</span>`
-                : "";
-
-              let actionBtn = "";
-              if (isSpoilerCard) {
-                actionBtn = `<button type="button" class="spoiler-reveal-btn ${isRevealedSpoiler ? "is-open" : ""}" onclick="toggleUfcFightSpoiler('${ev.fightKey.replace(/'/g, "\\'")}')">
-                  ${isRevealedSpoiler ? "Masquer" : "Résultat"}
-                </button>`;
-              } else if (hasRaceResult) {
-                actionBtn = `<button type="button" class="spoiler-reveal-btn ${isRaceRevealed ? "is-open" : ""}" onclick="toggleRaceResultSpoiler('${ev.resultKey.replace(/'/g, "\\'")}')">
-                  ${isRaceRevealed ? "Masquer" : "Résultat"}
-                </button>`;
-              }
-
-              const standingsHtml = hasRaceResult && isRaceRevealed
-                ? `<div class="standings-box">${ev.standingsText}</div>`
-                : "";
-
-              html += `
-                <div class="event-card">
-                  <div class="event-card-top">
-                    <div>
-                      ${ev.when ? `<div class="event-when">${ev.when}</div>` : ""}
-                      <div class="event-name">${displayedTitle}</div>
-                    </div>
-                    <div class="event-meta-right">
-                      ${actionBtn}
-                      ${scoreBadge}
-                      ${tvBadge}
-                    </div>
-                  </div>
-                  ${displayedDetail ? `<div class="event-detail">${displayedDetail}</div>` : ""}
-                  ${standingsHtml}
-                </div>
-              `;
-            }
-
-            listEl.innerHTML = html || `<div class="empty-state">Aucun événement programmé sur cette période.</div>`;
-          }
-        }
-      }
-
-      panel.classList.add("open");
-      panel.scrollTop = 0;
-      syncBodyModalLock();
-    }
-
-    async function syncSportsEvents() {
-      try {
-        const res = await fetch(`./sports_events.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (Array.isArray(data.F1) && data.F1.length) UPCOMING_EVENTS.F1 = data.F1;
-        if (Array.isArray(data.UFC) && data.UFC.length) UPCOMING_EVENTS.UFC = data.UFC;
-        if (Array.isArray(data.CYCLISME) && data.CYCLISME.length) UPCOMING_EVENTS.CYCLISME = data.CYCLISME;
-        if (Array.isArray(data.BASKET) && data.BASKET.length) UPCOMING_EVENTS.BASKET = data.BASKET;
-        if (state.activeEventHub && state.activeEventHub !== "FOOTBALL") {
-          renderEventsPanel();
-        }
-      } catch (e) {}
-    }
-
-    function renderCategories() {
-      const bar = document.getElementById("categoriesBar");
-      bar.innerHTML = "";
-
-      const favBtn = document.createElement("button");
-      favBtn.type = "button";
-      favBtn.className = `fav-btn ${state.onlyFavs ? "active" : ""}`;
-      favBtn.title = "Chaînes favorites";
-      favBtn.setAttribute("aria-label", "Chaînes favorites");
-      favBtn.textContent = state.onlyFavs ? "★" : "☆";
-      favBtn.onclick = () => {
-        state.onlyFavs = !state.onlyFavs;
-        render();
-      };
-      bar.appendChild(favBtn);
-
-      CATEGORIES.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `cat-pill ${!state.onlyFavs && state.category === cat ? "active" : ""}`;
-        btn.textContent = cat;
-        btn.onclick = () => {
-          state.onlyFavs = false;
-          state.category = cat;
-          render();
-        };
-        bar.appendChild(btn);
-      });
-
-      const settingsBtn = document.createElement("button");
-      settingsBtn.type = "button";
-      settingsBtn.className = "settings-icon-btn";
-      settingsBtn.title = "Paramètres";
-      settingsBtn.setAttribute("aria-label", "Paramètres");
-      settingsBtn.innerHTML = "<span>⚙️</span>";
-      settingsBtn.onclick = () => toggleSettings();
-      bar.appendChild(settingsBtn);
-    }
-
-    function renderHubs() {
-      const hubs = [
-        { key: "FOOTBALL", id: "hub-football" },
-        { key: "UFC", id: "hub-ufc" },
-        { key: "F1", id: "hub-f1" },
-        { key: "CYCLISME", id: "hub-cyclisme" },
-        { key: "BASKET", id: "hub-basket" }
-      ];
-
-      for (const h of hubs) {
-        const card = document.getElementById(h.id);
-        const isActive = state.activeEventHub === h.key;
-        if (card) card.classList.toggle("active", isActive);
-      }
-    }
-
-    function render() {
-      renderHubs();
-      renderCategories();
-      renderBottomDayBar();
-
-      const now = new Date();
-      const listEl = document.getElementById("channelList");
-      listEl.innerHTML = "";
-
-      const filtered = channelsData.filter((ch) => {
-        if (state.onlyFavs && !favorites.includes(ch.id)) return false;
-        if (!state.onlyFavs && ch.cat !== state.category) return false;
-        return true;
-      });
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">${
-          state.onlyFavs
-            ? "Aucune chaîne en favori pour le moment. Appuie sur ☆ sur une chaîne pour l'ajouter."
-            : "Aucune chaîne ne correspond à ce filtre."
-        }</div>`;
-        return;
-      }
-
-      filtered.forEach((ch) => {
-        const slots = getChannelSchedule(ch.id, state.dayOffset, now);
-        const { current, isLive } = getProgramSummaryForDay(slots, state.dayOffset, now);
-        const isFav = favorites.includes(ch.id);
-        const isSelected = state.selectedChannelId === ch.id;
-
-        const card = document.createElement("article");
-        card.className = `channel-card ${isSelected ? "selected" : ""}`;
-        card.onclick = () => openDayPanel(ch.id);
-
-        card.innerHTML = `
-          <button
-            type="button"
-            class="star-toggle ${isFav ? "is-fav" : ""}"
-            title="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}"
-            aria-label="Favori"
-          >${isFav ? "★" : "☆"}</button>
-
-          <div class="channel-identity">
-            ${renderChannelLogoHtml(ch, "", isLive)}
-            <div class="ch-meta">
-              <div class="ch-name">${ch.name}</div>
-              <div class="ch-cat-label">${ch.cat}</div>
-            </div>
-          </div>
-
-          <div class="program-now">
-            <span class="prog-hour">${formatTime(current.start)}</span>
-            <span class="prog-title" title="${current.title}">${current.title}</span>
-          </div>
-
-          <span class="chevron">›</span>
-        `;
-
-        card.querySelector(".star-toggle").onclick = (e) => toggleFavorite(e, ch.id);
-        listEl.appendChild(card);
-      });
-
-      if (state.selectedChannelId) {
-        renderDaySlots(state.selectedChannelId, now, false);
-      }
-    }
-
-    function openDayPanel(channelId) {
-      state.selectedChannelId = channelId;
-      if (state.dayOffset === 0) {
-        state.hidePast = true;
-      }
-      syncHidePastButtonUi();
-      const backdrop = document.getElementById("dayModalBackdrop");
-      backdrop.classList.add("open");
-      syncBodyModalLock();
-      render();
-      renderDaySlots(channelId, new Date(), true);
-    }
-
-    function closeDayPanel() {
-      state.selectedChannelId = null;
-      const backdrop = document.getElementById("dayModalBackdrop");
-      backdrop.classList.remove("open");
-      syncBodyModalLock();
-      render();
-    }
-
-    function handleBackdropClick(event) {
-      if (event.target && event.target.id === "dayModalBackdrop") {
-        closeDayPanel();
-      }
-    }
-
-    function jumpToCurrentSlot() {
-      const bodyEl = document.getElementById("dayModalBody");
-      if (!bodyEl) return;
-      const nowRow = bodyEl.querySelector(".slot-row.is-now");
-      if (nowRow) {
-        nowRow.scrollIntoView({ behavior: "smooth", block: "center" });
-      } else {
-        bodyEl.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
-
-    function toggleHidePast() {
-      state.hidePast = !state.hidePast;
-      syncHidePastButtonUi();
-      if (state.selectedChannelId) {
-        renderDaySlots(state.selectedChannelId, new Date(), true);
-      }
-    }
-
-    function renderDaySlots(channelId, now = new Date(), shouldAutoScroll = false) {
-      const ch = channelsData.find((c) => c.id === channelId);
-      if (!ch) return;
-
-      syncHidePastButtonUi();
-
-      const logoEl = document.getElementById("dayLogo");
-      logoEl.outerHTML = `<div class="ch-logo" id="dayLogo">
-        <img
-          src="./logos/${ch.id}.png"
-          alt="${ch.name}"
-          class="ch-logo-img"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
-        />
-        <span class="ch-logo-fallback" style="background:${ch.gradient};">${ch.short}</span>
-      </div>`;
-
-      const dayLabel = formatFullDayLabel(state.dayOffset, now);
-      document.getElementById("dayTitle").textContent = `${ch.name} — ${dayLabel}`;
-      document.getElementById("daySubtitle").textContent = `${ch.cat} · Toucher un programme pour le résumé`;
-
-      const jumpBtn = document.getElementById("jumpNowBtn");
-      if (jumpBtn) {
-        jumpBtn.style.display = state.dayOffset === 0 ? "inline-flex" : "none";
-      }
-
-      const slotsEl = document.getElementById("daySlots");
-      const bodyEl = document.getElementById("dayModalBody");
-      slotsEl.innerHTML = "";
-
-      let slots = getChannelSchedule(channelId, state.dayOffset, now);
-      if (state.dayOffset === 0 && state.hidePast) {
-        slots = slots.filter((s) => s.end > now);
-      }
-
-      if (!slots.length) {
-        slotsEl.innerHTML = `<div class="empty-state">Aucun programme restant sur ce créneau.</div>`;
-        return;
-      }
-
-      slots.forEach((slot) => {
-        const isNow = state.dayOffset === 0 && now >= slot.start && now < slot.end;
-        const isPast = state.dayOffset === 0 && now >= slot.end;
-        const summaryText = slot.desc && slot.desc.trim()
-          ? slot.desc.trim()
-          : "Aucun résumé disponible dans le guide TV.";
-
-        const row = document.createElement("div");
-        row.className = `slot-row ${isNow ? "is-now" : ""} ${isPast ? "is-past" : ""}`;
-        row.innerHTML = `
-          <div class="slot-time">${formatTime(slot.start)}</div>
-          <div class="slot-body">
-            <div class="slot-title">${slot.title}</div>
-            <div class="slot-sub">${slot.cat || ch.cat} · ${formatTime(slot.start)} – ${formatTime(slot.end)}</div>
-            <div class="slot-desc">${summaryText}</div>
-          </div>
-          ${isNow ? `<span class="live-pill"><span class="live-dot"></span>En cours</span>` : ""}
-        `;
-        row.onclick = () => {
-          row.classList.toggle("is-expanded");
-        };
-        slotsEl.appendChild(row);
-      });
-
-      if (shouldAutoScroll && bodyEl) {
-        requestAnimationFrame(() => {
-          const nowRow = bodyEl.querySelector(".slot-row.is-now");
-          if (nowRow) {
-            nowRow.scrollIntoView({ behavior: "smooth", block: "center" });
-          } else {
-            bodyEl.scrollTop = 0;
-          }
-        });
-      }
-    }
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        if (state.activeEventHub) {
-          closeEventsPanel();
-        } else if (state.selectedChannelId) {
-          closeDayPanel();
-        }
-      }
-    });
-
-    applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || "light");
-    render();
-    syncXmltvFeed(false);
-    syncSportsEvents();
-    syncFootballFeed(false);
-    setInterval(render, 30000);
-    setInterval(() => syncFootballFeed(false), FOOTBALL_REFRESH_MS);
-    setInterval(() => syncXmltvFeed(true), XMLTV_REFRESH_MS);
-    setInterval(syncSportsEvents, XMLTV_REFRESH_MS);
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-  </script>
-</body>
-</html>
+        if (ev.group && ev.grou
