@@ -242,22 +242,6 @@
       box-shadow: var(--shadow-glow);
     }
 
-    @media (max-width: 640px) {
-      .hub-card {
-        height: 70px;
-        border-radius: 11px;
-        padding: 1px;
-      }
-
-      .hub-bg {
-        transform: scale(1.08);
-      }
-
-      .hub-card:hover .hub-bg {
-        transform: scale(1.12);
-      }
-    }
-
     .settings-icon-btn {
       width: 38px;
       height: 38px;
@@ -847,11 +831,6 @@
       flex-shrink: 0;
     }
 
-    @media (max-width: 640px) {
-      .channel-identity { width: 152px; }
-      .channel-card { gap: 11px; padding: 12px 13px; }
-    }
-
     .ch-logo {
       position: relative;
       width: 44px;
@@ -876,7 +855,7 @@
       height: 100%;
       object-fit: contain;
       background: #ffffff;
-      padding: 5px;
+      padding: 4px;
       display: block;
     }
 
@@ -1003,6 +982,85 @@
       color: var(--text-secondary);
       font-size: 0.95rem;
       flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .hub-card {
+        height: 70px;
+        border-radius: 11px;
+        padding: 1px;
+      }
+
+      .hub-bg {
+        transform: scale(1.08);
+      }
+
+      .hub-card:hover .hub-bg {
+        transform: scale(1.12);
+      }
+
+      .channel-card {
+        gap: 8px;
+        padding: 11px 10px;
+      }
+
+      .star-toggle {
+        padding: 2px;
+        font-size: 1.05rem;
+      }
+
+      .channel-identity {
+        width: 132px;
+        gap: 8px;
+      }
+
+      .ch-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+      }
+
+      .ch-logo-img {
+        padding: 2px;
+        transform: scale(1.12);
+      }
+
+      .ch-name {
+        font-size: 0.86rem;
+      }
+
+      .ch-cat-label {
+        font-size: 0.69rem;
+      }
+
+      .program-top-line {
+        gap: 6px;
+      }
+
+      .live-pill {
+        padding: 2px 5px;
+        font-size: 0.62rem;
+      }
+
+      .prog-hour {
+        font-size: 0.81rem;
+      }
+
+      .prog-title {
+        font-size: 0.89rem;
+      }
+
+      .program-bottom-line {
+        gap: 7px;
+      }
+
+      .progress-track {
+        max-width: 64px;
+      }
+
+      .next-hint {
+        font-size: 0.73rem;
+      }
     }
 
     .day-modal-backdrop {
