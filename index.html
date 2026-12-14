@@ -194,8 +194,8 @@
       flex: 1;
       min-width: 0;
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .hub-card {
@@ -225,7 +225,6 @@
     .hub-card.football .hub-bg { background-image: url("./football_background.png"); }
     .hub-card.ufc .hub-bg { background-image: url("./ufc_background.png"); }
     .hub-card.f1 .hub-bg { background-image: url("./f1_background.png"); }
-    .hub-card.tennis .hub-bg { background-image: url("./tennis_background.png"); }
     .hub-card.cyclisme .hub-bg { background-image: url("./cyclisme_background.png"); }
     .hub-card.basket .hub-bg { background-image: url("./basket_background.png"); }
 
@@ -314,7 +313,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -333,55 +332,6 @@
       font-size: 0.78rem;
       color: var(--text-secondary);
       margin-top: 2px;
-    }
-
-    .sport-day-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .sport-day-tabs.is-hidden {
-      display: none;
-    }
-
-    .sport-day-pill {
-      background: var(--surface-elevated);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 7px 4px;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      line-height: 1.15;
-      transition: all 0.16s ease;
-      min-width: 0;
-    }
-
-    .sport-day-pill:hover {
-      color: var(--text-primary);
-      border-color: var(--accent);
-    }
-
-    .sport-day-pill.active {
-      background: var(--accent-active-bg);
-      color: var(--accent-active-text);
-      border-color: transparent;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
-    }
-
-    .sport-day-pill-sub {
-      font-size: 0.65rem;
-      opacity: 0.85;
-      font-weight: 600;
     }
 
     .event-group-label {
@@ -1293,10 +1243,6 @@
           <div class="hub-bg"></div>
         </button>
 
-        <button type="button" class="hub-card tennis" id="hub-tennis" aria-label="Tennis" onclick="toggleHubEvents('TENNIS')">
-          <div class="hub-bg"></div>
-        </button>
-
         <button type="button" class="hub-card cyclisme" id="hub-cyclisme" aria-label="Cyclisme" onclick="toggleHubEvents('CYCLISME')">
           <div class="hub-bg"></div>
         </button>
@@ -1334,7 +1280,6 @@
           </div>
           <button class="btn" type="button" onclick="closeEventsPanel()">✕ Fermer</button>
         </div>
-        <div class="sport-day-tabs is-hidden" id="sportDayTabs" aria-label="Filtre des 5 jours"></div>
         <div id="eventsList"></div>
       </div>
     </section>
@@ -1381,7 +1326,6 @@
     const FOOTBALL_ENDPOINT = `${WORKER_BASE_URL}/football`;
     const SPORT_HUB_ENDPOINTS = {
       CYCLISME: `${WORKER_BASE_URL}/cyclisme`,
-      TENNIS: `${WORKER_BASE_URL}/tennis`,
       UFC: `${WORKER_BASE_URL}/ufc`,
       F1: `${WORKER_BASE_URL}/f1`,
       BASKET: `${WORKER_BASE_URL}/basket`
@@ -1442,6 +1386,41 @@
       "La Liga": "DAZN / Disney+",
       "Serie A": "DAZN"
     };
+    const NBA_TEAM_LOGOS = {
+      "atlanta hawks": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
+      "boston celtics": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+      "brooklyn nets": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+      "charlotte hornets": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
+      "chicago bulls": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
+      "cleveland cavaliers": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+      "dallas mavericks": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+      "denver nuggets": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
+      "detroit pistons": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+      "golden state warriors": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+      "houston rockets": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+      "indiana pacers": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
+      "la clippers": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
+      "los angeles clippers": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
+      "la lakers": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+      "los angeles lakers": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+      "memphis grizzlies": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
+      "miami heat": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+      "milwaukee bucks": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
+      "minnesota timberwolves": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
+      "new orleans pelicans": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
+      "new york knicks": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+      "oklahoma city thunder": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+      "orlando magic": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
+      "philadelphia 76ers": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+      "phoenix suns": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
+      "portland trail blazers": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+      "sacramento kings": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+      "san antonio spurs": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
+      "toronto raptors": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
+      "utah jazz": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
+      "washington wizards": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+    };
+
     const CATEGORIES = ["Généralistes", "Sport", "Cinéma", "Jeunesse"];
     const STORAGE_FAVS_KEY = "tv_fav_channels_v2";
     const STORAGE_THEME_KEY = "tv_theme_v1";
@@ -1616,34 +1595,6 @@
           standings: "1. Max Verstappen\n2. Lando Norris\n3. Charles Leclerc\n4. Oscar Piastri\n5. George Russell\n6. Lewis Hamilton",
           detail: "Circuit international · 57 tours",
           broadcaster: "CANAL+"
-        },
-        {
-          group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
-          when: "Vendredi 12 mars",
-          title: "Essais Libres 1 & Qualifications Sprint",
-          detail: "Circuit international de Bahreïn, Sakhir",
-          broadcaster: "CANAL+ / CANAL+ SPORT 360"
-        },
-        {
-          group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
-          when: "Samedi 13 mars · 13:00",
-          title: "Course Sprint — GP de Bahreïn",
-          detail: "Circuit international de Bahreïn, Sakhir",
-          broadcaster: "CANAL+ / CANAL+ SPORT 360"
-        },
-        {
-          group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
-          when: "Samedi 13 mars · 17:00",
-          title: "Qualifications — GP de Bahreïn",
-          detail: "Circuit international de Bahreïn, Sakhir",
-          broadcaster: "CANAL+ / CANAL+ SPORT 360"
-        },
-        {
-          group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
-          when: "Dimanche 14 mars · 16:00",
-          title: "Course — Grand Prix de Bahreïn",
-          detail: "Circuit international de Bahreïn, Sakhir",
-          broadcaster: "CANAL+"
         }
       ],
       UFC: [
@@ -1657,28 +1608,6 @@
           detail: "KO (crochet gauche) · R1 0:58",
           score: "Diego Lopes (KO)",
           broadcaster: "RMC Sport 1"
-        },
-        {
-          fightKey: "ufc335_1",
-          isUfcSpoiler: true,
-          group: "UFC 335 : Oliveira vs. Lopes · T-Mobile Arena, Las Vegas",
-          when: "Poids lourds",
-          neutralTitle: "Alex Pereira vs Sergei Pavlovich",
-          title: "Alex Pereira def. Sergei Pavlovich",
-          detail: "KO (crochet gauche) · R2 2:28",
-          score: "Alex Pereira (KO)",
-          broadcaster: "RMC Sport 1"
-        }
-      ],
-      TENNIS: [
-        {
-          group: "Aujourd'hui",
-          when: "17:00 · Next Gen ATP Finals",
-          home: "Martín Landaluce",
-          away: "Darwin Blanch",
-          score: "vs",
-          status: "UPCOMING",
-          broadcaster: "Eurosport 1"
         }
       ],
       CYCLISME: [
@@ -1694,17 +1623,7 @@
           broadcaster: "Eurosport 1 / La chaîne L'Équipe"
         }
       ],
-      BASKET: [
-        {
-          group: "Aujourd'hui",
-          when: "20:30 · Betclic ÉLITE",
-          home: "ASVEL",
-          away: "AS Monaco",
-          score: "vs",
-          status: "UPCOMING",
-          broadcaster: "DAZN"
-        }
-      ]
+      BASKET: []
     };
 
     const channelsData = [...DEFAULT_CHANNELS];
@@ -1714,7 +1633,6 @@
     let footballLoading = false;
     const sportHubPayloads = {
       CYCLISME: null,
-      TENNIS: null,
       UFC: null,
       F1: null,
       BASKET: null
@@ -1728,7 +1646,6 @@
       category: "Généralistes",
       onlyFavs: favorites.length > 0,
       activeEventHub: null,
-      sportDayOffset: 0,
       showFinishedToday: true,
       selectedChannelId: null,
       hidePast: true,
@@ -1750,11 +1667,6 @@
       } else {
         revealedRaceResults.add(resultKey);
       }
-      renderEventsPanel();
-    }
-
-    function selectSportDay(offset) {
-      state.sportDayOffset = offset;
       renderEventsPanel();
     }
 
@@ -1788,6 +1700,17 @@
         .trim();
     }
 
+    function resolveNbaTeamLogo(teamName = "", directLogoUrl = "") {
+      if (typeof directLogoUrl === "string" && directLogoUrl.trim()) {
+        return directLogoUrl.trim();
+      }
+      const norm = normalizeChannelName(teamName);
+      if (!norm) return "";
+      if (NBA_TEAM_LOGOS[norm]) return NBA_TEAM_LOGOS[norm];
+      const matchKey = Object.keys(NBA_TEAM_LOGOS).find((k) => norm.includes(k) || k.includes(norm));
+      return matchKey ? NBA_TEAM_LOGOS[matchKey] : "";
+    }
+
     function getClubFallbackStyle(teamName = "") {
       const words = teamName.trim().split(/\s+/).filter(Boolean);
       const short = words.length >= 2
@@ -1809,8 +1732,10 @@
       return { short, gradient: palettes[Math.abs(hash) % palettes.length] };
     }
 
-    function renderClubCrestHtml(teamName = "", directLogoUrl = "") {
-      const cleanUrl = typeof directLogoUrl === "string" ? directLogoUrl.trim() : "";
+    function renderClubCrestHtml(teamName = "", directLogoUrl = "", isNba = false) {
+      const cleanUrl = isNba
+        ? resolveNbaTeamLogo(teamName, directLogoUrl)
+        : (typeof directLogoUrl === "string" ? directLogoUrl.trim() : "");
       const fallback = getClubFallbackStyle(teamName);
 
       if (!cleanUrl) {
@@ -1847,19 +1772,6 @@
       return "";
     }
 
-    function getParisDayString(dateObj) {
-      return new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Europe/Paris",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).format(dateObj);
-    }
-
-    function getTargetParisDayKey(offsetDays = state.sportDayOffset, baseDate = new Date()) {
-      return getParisDayString(getDayDate(offsetDays, baseDate));
-    }
-
     function getMatchTimestamp(match) {
       if (match?.utcDate) {
         const t = Date.parse(match.utcDate);
@@ -1873,21 +1785,13 @@
       return 0;
     }
 
-    function matchesParisDay(item, targetParisKey) {
-      if (item?.dayKey) return item.dayKey === targetParisKey;
-      if (!item?.utcDate) return true;
-      const d = new Date(item.utcDate);
-      if (Number.isNaN(d.getTime())) return true;
-      return getParisDayString(d) === targetParisKey;
-    }
-
     function formatMatchDayAndTime(match) {
       const baseDate = match?.utcDate && !Number.isNaN(Date.parse(match.utcDate))
         ? new Date(match.utcDate)
         : new Date();
       const dayPart = baseDate.toLocaleDateString("fr-FR", {
         timeZone: "Europe/Paris",
-        weekday: "long",
+        weekday: "short",
         day: "numeric",
         month: "short"
       });
@@ -1897,7 +1801,7 @@
         hour: "2-digit",
         minute: "2-digit"
       });
-      return `${capDay} · ${timePart}`;
+      return timePart && timePart !== "00:00" ? `${capDay} · ${timePart}` : capDay;
     }
 
     function toggleShowFinishedToday() {
@@ -1909,6 +1813,7 @@
       const {
         leagueName = "",
         showCrests = true,
+        isNba = false,
         defaultHome = "Participant 1",
         defaultAway = "Participant 2"
       } = options;
@@ -1932,7 +1837,7 @@
         <div class="fb-match-card ${cardClass}">
           <div class="fb-top-row">
             <span class="fb-status-chip ${statusClass}">${statusLabel}</span>
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
               ${tvBadge}
               <span>${dayAndTime}</span>
             </div>
@@ -1940,14 +1845,15 @@
           <div class="fb-fixture-row">
             <div class="fb-team-home" title="${homeName}">
               <span class="fb-team-name">${homeName}</span>
-              ${showCrests ? renderClubCrestHtml(homeName, homeLogo) : ""}
+              ${showCrests ? renderClubCrestHtml(homeName, homeLogo, isNba) : ""}
             </div>
             <div class="fb-score">${m.score || "vs"}</div>
             <div class="fb-team-away" title="${awayName}">
-              ${showCrests ? renderClubCrestHtml(awayName, awayLogo) : ""}
+              ${showCrests ? renderClubCrestHtml(awayName, awayLogo, isNba) : ""}
               <span class="fb-team-name">${awayName}</span>
             </div>
           </div>
+          ${m.detail ? `<div class="event-detail">${m.detail}</div>` : ""}
         </div>
       `;
     }
@@ -2363,32 +2269,6 @@
       }
     }
 
-    function renderSportDayTabs(hubKey) {
-      const tabsEl = document.getElementById("sportDayTabs");
-      if (!tabsEl) return;
-
-      const supportsFiveDays = ["FOOTBALL", "TENNIS", "CYCLISME", "BASKET"].includes(hubKey);
-      if (!supportsFiveDays) {
-        tabsEl.classList.add("is-hidden");
-        tabsEl.innerHTML = "";
-        return;
-      }
-
-      tabsEl.classList.remove("is-hidden");
-      const now = new Date();
-      tabsEl.innerHTML = "";
-
-      for (let offset = 0; offset < 5; offset++) {
-        const info = formatShortDayTab(offset, now);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `sport-day-pill ${state.sportDayOffset === offset ? "active" : ""}`;
-        btn.onclick = () => selectSportDay(offset);
-        btn.innerHTML = `<span>${info.main}</span><span class="sport-day-pill-sub">${info.sub}</span>`;
-        tabsEl.appendChild(btn);
-      }
-    }
-
     function extractBroadcaster(item) {
       if (!item) return { label: "", isGuess: false };
       const raw =
@@ -2512,8 +2392,6 @@
       const liveData = sportHubPayloads[hubKey];
       const fallbackEvents = UPCOMING_EVENTS[hubKey] || [];
       const fallbackBroadcaster = fallbackEvents[0]?.broadcaster || "";
-      const targetParisKey = getTargetParisDayKey(state.sportDayOffset);
-      const isDayFilteredSport = hubKey === "TENNIS" || hubKey === "CYCLISME" || hubKey === "BASKET";
 
       if (liveData && Array.isArray(liveData.events) && liveData.events.length > 0) {
         const mapped = [];
@@ -2537,7 +2415,7 @@
                 fightKey,
                 isUfcSpoiler: hasResult,
                 group: `${ev.title}${ev.when ? ` · ${ev.when}` : ""}${ev.location ? ` · ${ev.location}` : ""}`,
-                when: [f.weightClass, f.round, f.time].filter(Boolean).join(" · "),
+                when: [ev.when, f.weightClass, f.round, f.time].filter(Boolean).join(" · "),
                 neutralTitle,
                 title: rawOutcome,
                 detail: [methodText, f.round, f.time].filter(Boolean).join(" · "),
@@ -2558,9 +2436,7 @@
               standingsText: hasRaceResultDrawer
                 ? formatStandingsBlock(rawStandings, ev.detail || ev.location || "")
                 : "",
-              group: isDayFilteredSport
-                ? (ev.dayHeader || ev.league || liveData.sport || hubKey)
-                : (ev.league || liveData.sport || hubKey),
+              group: ev.league || liveData.sport || hubKey,
               when: ev.when || formatMatchDayAndTime(ev),
               title: ev.title || `${ev.home || ""} vs ${ev.away || ""}`.trim(),
               detail: ev.detail || ev.location || "",
@@ -2570,33 +2446,26 @@
           }
         });
 
-        const filtered = isDayFilteredSport
-          ? mapped.filter((item) => matchesParisDay(item, targetParisKey))
-          : mapped;
+        mapped.sort((a, b) => getMatchTimestamp(a) - getMatchTimestamp(b));
 
         return {
-          items: filtered,
+          items: mapped,
           isLiveApi: true,
           updatedAt: liveData.updatedAt || ""
         };
       }
 
-      const filteredFallback = isDayFilteredSport
-        ? fallbackEvents.filter((item) => matchesParisDay(item, targetParisKey))
-        : fallbackEvents;
-
       return {
-        items: filteredFallback,
+        items: fallbackEvents,
         isLiveApi: false,
         updatedAt: ""
       };
     }
 
     function renderFootballContent(listEl, subtitleEl) {
-      const dayLabel = formatFullDayLabel(state.sportDayOffset);
       const updatedTxt = footballPayload?.updatedAt
-        ? `${dayLabel} · Maj ${new Date(footballPayload.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
-        : `${dayLabel} · 6 championnats`;
+        ? `6 championnats · Maj ${new Date(footballPayload.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
+        : `6 championnats · Horaires en heure de Paris`;
       subtitleEl.textContent = updatedTxt;
 
       if (!footballPayload) {
@@ -2604,12 +2473,10 @@
         return;
       }
 
-      const selectedParisKey = getTargetParisDayKey(state.sportDayOffset);
-      let totalFinishedDay = 0;
+      let totalFinished = 0;
 
       const leagueEntries = FOOTBALL_LEAGUES.map((league) => {
         const rawMatches = (footballPayload?.competitions?.[league] || [])
-          .filter((m) => matchesParisDay(m, selectedParisKey))
           .map((m) => ({ ...m, league }));
 
         const liveMatches = rawMatches
@@ -2624,7 +2491,7 @@
           .filter((m) => m.status === "FINISHED")
           .sort((a, b) => getMatchTimestamp(b) - getMatchTimestamp(a));
 
-        totalFinishedDay += finishedMatches.length;
+        totalFinished += finishedMatches.length;
 
         const visibleCount = state.showFinishedToday
           ? liveMatches.length + upcomingMatches.length + finishedMatches.length
@@ -2640,10 +2507,10 @@
         };
       });
 
-      const finishedBtnHtml = totalFinishedDay > 0
+      const finishedBtnHtml = totalFinished > 0
         ? `<div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
             <button type="button" class="finished-toggle-btn ${state.showFinishedToday ? "active" : ""}" onclick="toggleShowFinishedToday()">
-              ${state.showFinishedToday ? `Masquer terminés (${totalFinishedDay})` : `Afficher terminés (${totalFinishedDay})`}
+              ${state.showFinishedToday ? `Masquer terminés (${totalFinished})` : `Afficher terminés (${totalFinished})`}
             </button>
            </div>`
         : "";
@@ -2655,28 +2522,28 @@
         if (liveMatches.length) {
           matchesBodyHtml += `
             <div class="fb-section-heading is-live">En direct (${liveMatches.length})</div>
-            ${liveMatches.map((m) => renderFixtureCardHtml(m, { leagueName: league, showCrests: true })).join("")}
+            ${liveMatches.map((m) => renderFixtureCardHtml(m, { leagueName: league, showCrests: true, isNba: false })).join("")}
           `;
         }
 
         if (upcomingMatches.length) {
           matchesBodyHtml += `
             <div class="fb-section-heading is-upcoming">À venir (${upcomingMatches.length})</div>
-            ${upcomingMatches.map((m) => renderFixtureCardHtml(m, { leagueName: league, showCrests: true })).join("")}
+            ${upcomingMatches.map((m) => renderFixtureCardHtml(m, { leagueName: league, showCrests: true, isNba: false })).join("")}
           `;
         }
 
         if (state.showFinishedToday && finishedMatches.length) {
           matchesBodyHtml += `
             <div class="fb-section-heading is-finished">Terminés (${finishedMatches.length})</div>
-            ${finishedMatches.map((m) => renderFixtureCardHtml(m, { leagueName: league, showCrests: true })).join("")}
+            ${finishedMatches.map((m) => renderFixtureCardHtml(m, { leagueName: league, showCrests: true, isNba: false })).join("")}
           `;
         }
 
         if (!matchesBodyHtml) {
           matchesBodyHtml = finishedMatches.length
             ? `<div class="event-detail">Les matchs terminés sont masqués.</div>`
-            : `<div class="event-detail">Aucun match prévu sur cette journée.</div>`;
+            : `<div class="event-detail">Aucun match prévu.</div>`;
         }
 
         return `
@@ -2704,9 +2571,9 @@
       listEl.innerHTML = `${finishedBtnHtml}<div class="fb-leagues-list">${listHtml}</div>`;
     }
 
-    function renderMatchUpSportList(hubKey, items, showCrests) {
+    function renderMatchUpSportList(hubKey, items, showCrests, isNba = false) {
       if (!items.length) {
-        return `<div class="empty-state">Aucun match prévu sur cette journée.</div>`;
+        return `<div class="empty-state">Aucun match prévu pour le moment.</div>`;
       }
 
       let html = "";
@@ -2721,6 +2588,7 @@
           html += renderFixtureCardHtml(ev, {
             leagueName: ev.league || "",
             showCrests,
+            isNba,
             defaultHome: ev.home,
             defaultAway: ev.away
           });
@@ -2752,7 +2620,6 @@
         return;
       }
       state.activeEventHub = hub;
-      state.sportDayOffset = 0;
       if (hub === "FOOTBALL") {
         syncFootballFeed(false);
       } else if (SPORT_HUB_ENDPOINTS[hub]) {
@@ -2782,8 +2649,6 @@
         return;
       }
 
-      renderSportDayTabs(state.activeEventHub);
-
       if (state.activeEventHub === "FOOTBALL") {
         titleEl.textContent = "Football — Compétitions";
         renderFootballContent(listEl, subtitleEl);
@@ -2791,9 +2656,8 @@
         const titles = {
           F1: "Formule 1 — Classements & Prochain GP",
           UFC: "UFC — Résultats (48h) & Prochains combats",
-          TENNIS: "Tennis — Matchs & Résultats sur 5 jours",
-          CYCLISME: "Cyclisme — Classements & Courses sur 5 jours",
-          BASKET: "Basket — Matchs & Résultats sur 5 jours"
+          CYCLISME: "Cyclisme — Courses & Classements",
+          BASKET: "Basket — NBA"
         };
         titleEl.textContent = titles[state.activeEventHub] || state.activeEventHub;
 
@@ -2802,14 +2666,11 @@
           listEl.innerHTML = `<div class="empty-state">Chargement des événements...</div>`;
         } else {
           const { items, isLiveApi, updatedAt } = getHubDisplayEvents(state.activeEventHub);
-          const dayPrefix = ["TENNIS", "CYCLISME", "BASKET"].includes(state.activeEventHub)
-            ? `${formatFullDayLabel(state.sportDayOffset)} · `
-            : "";
           const baseSub = state.activeEventHub === "UFC"
-            ? "Résultats affichés 48h après fin · Appuyer sur « Voir résultat »"
+            ? "Résultats affichés 48h après fin · Appuyer sur « Résultat »"
             : ((state.activeEventHub === "F1" || state.activeEventHub === "CYCLISME")
-              ? `${dayPrefix}Appuyer sur « Résultat » pour le classement`
-              : `${dayPrefix}Horaires en heure de Paris`);
+              ? "Appuyer sur « Résultat » pour le classement · Horaires en heure de Paris"
+              : "Horaires en heure de Paris");
 
           if (isLiveApi && updatedAt) {
             const majTxt = new Date(updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
@@ -2818,10 +2679,8 @@
             subtitleEl.textContent = baseSub;
           }
 
-          if (state.activeEventHub === "TENNIS") {
-            listEl.innerHTML = renderMatchUpSportList("TENNIS", items, false);
-          } else if (state.activeEventHub === "BASKET") {
-            listEl.innerHTML = renderMatchUpSportList("BASKET", items, true);
+          if (state.activeEventHub === "BASKET") {
+            listEl.innerHTML = renderMatchUpSportList("BASKET", items, true, true);
           } else {
             let html = "";
             let lastGroup = "";
@@ -2897,7 +2756,6 @@
         const data = await res.json();
         if (Array.isArray(data.F1) && data.F1.length) UPCOMING_EVENTS.F1 = data.F1;
         if (Array.isArray(data.UFC) && data.UFC.length) UPCOMING_EVENTS.UFC = data.UFC;
-        if (Array.isArray(data.TENNIS) && data.TENNIS.length) UPCOMING_EVENTS.TENNIS = data.TENNIS;
         if (Array.isArray(data.CYCLISME) && data.CYCLISME.length) UPCOMING_EVENTS.CYCLISME = data.CYCLISME;
         if (Array.isArray(data.BASKET) && data.BASKET.length) UPCOMING_EVENTS.BASKET = data.BASKET;
         if (state.activeEventHub && state.activeEventHub !== "FOOTBALL") {
@@ -2950,7 +2808,6 @@
         { key: "FOOTBALL", id: "hub-football" },
         { key: "UFC", id: "hub-ufc" },
         { key: "F1", id: "hub-f1" },
-        { key: "TENNIS", id: "hub-tennis" },
         { key: "CYCLISME", id: "hub-cyclisme" },
         { key: "BASKET", id: "hub-basket" }
       ];
