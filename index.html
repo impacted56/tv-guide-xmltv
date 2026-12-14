@@ -1,39 +1,41 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Programme & Direct</title>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#090b10" />
+  <meta name="theme-color" content="#eef2f7" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090b10;
-      --bg-glow: radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.16), transparent 55%);
-      --surface: #121620;
-      --surface-hover: #181e2c;
-      --surface-elevated: #1c2333;
-      --backdrop: rgba(4, 6, 12, 0.76);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --live: #10b981;
-      --live-soft: rgba(16, 185, 129, 0.16);
+      --bg: #11141a;
+      --bg-glow: radial-gradient(circle at 50% -12%, rgba(96, 165, 250, 0.10), transparent 55%);
+      --surface: #181d27;
+      --surface-hover: #202735;
+      --surface-elevated: #242c3c;
+      --backdrop: rgba(8, 10, 14, 0.72);
+      --border: rgba(241, 245, 249, 0.10);
+      --border-strong: rgba(241, 245, 249, 0.20);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --accent-active-bg: #2c4c7e;
+      --accent-active-text: #f8fafc;
+      --live: #34d399;
+      --live-soft: rgba(52, 211, 153, 0.15);
       --fav: #fbbf24;
       --fav-soft: rgba(251, 191, 36, 0.16);
-      --progress-bg: rgba(255, 255, 255, 0.1);
-      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
-      --shadow-glow: 0 0 0 1px rgba(59, 130, 246, 0.45), 0 8px 28px rgba(37, 99, 235, 0.22);
-      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+      --progress-bg: rgba(241, 245, 249, 0.14);
+      --shadow-card: 0 3px 14px rgba(0, 0, 0, 0.28);
+      --shadow-glow: 0 0 0 1.5px rgba(96, 165, 250, 0.5), 0 8px 22px rgba(0, 0, 0, 0.35);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
     }
 
     html[data-theme="light"] {
@@ -51,6 +53,8 @@
       --accent: #1d4ed8;
       --accent-hover: #1e40af;
       --accent-soft: rgba(29, 78, 216, 0.1);
+      --accent-active-bg: #1d4ed8;
+      --accent-active-text: #ffffff;
       --live: #047857;
       --live-soft: rgba(4, 120, 87, 0.12);
       --fav: #b45309;
@@ -123,9 +127,9 @@
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
+      background: var(--accent-active-bg);
+      color: var(--accent-active-text);
+      border-color: rgba(148, 163, 184, 0.25);
     }
 
     .btn-primary:hover {
@@ -181,26 +185,26 @@
       min-width: 0;
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 5px;
+      gap: 6px;
     }
 
     .hub-card {
       position: relative;
-      height: 66px;
-      border-radius: 11px;
+      height: 76px;
+      border-radius: 12px;
       overflow: hidden;
       cursor: pointer;
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
       background-color: #ffffff;
-      padding: 0;
+      padding: 3px;
       transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .hub-bg {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
+      width: 100%;
+      height: 100%;
+      background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
       pointer-events: none;
@@ -220,12 +224,19 @@
     }
 
     .hub-card:hover .hub-bg {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
 
     .hub-card.active {
       border-color: var(--accent);
       box-shadow: var(--shadow-glow);
+    }
+
+    @media (max-width: 640px) {
+      .hub-card {
+        height: 68px;
+        padding: 2px;
+      }
     }
 
     .settings-icon-btn {
@@ -376,7 +387,7 @@
     .spoiler-reveal-btn {
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      border: 1px solid rgba(96, 165, 250, 0.35);
       border-radius: 9px;
       padding: 6px 11px;
       font-family: "Plus Jakarta Sans", sans-serif;
@@ -388,7 +399,7 @@
     }
 
     .spoiler-reveal-btn:hover {
-      background: var(--accent);
+      background: var(--accent-active-bg);
       color: #ffffff;
       border-color: transparent;
     }
@@ -678,7 +689,7 @@
       gap: 5px;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(59, 130, 246, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.28);
       border-radius: 7px;
       padding: 2px 8px;
       font-size: 0.72rem;
@@ -688,7 +699,7 @@
     }
 
     .tv-badge.is-guess {
-      background: rgba(148, 163, 184, 0.12);
+      background: rgba(148, 163, 184, 0.14);
       color: var(--text-secondary);
       border-color: var(--border);
     }
@@ -756,10 +767,10 @@
     }
 
     .cat-pill.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      background: var(--accent-active-bg);
+      color: var(--accent-active-text);
+      border-color: rgba(148, 163, 184, 0.25);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
     }
 
     .channel-list {
@@ -956,7 +967,7 @@
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      background: linear-gradient(90deg, var(--accent-hover), var(--accent));
     }
 
     .next-hint {
@@ -1077,8 +1088,8 @@
     }
 
     .slot-row:hover { background: var(--surface-hover); }
-    .slot-row.is-now { background: var(--accent-soft); border-color: rgba(59, 130, 246, 0.38); }
-    .slot-row.is-past { opacity: 0.5; }
+    .slot-row.is-now { background: var(--accent-soft); border-color: rgba(96, 165, 250, 0.38); }
+    .slot-row.is-past { opacity: 0.56; }
     .slot-row.is-expanded {
       opacity: 1;
       border-color: var(--border-strong);
@@ -1144,7 +1155,7 @@
       z-index: 90;
       background: var(--surface);
       border-top: 1px solid var(--border-strong);
-      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.22);
       backdrop-filter: blur(12px);
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
     }
@@ -1180,10 +1191,10 @@
     .day-tab:hover { color: var(--text-primary); border-color: var(--border-strong); }
 
     .day-tab.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      background: var(--accent-active-bg);
+      color: var(--accent-active-text);
+      border-color: rgba(148, 163, 184, 0.25);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
     }
 
     .day-tab-sub {
@@ -1227,10 +1238,10 @@
       <div class="settings-row">
         <div>
           <div class="brand-font" style="font-weight: 700; font-size: 0.98rem;">Thème de l'interface</div>
-          <div style="font-size: 0.82rem; color: var(--text-secondary);">Basculer entre le mode sombre cinéma et le mode clair</div>
+          <div style="font-size: 0.82rem; color: var(--text-secondary);">Basculer entre le mode clair et le mode sombre</div>
         </div>
         <button class="btn btn-primary" id="themeBtn" type="button" onclick="toggleTheme()">
-          ☀️ Passer en mode clair
+          🌙 Passer en mode sombre
         </button>
       </div>
       <div class="xmltv-status-bar">
@@ -1276,7 +1287,7 @@
             En cours
           </button>
           <button class="btn" id="hidePastBtn" type="button" onclick="toggleHidePast()">
-            Masquer terminés
+            Afficher terminés
           </button>
           <button class="btn" type="button" onclick="closeDayPanel()">✕ Fermer</button>
         </div>
@@ -1629,7 +1640,7 @@
       activeEventHub: null,
       showFinishedToday: true,
       selectedChannelId: null,
-      hidePast: false,
+      hidePast: true,
       dayOffset: 0
     };
 
@@ -1666,7 +1677,7 @@
       return str
         .toLowerCase()
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9+]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
@@ -2232,7 +2243,7 @@
     }
 
     function applyTheme(theme) {
-      const normalized = theme === "light" ? "light" : "dark";
+      const normalized = theme === "dark" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", normalized);
       localStorage.setItem(STORAGE_THEME_KEY, normalized);
       const btn = document.getElementById("themeBtn");
@@ -2241,12 +2252,12 @@
       }
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute("content", normalized === "dark" ? "#090b10" : "#eef2f7");
+        metaTheme.setAttribute("content", normalized === "dark" ? "#11141a" : "#eef2f7");
       }
     }
 
     function toggleTheme() {
-      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      const current = document.documentElement.getAttribute("data-theme") || "light";
       applyTheme(current === "dark" ? "light" : "dark");
     }
 
@@ -2305,13 +2316,20 @@
       return { current: primeSlot, next, pct: 0, isLive: false };
     }
 
+    function syncHidePastButtonUi() {
+      const btn = document.getElementById("hidePastBtn");
+      if (!btn) return;
+      const effectiveHide = state.dayOffset === 0 && state.hidePast;
+      btn.textContent = effectiveHide ? "Afficher terminés" : "Masquer terminés";
+      btn.classList.toggle("is-active-filter", effectiveHide);
+    }
+
     function selectDay(offset) {
       state.dayOffset = offset;
-      if (offset !== 0 && state.hidePast) {
-        state.hidePast = false;
-        document.getElementById("hidePastBtn").textContent = "Masquer terminés";
-        document.getElementById("hidePastBtn").classList.remove("is-active-filter");
+      if (offset === 0) {
+        state.hidePast = true;
       }
+      syncHidePastButtonUi();
       render();
     }
 
@@ -2594,7 +2612,7 @@
 
         return `
           <div class="fb-league-item">
-            <div class="fb-league-row" onclick="toggleLeagueAccordion('${league.replace(/'/g, "\'")}')">
+            <div class="fb-league-row" onclick="toggleLeagueAccordion('${league.replace(/'/g, "\\'")}')">
               <div class="fb-league-left">
                 ${renderLeagueFlagHtml(league)}
                 <div>
@@ -2700,7 +2718,7 @@
               ? `<span class="event-score-pill">${ev.score}</span>`
               : "";
             const spoilerBtn = isSpoilerCard
-              ? `<button type="button" class="spoiler-reveal-btn" onclick="toggleUfcFightSpoiler('${ev.fightKey.replace(/'/g, "\'")}')">
+              ? `<button type="button" class="spoiler-reveal-btn" onclick="toggleUfcFightSpoiler('${ev.fightKey.replace(/'/g, "\\'")}')">
                   ${isRevealed ? "Masquer" : "👁️ Voir résultat"}
                 </button>`
               : "";
@@ -2882,6 +2900,10 @@
 
     function openDayPanel(channelId) {
       state.selectedChannelId = channelId;
+      if (state.dayOffset === 0) {
+        state.hidePast = true;
+      }
+      syncHidePastButtonUi();
       const backdrop = document.getElementById("dayModalBackdrop");
       backdrop.classList.add("open");
       syncBodyModalLock();
@@ -2916,9 +2938,7 @@
 
     function toggleHidePast() {
       state.hidePast = !state.hidePast;
-      const btn = document.getElementById("hidePastBtn");
-      btn.textContent = state.hidePast ? "Afficher terminés" : "Masquer terminés";
-      btn.classList.toggle("is-active-filter", state.hidePast);
+      syncHidePastButtonUi();
       if (state.selectedChannelId) {
         renderDaySlots(state.selectedChannelId, new Date(), true);
       }
@@ -2927,6 +2947,8 @@
     function renderDaySlots(channelId, now = new Date(), shouldAutoScroll = false) {
       const ch = channelsData.find((c) => c.id === channelId);
       if (!ch) return;
+
+      syncHidePastButtonUi();
 
       const logoEl = document.getElementById("dayLogo");
       logoEl.outerHTML = `<div class="ch-logo" id="dayLogo">
@@ -3008,7 +3030,7 @@
       }
     });
 
-    applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || "dark");
+    applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || "light");
     render();
     syncXmltvFeed(false);
     syncSportsEvents();
@@ -3025,4 +3047,4 @@
     }
   </script>
 </body>
-</html
+</html>
