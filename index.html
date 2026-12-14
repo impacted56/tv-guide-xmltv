@@ -12,57 +12,67 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #11141a;
-      --bg-glow: radial-gradient(circle at 50% -12%, rgba(96, 165, 250, 0.10), transparent 55%);
-      --surface: #181d27;
-      --surface-hover: #202735;
-      --surface-elevated: #242c3c;
-      --backdrop: rgba(8, 10, 14, 0.72);
-      --border: rgba(241, 245, 249, 0.10);
-      --border-strong: rgba(241, 245, 249, 0.20);
+      --bg: #101318;
+      --bg-glow: radial-gradient(circle at 50% -12%, rgba(125, 169, 255, 0.08), transparent 55%);
+      --surface: #171c24;
+      --surface-hover: #1e2530;
+      --surface-elevated: #222a37;
+      --backdrop: rgba(7, 9, 13, 0.72);
+      --border: rgba(241, 245, 249, 0.09);
+      --border-strong: rgba(241, 245, 249, 0.18);
       --text-primary: #f1f5f9;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-hover: #3b82f6;
-      --accent-soft: rgba(96, 165, 250, 0.16);
-      --accent-active-bg: #2c4c7e;
+      --accent: #7da9ff;
+      --accent-hover: #5b8ef5;
+      --accent-soft: rgba(125, 169, 255, 0.14);
+      --accent-active-bg: #2b4570;
       --accent-active-text: #f8fafc;
       --live: #34d399;
-      --live-soft: rgba(52, 211, 153, 0.15);
+      --live-soft: rgba(52, 211, 153, 0.14);
       --fav: #fbbf24;
-      --fav-soft: rgba(251, 191, 36, 0.16);
-      --progress-bg: rgba(241, 245, 249, 0.14);
-      --shadow-card: 0 3px 14px rgba(0, 0, 0, 0.28);
-      --shadow-glow: 0 0 0 1.5px rgba(96, 165, 250, 0.5), 0 8px 22px rgba(0, 0, 0, 0.35);
-      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
+      --fav-soft: rgba(251, 191, 36, 0.14);
+      --progress-bg: rgba(241, 245, 249, 0.13);
+      --shadow-card: 0 3px 12px rgba(0, 0, 0, 0.24);
+      --shadow-glow: 0 0 0 1.5px rgba(125, 169, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.32);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.52);
+      --dock-bg: #0c1017;
+      --dock-border: rgba(148, 163, 184, 0.22);
+      --dock-tab-bg: #171f2e;
+      --dock-tab-border: rgba(148, 163, 184, 0.16);
+      --dock-tab-text: #cbd5e1;
     }
 
     html[data-theme="light"] {
       --bg: #eef2f7;
-      --bg-glow: radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.09), transparent 55%);
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(37, 84, 217, 0.08), transparent 55%);
       --surface: #ffffff;
       --surface-hover: #f8fafc;
       --surface-elevated: #f1f5f9;
-      --backdrop: rgba(15, 23, 42, 0.52);
-      --border: rgba(15, 23, 42, 0.14);
-      --border-strong: rgba(15, 23, 42, 0.24);
+      --backdrop: rgba(15, 23, 42, 0.48);
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.20);
       --text-primary: #0b1120;
       --text-secondary: #334155;
       --text-muted: #475569;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
-      --accent-soft: rgba(29, 78, 216, 0.1);
-      --accent-active-bg: #1d4ed8;
+      --accent: #2554d9;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 84, 217, 0.09);
+      --accent-active-bg: #2554d9;
       --accent-active-text: #ffffff;
       --live: #047857;
-      --live-soft: rgba(4, 120, 87, 0.12);
+      --live-soft: rgba(4, 120, 87, 0.11);
       --fav: #b45309;
-      --fav-soft: rgba(180, 83, 9, 0.12);
-      --progress-bg: rgba(15, 23, 42, 0.12);
-      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-glow: 0 0 0 1.5px rgba(29, 78, 216, 0.4), 0 10px 25px rgba(29, 78, 216, 0.14);
-      --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.28);
+      --fav-soft: rgba(180, 83, 9, 0.11);
+      --progress-bg: rgba(15, 23, 42, 0.11);
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-glow: 0 0 0 1.5px rgba(37, 84, 217, 0.36), 0 10px 24px rgba(37, 84, 217, 0.12);
+      --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.24);
+      --dock-bg: #151c28;
+      --dock-border: rgba(255, 255, 255, 0.14);
+      --dock-tab-bg: #202a3b;
+      --dock-tab-border: rgba(255, 255, 255, 0.10);
+      --dock-tab-text: #cbd5e1;
     }
 
     *, *::before, *::after {
@@ -129,7 +139,7 @@
     .btn-primary {
       background: var(--accent-active-bg);
       color: var(--accent-active-text);
-      border-color: rgba(148, 163, 184, 0.25);
+      border-color: rgba(148, 163, 184, 0.22);
     }
 
     .btn-primary:hover {
@@ -190,15 +200,15 @@
 
     .hub-card {
       position: relative;
-      height: 76px;
-      border-radius: 12px;
+      height: 78px;
+      border-radius: 13px;
       overflow: hidden;
       cursor: pointer;
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
       background-color: #ffffff;
-      padding: 3px;
-      transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      padding: 2px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .hub-bg {
@@ -207,6 +217,7 @@
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
+      transform: scale(1.06);
       pointer-events: none;
       transition: transform 0.16s ease;
     }
@@ -224,7 +235,7 @@
     }
 
     .hub-card:hover .hub-bg {
-      transform: scale(1.04);
+      transform: scale(1.10);
     }
 
     .hub-card.active {
@@ -234,8 +245,17 @@
 
     @media (max-width: 640px) {
       .hub-card {
-        height: 68px;
-        padding: 2px;
+        height: 70px;
+        border-radius: 11px;
+        padding: 1px;
+      }
+
+      .hub-bg {
+        transform: scale(1.08);
+      }
+
+      .hub-card:hover .hub-bg {
+        transform: scale(1.12);
       }
     }
 
@@ -294,13 +314,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       background: var(--surface);
-      z-index: 2;
+      z-index: 3;
     }
 
     .events-title {
@@ -313,6 +333,55 @@
       font-size: 0.78rem;
       color: var(--text-secondary);
       margin-top: 2px;
+    }
+
+    .sport-day-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .sport-day-tabs.is-hidden {
+      display: none;
+    }
+
+    .sport-day-pill {
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 7px 4px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.15;
+      transition: all 0.16s ease;
+      min-width: 0;
+    }
+
+    .sport-day-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .sport-day-pill.active {
+      background: var(--accent-active-bg);
+      color: var(--accent-active-text);
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .sport-day-pill-sub {
+      font-size: 0.65rem;
+      opacity: 0.85;
+      font-weight: 600;
     }
 
     .event-group-label {
@@ -333,9 +402,8 @@
 
     .event-card {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 8px;
       padding: 12px 14px;
       border-radius: 12px;
       background: var(--surface-elevated);
@@ -347,11 +415,18 @@
       margin-bottom: 0;
     }
 
+    .event-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .event-when {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-secondary);
-      margin-bottom: 2px;
     }
 
     .event-name {
@@ -363,7 +438,19 @@
     .event-detail {
       font-size: 0.78rem;
       color: var(--text-secondary);
-      margin-top: 2px;
+      white-space: pre-line;
+      line-height: 1.45;
+    }
+
+    .standings-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      white-space: pre-line;
     }
 
     .event-meta-right {
@@ -387,7 +474,7 @@
     .spoiler-reveal-btn {
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(96, 165, 250, 0.35);
+      border: 1px solid rgba(125, 169, 255, 0.32);
       border-radius: 9px;
       padding: 6px 11px;
       font-family: "Plus Jakarta Sans", sans-serif;
@@ -398,7 +485,8 @@
       transition: all 0.16s ease;
     }
 
-    .spoiler-reveal-btn:hover {
+    .spoiler-reveal-btn:hover,
+    .spoiler-reveal-btn.is-open {
       background: var(--accent-active-bg);
       color: #ffffff;
       border-color: transparent;
@@ -473,7 +561,7 @@
       display: none;
       padding: 10px 12px 14px;
       border-top: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.14);
+      background: rgba(0, 0, 0, 0.08);
     }
 
     .fb-league-matches.open {
@@ -532,13 +620,12 @@
     .fb-match-card {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 14px;
       margin-bottom: 8px;
-      cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -666,30 +753,13 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .fb-scorers-row {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
-    }
-
-    .fb-scorers-hint {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
     .tv-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(96, 165, 250, 0.28);
+      border: 1px solid rgba(125, 169, 255, 0.25);
       border-radius: 7px;
       padding: 2px 8px;
       font-size: 0.72rem;
@@ -769,8 +839,8 @@
     .cat-pill.active {
       background: var(--accent-active-bg);
       color: var(--accent-active-text);
-      border-color: rgba(148, 163, 184, 0.25);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      border-color: rgba(148, 163, 184, 0.22);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
     }
 
     .channel-list {
@@ -848,7 +918,7 @@
       letter-spacing: -0.02em;
       color: #ffffff;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
 
     .ch-logo-img {
@@ -1088,7 +1158,7 @@
     }
 
     .slot-row:hover { background: var(--surface-hover); }
-    .slot-row.is-now { background: var(--accent-soft); border-color: rgba(96, 165, 250, 0.38); }
+    .slot-row.is-now { background: var(--accent-soft); border-color: rgba(125, 169, 255, 0.35); }
     .slot-row.is-past { opacity: 0.56; }
     .slot-row.is-expanded {
       opacity: 1;
@@ -1153,10 +1223,10 @@
       left: 0;
       right: 0;
       z-index: 90;
-      background: var(--surface);
-      border-top: 1px solid var(--border-strong);
-      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.22);
-      backdrop-filter: blur(12px);
+      background: var(--dock-bg);
+      border-top: 1px solid var(--dock-border);
+      box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(14px);
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
     }
 
@@ -1169,9 +1239,9 @@
     }
 
     .day-tab {
-      background: var(--surface-elevated);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
+      background: var(--dock-tab-bg);
+      color: var(--dock-tab-text);
+      border: 1px solid var(--dock-tab-border);
       border-radius: 12px;
       padding: 8px 4px;
       font-family: "Plus Jakarta Sans", sans-serif;
@@ -1188,18 +1258,21 @@
       min-width: 0;
     }
 
-    .day-tab:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .day-tab:hover {
+      color: #ffffff;
+      border-color: rgba(125, 169, 255, 0.45);
+    }
 
     .day-tab.active {
       background: var(--accent-active-bg);
       color: var(--accent-active-text);
-      border-color: rgba(148, 163, 184, 0.25);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      border-color: rgba(148, 163, 184, 0.28);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
     }
 
     .day-tab-sub {
       font-size: 0.66rem;
-      opacity: 0.85;
+      opacity: 0.88;
       font-weight: 600;
     }
   </style>
@@ -1261,6 +1334,7 @@
           </div>
           <button class="btn" type="button" onclick="closeEventsPanel()">✕ Fermer</button>
         </div>
+        <div class="sport-day-tabs is-hidden" id="sportDayTabs" aria-label="Filtre des 5 jours"></div>
         <div id="eventsList"></div>
       </div>
     </section>
@@ -1305,7 +1379,6 @@
     const REMOTE_XML_URL = "https://xmltvfr.fr/xmltv/xmltv_fr.xml";
     const WORKER_BASE_URL = "https://mute-wood-8c03.impacted56.workers.dev";
     const FOOTBALL_ENDPOINT = `${WORKER_BASE_URL}/football`;
-    const MATCH_DETAIL_ENDPOINT = `${WORKER_BASE_URL}/match`;
     const SPORT_HUB_ENDPOINTS = {
       CYCLISME: `${WORKER_BASE_URL}/cyclisme`,
       TENNIS: `${WORKER_BASE_URL}/tennis`,
@@ -1534,6 +1607,17 @@
     const UPCOMING_EVENTS = {
       F1: [
         {
+          resultKey: "f1_last_race",
+          hasResultDrawer: true,
+          group: "Dernier Grand Prix · Classement complet",
+          when: "Résultat officiel",
+          title: "Grand Prix — Classement de la course",
+          score: "Classement",
+          standings: "1. Max Verstappen\n2. Lando Norris\n3. Charles Leclerc\n4. Oscar Piastri\n5. George Russell\n6. Lewis Hamilton",
+          detail: "Circuit international · 57 tours",
+          broadcaster: "CANAL+"
+        },
+        {
           group: "Prochain Grand Prix · Bahreïn (Sakhir, 12–14 mars 2027)",
           when: "Vendredi 12 mars",
           title: "Essais Libres 1 & Qualifications Sprint",
@@ -1588,29 +1672,37 @@
       ],
       TENNIS: [
         {
-          group: "Aujourd'hui · Dimanche 13 déc.",
-          when: "17:00 · Next Gen ATP Finals · Finale",
-          title: "Martín Landaluce vs Darwin Blanch",
-          detail: "Simple messieurs · Finale",
+          group: "Aujourd'hui",
+          when: "17:00 · Next Gen ATP Finals",
+          home: "Martín Landaluce",
+          away: "Darwin Blanch",
+          score: "vs",
+          status: "UPCOMING",
           broadcaster: "Eurosport 1"
         }
       ],
       CYCLISME: [
         {
-          group: "Aujourd'hui · Dimanche 13 déc.",
-          when: "Calendrier UCI",
-          title: "Aucune épreuve WorldTour programmée aujourd'hui",
-          detail: "Reprise des courses à étapes prochainement",
+          resultKey: "cyc_last_stage",
+          hasResultDrawer: true,
+          group: "Dernière étape · Classement général & étape",
+          when: "Résultat de la course",
+          title: "Étape du jour — Classement complet",
+          score: "Classement",
+          standings: "1. Tadej Pogačar\n2. Jonas Vingegaard (+0:18)\n3. Remco Evenepoel (+0:42)\n4. Primož Roglič (+1:05)\n5. João Almeida (+1:29)",
+          detail: "Arrivée au sommet",
           broadcaster: "Eurosport 1 / La chaîne L'Équipe"
         }
       ],
       BASKET: [
         {
-          group: "NBA & Betclic ÉLITE",
-          when: "Ce soir",
-          title: "Affiches NBA & Championnat de France",
-          detail: "Programmation à venir",
-          broadcaster: "beIN Sports 1 / DAZN"
+          group: "Aujourd'hui",
+          when: "20:30 · Betclic ÉLITE",
+          home: "ASVEL",
+          away: "AS Monaco",
+          score: "vs",
+          status: "UPCOMING",
+          broadcaster: "DAZN"
         }
       ]
     };
@@ -1629,15 +1721,14 @@
     };
     const sportHubLoading = new Set();
     const revealedUfcFights = new Set();
-    const matchScorersCache = {};
-    const matchScorersLoading = new Set();
-    const currentRenderedMatches = new Map();
+    const revealedRaceResults = new Set();
     const openLeagueAccordions = new Set();
 
     const state = {
       category: "Généralistes",
-      onlyFavs: false,
+      onlyFavs: favorites.length > 0,
       activeEventHub: null,
+      sportDayOffset: 0,
       showFinishedToday: true,
       selectedChannelId: null,
       hidePast: true,
@@ -1650,6 +1741,20 @@
       } else {
         revealedUfcFights.add(fightKey);
       }
+      renderEventsPanel();
+    }
+
+    function toggleRaceResultSpoiler(resultKey) {
+      if (revealedRaceResults.has(resultKey)) {
+        revealedRaceResults.delete(resultKey);
+      } else {
+        revealedRaceResults.add(resultKey);
+      }
+      renderEventsPanel();
+    }
+
+    function selectSportDay(offset) {
+      state.sportDayOffset = offset;
       renderEventsPanel();
     }
 
@@ -1742,104 +1847,6 @@
       return "";
     }
 
-    function formatScorersList(rawScorers) {
-      if (!Array.isArray(rawScorers) || !rawScorers.length) return "";
-      return rawScorers
-        .map((g) => {
-          if (typeof g === "string") return g.trim();
-          const player = g?.player || g?.scorer || g?.name || "";
-          const min = g?.minute ? ` ${g.minute}` : "";
-          const team = g?.team ? ` (${g.team})` : "";
-          return `${player}${min}${team}`.trim();
-        })
-        .filter(Boolean)
-        .join(", ");
-    }
-
-    async function fetchMatchScorers(match, force = false) {
-      const key = match?.id ? String(match.id) : "";
-      if (!key) return;
-      if (!force && Object.prototype.hasOwnProperty.call(matchScorersCache, key)) {
-        return;
-      }
-      if (matchScorersLoading.has(key)) return;
-
-      matchScorersLoading.add(key);
-      if (state.activeEventHub === "FOOTBALL") {
-        renderEventsPanel();
-      }
-
-      try {
-        const params = new URLSearchParams({
-          id: key,
-          home: match.home || "",
-          away: match.away || "",
-          league: match.league || ""
-        });
-        const res = await fetch(`${MATCH_DETAIL_ENDPOINT}?${params.toString()}&t=${Date.now()}`, {
-          cache: "no-store"
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        matchScorersCache[key] = Array.isArray(data?.scorers) ? data.scorers : [];
-      } catch (e) {
-        matchScorersCache[key] = [];
-      } finally {
-        matchScorersLoading.delete(key);
-        if (state.activeEventHub === "FOOTBALL") {
-          renderEventsPanel();
-        }
-      }
-    }
-
-    async function handleMatchCardClick(event, matchId) {
-      event.stopPropagation();
-      const key = String(matchId || "");
-      if (!key) return;
-      const matchObj = currentRenderedMatches.get(key) || { id: key };
-      await fetchMatchScorers(matchObj, true);
-    }
-
-    function renderScorersSectionHtml(match) {
-      if (match.status === "UPCOMING") {
-        return "";
-      }
-
-      const matchId = match?.id ? String(match.id) : "";
-      const directText = formatScorersList(match?.scorers ?? match?.goals);
-      if (directText) {
-        return `<div class="fb-scorers-row">${directText}</div>`;
-      }
-
-      if (!matchId) {
-        return `<div class="fb-scorers-row">Aucun buteur disponible</div>`;
-      }
-
-      if (matchScorersLoading.has(matchId)) {
-        return `<div class="fb-scorers-row">Chargement des buteurs...</div>`;
-      }
-
-      if (Object.prototype.hasOwnProperty.call(matchScorersCache, matchId)) {
-        const formatted = formatScorersList(matchScorersCache[matchId]);
-        if (formatted) {
-          return `<div class="fb-scorers-row">${formatted}</div>`;
-        }
-        return `
-          <div class="fb-scorers-hint">
-            <span>Aucun buteur disponible pour ce match</span>
-            <span>↻ Actualiser</span>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="fb-scorers-hint">
-          <span>Buteurs</span>
-          <span>Toucher pour afficher</span>
-        </div>
-      `;
-    }
-
     function getParisDayString(dateObj) {
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: "Europe/Paris",
@@ -1847,6 +1854,10 @@
         month: "2-digit",
         day: "2-digit"
       }).format(dateObj);
+    }
+
+    function getTargetParisDayKey(offsetDays = state.sportDayOffset, baseDate = new Date()) {
+      return getParisDayString(getDayDate(offsetDays, baseDate));
     }
 
     function getMatchTimestamp(match) {
@@ -1862,11 +1873,12 @@
       return 0;
     }
 
-    function isTodayMatch(match, todayParisKey) {
-      if (!match?.utcDate) return true;
-      const d = new Date(match.utcDate);
+    function matchesParisDay(item, targetParisKey) {
+      if (item?.dayKey) return item.dayKey === targetParisKey;
+      if (!item?.utcDate) return true;
+      const d = new Date(item.utcDate);
       if (Number.isNaN(d.getTime())) return true;
-      return getParisDayString(d) === todayParisKey;
+      return getParisDayString(d) === targetParisKey;
     }
 
     function formatMatchDayAndTime(match) {
@@ -1893,10 +1905,13 @@
       renderEventsPanel();
     }
 
-    function renderMatchCardHtml(m, leagueName = "") {
-      if (m?.id) {
-        currentRenderedMatches.set(String(m.id), { ...m, league: m.league || leagueName });
-      }
+    function renderFixtureCardHtml(m, options = {}) {
+      const {
+        leagueName = "",
+        showCrests = true,
+        defaultHome = "Participant 1",
+        defaultAway = "Participant 2"
+      } = options;
 
       const isLive = m.status === "LIVE";
       const isFinished = m.status === "FINISHED";
@@ -1908,17 +1923,13 @@
 
       const dayAndTime = formatMatchDayAndTime(m);
       const tvBadge = renderBroadcasterBadge(m, leagueName || m.league || "");
-      const homeName = m.home || "Équipe 1";
-      const awayName = m.away || "Équipe 2";
+      const homeName = m.home || defaultHome;
+      const awayName = m.away || defaultAway;
       const homeLogo = m.homeLogo || m.home_logo || m.homeBadge || m.home_badge || "";
       const awayLogo = m.awayLogo || m.away_logo || m.awayBadge || m.away_badge || "";
-      const scorersHtml = renderScorersSectionHtml(m);
-      const clickAttr = m.status !== "UPCOMING" && m.id
-        ? `onclick="handleMatchCardClick(event, '${String(m.id)}')"`
-        : "";
 
       return `
-        <div class="fb-match-card ${cardClass}" ${clickAttr}>
+        <div class="fb-match-card ${cardClass}">
           <div class="fb-top-row">
             <span class="fb-status-chip ${statusClass}">${statusLabel}</span>
             <div style="display:flex;align-items:center;gap:8px;">
@@ -1929,15 +1940,14 @@
           <div class="fb-fixture-row">
             <div class="fb-team-home" title="${homeName}">
               <span class="fb-team-name">${homeName}</span>
-              ${renderClubCrestHtml(homeName, homeLogo)}
+              ${showCrests ? renderClubCrestHtml(homeName, homeLogo) : ""}
             </div>
             <div class="fb-score">${m.score || "vs"}</div>
             <div class="fb-team-away" title="${awayName}">
-              ${renderClubCrestHtml(awayName, awayLogo)}
+              ${showCrests ? renderClubCrestHtml(awayName, awayLogo) : ""}
               <span class="fb-team-name">${awayName}</span>
             </div>
           </div>
-          ${scorersHtml}
         </div>
       `;
     }
@@ -2252,7 +2262,7 @@
       }
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute("content", normalized === "dark" ? "#11141a" : "#eef2f7");
+        metaTheme.setAttribute("content", normalized === "dark" ? "#101318" : "#eef2f7");
       }
     }
 
@@ -2281,6 +2291,9 @@
         favorites.push(channelId);
       }
       saveFavorites();
+      if (!favorites.length && state.onlyFavs) {
+        state.onlyFavs = false;
+      }
       render();
     }
 
@@ -2350,6 +2363,32 @@
       }
     }
 
+    function renderSportDayTabs(hubKey) {
+      const tabsEl = document.getElementById("sportDayTabs");
+      if (!tabsEl) return;
+
+      const supportsFiveDays = ["FOOTBALL", "TENNIS", "CYCLISME", "BASKET"].includes(hubKey);
+      if (!supportsFiveDays) {
+        tabsEl.classList.add("is-hidden");
+        tabsEl.innerHTML = "";
+        return;
+      }
+
+      tabsEl.classList.remove("is-hidden");
+      const now = new Date();
+      tabsEl.innerHTML = "";
+
+      for (let offset = 0; offset < 5; offset++) {
+        const info = formatShortDayTab(offset, now);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `sport-day-pill ${state.sportDayOffset === offset ? "active" : ""}`;
+        btn.onclick = () => selectSportDay(offset);
+        btn.innerHTML = `<span>${info.main}</span><span class="sport-day-pill-sub">${info.sub}</span>`;
+        tabsEl.appendChild(btn);
+      }
+    }
+
     function extractBroadcaster(item) {
       if (!item) return { label: "", isGuess: false };
       const raw =
@@ -2411,7 +2450,7 @@
       if (footballLoading && !force) return;
       footballLoading = true;
       try {
-        const res = await fetch(`${FOOTBALL_ENDPOINT}?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${FOOTBALL_ENDPOINT}?days=5&t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         footballPayload = await res.json();
       } catch (e) {
@@ -2435,7 +2474,7 @@
       }
 
       try {
-        const res = await fetch(`${endpoint}?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${endpoint}?days=5&t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (Array.isArray(data?.events) && data.events.length > 0) {
@@ -2450,15 +2489,35 @@
       }
     }
 
+    function formatStandingsBlock(rawStandings, fallbackDetail = "") {
+      if (Array.isArray(rawStandings) && rawStandings.length > 0) {
+        return rawStandings
+          .map((row, i) => {
+            if (typeof row === "string") return row.trim();
+            const pos = row.pos || row.rank || row.position || `${i + 1}.`;
+            const name = row.name || row.driver || row.rider || row.team || row.title || "";
+            const extra = row.gap || row.time || row.points ? ` — ${row.gap || row.time || row.points}` : "";
+            return `${pos} ${name}${extra}`.trim();
+          })
+          .filter(Boolean)
+          .join("\n");
+      }
+      if (typeof rawStandings === "string" && rawStandings.trim()) {
+        return rawStandings.trim();
+      }
+      return fallbackDetail || "Classement complet indisponible.";
+    }
+
     function getHubDisplayEvents(hubKey) {
       const liveData = sportHubPayloads[hubKey];
       const fallbackEvents = UPCOMING_EVENTS[hubKey] || [];
       const fallbackBroadcaster = fallbackEvents[0]?.broadcaster || "";
-      const isFiveDaySport = hubKey === "TENNIS" || hubKey === "CYCLISME";
+      const targetParisKey = getTargetParisDayKey(state.sportDayOffset);
+      const isDayFilteredSport = hubKey === "TENNIS" || hubKey === "CYCLISME" || hubKey === "BASKET";
 
       if (liveData && Array.isArray(liveData.events) && liveData.events.length > 0) {
         const mapped = [];
-        for (const ev of liveData.events) {
+        liveData.events.forEach((ev, evIdx) => {
           if (Array.isArray(ev.fights) && ev.fights.length > 0) {
             ev.fights.forEach((f, idx) => {
               const fightKey = `${ev.id || ev.title}_${idx}`;
@@ -2486,61 +2545,71 @@
                 broadcaster: ev.broadcaster || fallbackBroadcaster
               });
             });
-          } else if (isFiveDaySport) {
-            const dayGroup = ev.dayHeader || "À venir";
-            const timeAndTour = [ev.time, ev.league].filter(Boolean).join(" · ");
-            mapped.push({
-              group: dayGroup,
-              when: timeAndTour || ev.when || "",
-              title: ev.title || `${ev.home || ""} vs ${ev.away || ""}`.trim(),
-              detail: ev.detail && ev.detail !== ev.league ? ev.detail : "",
-              score: ev.status === "FINISHED" && ev.score ? ev.score : "",
-              broadcaster: ev.broadcaster || fallbackBroadcaster
-            });
           } else {
+            const rawStandings = ev.standings || ev.ranking || ev.classification || ev.results || null;
+            const hasRaceResultDrawer = (hubKey === "CYCLISME" || hubKey === "F1") &&
+              (Boolean(rawStandings) || ev.isResult === true || ev.status === "FINISHED");
+            const resultKey = `${hubKey}_${ev.id || ev.title || evIdx}`;
+
             mapped.push({
-              group: ev.league || liveData.sport || hubKey,
+              ...ev,
+              resultKey,
+              hasResultDrawer: hasRaceResultDrawer,
+              standingsText: hasRaceResultDrawer
+                ? formatStandingsBlock(rawStandings, ev.detail || ev.location || "")
+                : "",
+              group: isDayFilteredSport
+                ? (ev.dayHeader || ev.league || liveData.sport || hubKey)
+                : (ev.league || liveData.sport || hubKey),
               when: ev.when || formatMatchDayAndTime(ev),
               title: ev.title || `${ev.home || ""} vs ${ev.away || ""}`.trim(),
               detail: ev.detail || ev.location || "",
-              score: ev.status === "FINISHED" && ev.score ? ev.score : "",
+              score: ev.score || (ev.status === "FINISHED" ? "Terminé" : ""),
               broadcaster: ev.broadcaster || fallbackBroadcaster
             });
           }
-        }
+        });
+
+        const filtered = isDayFilteredSport
+          ? mapped.filter((item) => matchesParisDay(item, targetParisKey))
+          : mapped;
+
         return {
-          items: mapped,
+          items: filtered,
           isLiveApi: true,
           updatedAt: liveData.updatedAt || ""
         };
       }
 
+      const filteredFallback = isDayFilteredSport
+        ? fallbackEvents.filter((item) => matchesParisDay(item, targetParisKey))
+        : fallbackEvents;
+
       return {
-        items: fallbackEvents,
+        items: filteredFallback,
         isLiveApi: false,
         updatedAt: ""
       };
     }
 
     function renderFootballContent(listEl, subtitleEl) {
-      currentRenderedMatches.clear();
-
+      const dayLabel = formatFullDayLabel(state.sportDayOffset);
       const updatedTxt = footballPayload?.updatedAt
-        ? `Matchs du jour · Maj ${new Date(footballPayload.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
-        : "Matchs du jour · 6 championnats";
+        ? `${dayLabel} · Maj ${new Date(footballPayload.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
+        : `${dayLabel} · 6 championnats`;
       subtitleEl.textContent = updatedTxt;
 
       if (!footballPayload) {
-        listEl.innerHTML = `<div class="empty-state">Chargement des compétitions du jour...</div>`;
+        listEl.innerHTML = `<div class="empty-state">Chargement des compétitions...</div>`;
         return;
       }
 
-      const todayParisKey = getParisDayString(new Date());
-      let totalFinishedToday = 0;
+      const selectedParisKey = getTargetParisDayKey(state.sportDayOffset);
+      let totalFinishedDay = 0;
 
       const leagueEntries = FOOTBALL_LEAGUES.map((league) => {
         const rawMatches = (footballPayload?.competitions?.[league] || [])
-          .filter((m) => isTodayMatch(m, todayParisKey))
+          .filter((m) => matchesParisDay(m, selectedParisKey))
           .map((m) => ({ ...m, league }));
 
         const liveMatches = rawMatches
@@ -2555,7 +2624,7 @@
           .filter((m) => m.status === "FINISHED")
           .sort((a, b) => getMatchTimestamp(b) - getMatchTimestamp(a));
 
-        totalFinishedToday += finishedMatches.length;
+        totalFinishedDay += finishedMatches.length;
 
         const visibleCount = state.showFinishedToday
           ? liveMatches.length + upcomingMatches.length + finishedMatches.length
@@ -2571,10 +2640,10 @@
         };
       });
 
-      const finishedBtnHtml = totalFinishedToday > 0
+      const finishedBtnHtml = totalFinishedDay > 0
         ? `<div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
             <button type="button" class="finished-toggle-btn ${state.showFinishedToday ? "active" : ""}" onclick="toggleShowFinishedToday()">
-              ${state.showFinishedToday ? `Masquer terminés (${totalFinishedToday})` : `Afficher terminés (${totalFinishedToday})`}
+              ${state.showFinishedToday ? `Masquer terminés (${totalFinishedDay})` : `Afficher terminés (${totalFinishedDay})`}
             </button>
            </div>`
         : "";
@@ -2586,28 +2655,28 @@
         if (liveMatches.length) {
           matchesBodyHtml += `
             <div class="fb-section-heading is-live">En direct (${liveMatches.length})</div>
-            ${liveMatches.map((m) => renderMatchCardHtml(m, league)).join("")}
+            ${liveMatches.map((m) => renderFixtureCardHtml(m, { leagueName: league, showCrests: true })).join("")}
           `;
         }
 
         if (upcomingMatches.length) {
           matchesBodyHtml += `
-            <div class="fb-section-heading is-upcoming">À venir aujourd'hui (${upcomingMatches.length})</div>
-            ${upcomingMatches.map((m) => renderMatchCardHtml(m, league)).join("")}
+            <div class="fb-section-heading is-upcoming">À venir (${upcomingMatches.length})</div>
+            ${upcomingMatches.map((m) => renderFixtureCardHtml(m, { leagueName: league, showCrests: true })).join("")}
           `;
         }
 
         if (state.showFinishedToday && finishedMatches.length) {
           matchesBodyHtml += `
-            <div class="fb-section-heading is-finished">Terminés aujourd'hui (${finishedMatches.length})</div>
-            ${finishedMatches.map((m) => renderMatchCardHtml(m, league)).join("")}
+            <div class="fb-section-heading is-finished">Terminés (${finishedMatches.length})</div>
+            ${finishedMatches.map((m) => renderFixtureCardHtml(m, { leagueName: league, showCrests: true })).join("")}
           `;
         }
 
         if (!matchesBodyHtml) {
           matchesBodyHtml = finishedMatches.length
             ? `<div class="event-detail">Les matchs terminés sont masqués.</div>`
-            : `<div class="event-detail">Aucun match prévu aujourd'hui.</div>`;
+            : `<div class="event-detail">Aucun match prévu sur cette journée.</div>`;
         }
 
         return `
@@ -2635,12 +2704,55 @@
       listEl.innerHTML = `${finishedBtnHtml}<div class="fb-leagues-list">${listHtml}</div>`;
     }
 
+    function renderMatchUpSportList(hubKey, items, showCrests) {
+      if (!items.length) {
+        return `<div class="empty-state">Aucun match prévu sur cette journée.</div>`;
+      }
+
+      let html = "";
+      let lastGroup = "";
+      for (const ev of items) {
+        if (ev.group && ev.group !== lastGroup) {
+          html += `<div class="event-group-label">${ev.group}</div>`;
+          lastGroup = ev.group;
+        }
+        const hasTeams = Boolean(ev.home && ev.away);
+        if (hasTeams) {
+          html += renderFixtureCardHtml(ev, {
+            leagueName: ev.league || "",
+            showCrests,
+            defaultHome: ev.home,
+            defaultAway: ev.away
+          });
+        } else {
+          const tvBadge = renderBroadcasterBadge(ev);
+          html += `
+            <div class="event-card">
+              <div class="event-card-top">
+                <div>
+                  ${ev.when ? `<div class="event-when">${ev.when}</div>` : ""}
+                  <div class="event-name">${ev.title}</div>
+                </div>
+                <div class="event-meta-right">
+                  ${ev.score ? `<span class="event-score-pill">${ev.score}</span>` : ""}
+                  ${tvBadge}
+                </div>
+              </div>
+              ${ev.detail ? `<div class="event-detail">${ev.detail}</div>` : ""}
+            </div>
+          `;
+        }
+      }
+      return html;
+    }
+
     function toggleHubEvents(hub) {
       if (state.activeEventHub === hub) {
         closeEventsPanel();
         return;
       }
       state.activeEventHub = hub;
+      state.sportDayOffset = 0;
       if (hub === "FOOTBALL") {
         syncFootballFeed(false);
       } else if (SPORT_HUB_ENDPOINTS[hub]) {
@@ -2670,16 +2782,18 @@
         return;
       }
 
+      renderSportDayTabs(state.activeEventHub);
+
       if (state.activeEventHub === "FOOTBALL") {
         titleEl.textContent = "Football — Compétitions";
         renderFootballContent(listEl, subtitleEl);
       } else {
         const titles = {
-          F1: "Formule 1 — Résultats (48h) & Prochain GP",
+          F1: "Formule 1 — Classements & Prochain GP",
           UFC: "UFC — Résultats (48h) & Prochains combats",
-          TENNIS: "Tennis — Programme sur 5 jours & Résultats",
-          CYCLISME: "Cyclisme — Programme sur 5 jours & Résultats",
-          BASKET: "Basket — Programme & Résultats"
+          TENNIS: "Tennis — Matchs & Résultats sur 5 jours",
+          CYCLISME: "Cyclisme — Classements & Courses sur 5 jours",
+          BASKET: "Basket — Matchs & Résultats sur 5 jours"
         };
         titleEl.textContent = titles[state.activeEventHub] || state.activeEventHub;
 
@@ -2688,11 +2802,14 @@
           listEl.innerHTML = `<div class="empty-state">Chargement des événements...</div>`;
         } else {
           const { items, isLiveApi, updatedAt } = getHubDisplayEvents(state.activeEventHub);
-          const baseSub = (state.activeEventHub === "TENNIS" || state.activeEventHub === "CYCLISME")
-            ? "Aujourd'hui + 4 jours suivants (heure de Paris)"
-            : (state.activeEventHub === "UFC"
-              ? "Résultats affichés 48h après fin · Appuyer sur « Voir résultat »"
-              : "Horaires en heure de Paris");
+          const dayPrefix = ["TENNIS", "CYCLISME", "BASKET"].includes(state.activeEventHub)
+            ? `${formatFullDayLabel(state.sportDayOffset)} · `
+            : "";
+          const baseSub = state.activeEventHub === "UFC"
+            ? "Résultats affichés 48h après fin · Appuyer sur « Voir résultat »"
+            : ((state.activeEventHub === "F1" || state.activeEventHub === "CYCLISME")
+              ? `${dayPrefix}Appuyer sur « Résultat » pour le classement`
+              : `${dayPrefix}Horaires en heure de Paris`);
 
           if (isLiveApi && updatedAt) {
             const majTxt = new Date(updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
@@ -2701,45 +2818,70 @@
             subtitleEl.textContent = baseSub;
           }
 
-          let html = "";
-          let lastGroup = "";
-          for (const ev of items) {
-            if (ev.group && ev.group !== lastGroup) {
-              html += `<div class="event-group-label">${ev.group}</div>`;
-              lastGroup = ev.group;
-            }
-            const tvBadge = renderBroadcasterBadge(ev);
-            const isSpoilerCard = Boolean(ev.isUfcSpoiler && ev.fightKey);
-            const isRevealed = isSpoilerCard && revealedUfcFights.has(ev.fightKey);
+          if (state.activeEventHub === "TENNIS") {
+            listEl.innerHTML = renderMatchUpSportList("TENNIS", items, false);
+          } else if (state.activeEventHub === "BASKET") {
+            listEl.innerHTML = renderMatchUpSportList("BASKET", items, true);
+          } else {
+            let html = "";
+            let lastGroup = "";
+            for (const ev of items) {
+              if (ev.group && ev.group !== lastGroup) {
+                html += `<div class="event-group-label">${ev.group}</div>`;
+                lastGroup = ev.group;
+              }
+              const tvBadge = renderBroadcasterBadge(ev);
+              const isSpoilerCard = Boolean(ev.isUfcSpoiler && ev.fightKey);
+              const isRevealedSpoiler = isSpoilerCard && revealedUfcFights.has(ev.fightKey);
 
-            const displayedTitle = isSpoilerCard && !isRevealed ? ev.neutralTitle : ev.title;
-            const displayedDetail = isSpoilerCard && !isRevealed ? "" : (ev.detail || "");
-            const scoreBadge = (!isSpoilerCard || isRevealed) && ev.score
-              ? `<span class="event-score-pill">${ev.score}</span>`
-              : "";
-            const spoilerBtn = isSpoilerCard
-              ? `<button type="button" class="spoiler-reveal-btn" onclick="toggleUfcFightSpoiler('${ev.fightKey.replace(/'/g, "\\'")}')">
-                  ${isRevealed ? "Masquer" : "👁️ Voir résultat"}
-                </button>`
-              : "";
+              const hasRaceResult = Boolean(ev.hasResultDrawer && ev.resultKey);
+              const isRaceRevealed = hasRaceResult && revealedRaceResults.has(ev.resultKey);
 
-            html += `
-              <div class="event-card">
-                <div>
-                  ${ev.when ? `<div class="event-when">${ev.when}</div>` : ""}
-                  <div class="event-name">${displayedTitle}</div>
+              const displayedTitle = isSpoilerCard && !isRevealedSpoiler ? ev.neutralTitle : ev.title;
+              const displayedDetail = hasRaceResult
+                ? (isRaceRevealed ? "" : (ev.detail || ""))
+                : (isSpoilerCard && !isRevealedSpoiler ? "" : (ev.detail || ""));
+
+              const scoreBadge = (!hasRaceResult && (!isSpoilerCard || isRevealedSpoiler) && ev.score)
+                ? `<span class="event-score-pill">${ev.score}</span>`
+                : "";
+
+              let actionBtn = "";
+              if (isSpoilerCard) {
+                actionBtn = `<button type="button" class="spoiler-reveal-btn ${isRevealedSpoiler ? "is-open" : ""}" onclick="toggleUfcFightSpoiler('${ev.fightKey.replace(/'/g, "\\'")}')">
+                  ${isRevealedSpoiler ? "Masquer" : "Résultat"}
+                </button>`;
+              } else if (hasRaceResult) {
+                actionBtn = `<button type="button" class="spoiler-reveal-btn ${isRaceRevealed ? "is-open" : ""}" onclick="toggleRaceResultSpoiler('${ev.resultKey.replace(/'/g, "\\'")}')">
+                  ${isRaceRevealed ? "Masquer" : "Résultat"}
+                </button>`;
+              }
+
+              const standingsHtml = hasRaceResult && isRaceRevealed
+                ? `<div class="standings-box">${ev.standingsText}</div>`
+                : "";
+
+              html += `
+                <div class="event-card">
+                  <div class="event-card-top">
+                    <div>
+                      ${ev.when ? `<div class="event-when">${ev.when}</div>` : ""}
+                      <div class="event-name">${displayedTitle}</div>
+                    </div>
+                    <div class="event-meta-right">
+                      ${actionBtn}
+                      ${scoreBadge}
+                      ${tvBadge}
+                    </div>
+                  </div>
                   ${displayedDetail ? `<div class="event-detail">${displayedDetail}</div>` : ""}
+                  ${standingsHtml}
                 </div>
-                <div class="event-meta-right">
-                  ${spoilerBtn}
-                  ${scoreBadge}
-                  ${tvBadge}
-                </div>
-              </div>
-            `;
-          }
+              `;
+            }
 
-          listEl.innerHTML = html || `<div class="empty-state">Aucun événement programmé pour le moment.</div>`;
+            listEl.innerHTML = html || `<div class="empty-state">Aucun événement programmé sur cette période.</div>`;
+          }
         }
       }
 
