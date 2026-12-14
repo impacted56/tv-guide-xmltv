@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T07:25:48.446639+00:00",
+  "updatedAt": "2026-12-14T23:48:53.273613+00:00",
   "F1": [],
   "UFC": [
     {
@@ -28,14 +28,14 @@
     },
     {
       "group": "UFC Fight Night · American Airlines Center, \n    Dallas\nUnited States (Dim. 17 janv. · 05h00 FR)",
-      "when": "Carte principale · Heavyweight Bout",
-      "title": "Ryan Spann vs. Louie Sutherland",
+      "when": "Carte principale · Lightweight Bout",
+      "title": "Diego Ferreira vs. MarQuel Mederos",
       "detail": "American Airlines Center, \n    Dallas\nUnited States · Dim. 17 janv. · 05h00 FR"
     },
     {
       "group": "UFC Fight Night · American Airlines Center, \n    Dallas\nUnited States (Dim. 17 janv. · 05h00 FR)",
-      "when": "Carte principale · Heavyweight Bout",
-      "title": "Kennedy Nzechukwu vs. Elisha Ellison",
+      "when": "Carte principale · Lightweight Bout",
+      "title": "Magomed Zaynukov vs. Piero Guaylupo",
       "detail": "American Airlines Center, \n    Dallas\nUnited States · Dim. 17 janv. · 05h00 FR"
     }
   ]
