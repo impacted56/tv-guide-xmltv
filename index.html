@@ -210,7 +210,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: visible;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      overflow: hidden;
       transition: transform 0.16s ease;
     }
 
@@ -221,8 +222,8 @@
     .hub-bg {
       position: relative;
       z-index: 1;
-      width: 112px;
-      height: 122px;
+      width: 114px;
+      height: 126px;
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center center;
@@ -240,12 +241,12 @@
 
     html:not([data-theme="light"]) .hub-card .hub-bg,
     html[data-theme="dark"] .hub-card .hub-bg {
-      filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95));
+      filter: drop-shadow(0 0 0.8px rgba(255, 255, 255, 0.9));
     }
 
     html:not([data-theme="light"]) .hub-card.active .hub-bg,
     html[data-theme="dark"] .hub-card.active .hub-bg {
-      filter: drop-shadow(0 0 1.2px #ffffff) drop-shadow(0 0 10px rgba(125, 169, 255, 0.75));
+      filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 8px rgba(125, 169, 255, 0.75));
     }
 
     .hub-card:hover .hub-bg,
@@ -980,8 +981,8 @@
       }
 
       .hub-bg {
-        width: 94px;
-        height: 102px;
+        width: 96px;
+        height: 108px;
       }
 
       .channel-card {
