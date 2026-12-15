@@ -200,7 +200,7 @@
 
     .hub-card {
       position: relative;
-      height: 110px;
+      height: 114px;
       border: none;
       box-shadow: none;
       background-color: transparent;
@@ -212,13 +212,13 @@
       transition: transform 0.16s ease;
     }
 
-    /* Filet blanc ultra-fin (~0.5 px) autour de l'hexagone en mode sombre */
+    /* Fin liseré blanc extérieur en mode sombre uniquement */
     .hub-card::before {
       content: "";
       position: absolute;
-      width: 102px;
-      height: 110px;
-      background: rgba(255, 255, 255, 0.85);
+      width: 98px;
+      height: 106px;
+      background: rgba(255, 255, 255, 0.92);
       clip-path: polygon(50% 2%, 96% 26%, 96% 74%, 50% 98%, 4% 74%, 4% 26%);
       opacity: 0;
       transform: scale(1);
@@ -226,17 +226,16 @@
       pointer-events: none;
     }
 
-    /* Logo découpé en hexagone agrandi */
     .hub-bg {
       position: relative;
       z-index: 1;
-      width: 102px;
-      height: 110px;
+      width: 98px;
+      height: 106px;
       background-size: cover;
       background-repeat: no-repeat;
       background-position: center;
       clip-path: polygon(50% 2%, 96% 26%, 96% 74%, 50% 98%, 4% 74%, 4% 26%);
-      transform: scale(0.996);
+      transform: scale(1);
       pointer-events: none;
       transition: transform 0.16s ease;
     }
@@ -247,6 +246,22 @@
     .hub-card.cyclisme .hub-bg { background-image: url("./cyclisme_background.png"); }
     .hub-card.basket .hub-bg { background-image: url("./basket_background.png"); }
 
+    html:not([data-theme="light"]) .hub-card::before,
+    html[data-theme="dark"] .hub-card::before {
+      opacity: 1;
+    }
+
+    html:not([data-theme="light"]) .hub-card .hub-bg,
+    html[data-theme="dark"] .hub-card .hub-bg {
+      transform: scale(0.992);
+    }
+
+    html:not([data-theme="light"]) .hub-card.active::before,
+    html[data-theme="dark"] .hub-card.active::before {
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(125, 169, 255, 0.65);
+    }
+
     .hub-card:hover .hub-bg,
     .hub-card.active .hub-bg {
       transform: scale(1.04);
@@ -254,7 +269,7 @@
 
     .hub-card:hover::before,
     .hub-card.active::before {
-      transform: scale(1.044);
+      transform: scale(1.048);
     }
 
     .hub-card:active .hub-bg {
@@ -262,18 +277,7 @@
     }
 
     .hub-card:active::before {
-      transform: scale(0.954);
-    }
-
-    html:not([data-theme="light"]) .hub-card::before,
-    html[data-theme="dark"] .hub-card::before {
-      opacity: 1;
-    }
-
-    html:not([data-theme="light"]) .hub-card.active::before,
-    html[data-theme="dark"] .hub-card.active::before {
-      background: #ffffff;
-      box-shadow: 0 0 12px rgba(125, 169, 255, 0.65);
+      transform: scale(0.958);
     }
 
     .settings-icon-btn {
@@ -995,13 +999,13 @@
 
     @media (max-width: 640px) {
       .hub-card {
-        height: 94px;
+        height: 96px;
       }
 
       .hub-card::before,
       .hub-bg {
-        width: 84px;
-        height: 92px;
+        width: 82px;
+        height: 90px;
       }
 
       .channel-card {
@@ -2508,7 +2512,7 @@
             mapped.push({
               ...ev,
               resultKey,
-              hasResultDrawer: hasRaceResultDrawer,
+              hasRaceResultDrawer: hasRaceResultDrawer,
               standingsText: hasRaceResultDrawer
                 ? formatStandingsBlock(rawStandings, ev.detail || ev.location || "")
                 : "",
