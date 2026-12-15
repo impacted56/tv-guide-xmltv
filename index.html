@@ -228,17 +228,18 @@
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
-      transition: filter 0.22s ease, mix-blend-mode 0.22s ease;
     }
 
     html[data-theme="dark"] .sports-banner-img {
+      content: url("./sports-banner.png");
       mix-blend-mode: lighten;
       filter: contrast(1.05);
     }
 
     html[data-theme="light"] .sports-banner-img {
-      mix-blend-mode: multiply;
-      filter: contrast(1.04);
+      content: url("./sports-banner-light.png");
+      mix-blend-mode: normal;
+      filter: none;
     }
 
     .hubs {
@@ -1304,7 +1305,7 @@
     <div class="sports-top-bar">
       <div class="sports-banner-wrap">
         <img
-          src="./sports-banner.png"
+          src="./sports-banner-light.png"
           alt="Sports : Foot, UFC, Formule 1, Vélo, NBA"
           class="sports-banner-img"
         />
