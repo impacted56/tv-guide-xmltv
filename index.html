@@ -41,6 +41,8 @@
       --dock-tab-bg: #171f2e;
       --dock-tab-border: rgba(148, 163, 184, 0.16);
       --dock-tab-text: #cbd5e1;
+      --banner-bg: var(--surface);
+      --banner-border: rgba(125, 169, 255, 0.22);
     }
 
     html[data-theme="light"] {
@@ -73,6 +75,8 @@
       --dock-tab-bg: #202a3b;
       --dock-tab-border: rgba(255, 255, 255, 0.10);
       --dock-tab-text: #cbd5e1;
+      --banner-bg: #ffffff;
+      --banner-border: #d8dee8;
     }
 
     *, *::before, *::after {
@@ -197,18 +201,19 @@
       max-height: 175px;
       border-radius: 18px;
       overflow: hidden;
-      background-color: #13161b;
+      background-color: var(--banner-bg);
+      border: 1px solid var(--banner-border);
+      box-shadow: var(--shadow-card);
       transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
     }
 
-    html[data-theme="light"] .sports-banner-wrap {
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    html[data-theme="dark"] .sports-banner-wrap {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-elevated) 100%);
     }
 
-    html[data-theme="dark"] .sports-banner-wrap {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+    html[data-theme="light"] .sports-banner-wrap {
+      background-color: #ffffff;
+      border: 1px solid #d8dee8;
     }
 
     .sports-banner-img {
@@ -223,6 +228,17 @@
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
+      transition: filter 0.22s ease, mix-blend-mode 0.22s ease;
+    }
+
+    html[data-theme="dark"] .sports-banner-img {
+      mix-blend-mode: lighten;
+      filter: contrast(1.05);
+    }
+
+    html[data-theme="light"] .sports-banner-img {
+      mix-blend-mode: multiply;
+      filter: contrast(1.04);
     }
 
     .hubs {
@@ -248,17 +264,26 @@
       transition: background-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .hub-card:hover {
-      background: rgba(255, 255, 255, 0.06);
+    html[data-theme="dark"] .hub-card:hover {
+      background: rgba(125, 169, 255, 0.08);
+    }
+
+    html[data-theme="light"] .hub-card:hover {
+      background: rgba(37, 84, 217, 0.06);
     }
 
     .hub-card:active {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(125, 169, 255, 0.15);
     }
 
-    .hub-card.active {
+    html[data-theme="dark"] .hub-card.active {
       background: rgba(125, 169, 255, 0.14);
-      box-shadow: inset 0 -3px 0 #ffffff;
+      box-shadow: inset 0 -3px 0 #7da9ff;
+    }
+
+    html[data-theme="light"] .hub-card.active {
+      background: rgba(37, 84, 217, 0.10);
+      box-shadow: inset 0 -3px 0 #2554d9;
     }
 
     .hub-card:focus-visible {
@@ -1280,14 +1305,14 @@
       <div class="sports-banner-wrap">
         <img
           src="./sports-banner.png"
-          alt="Sports : Football, UFC, Formule 1, Cyclisme, NBA"
+          alt="Sports : Foot, UFC, Formule 1, Vélo, NBA"
           class="sports-banner-img"
         />
         <section class="hubs" aria-label="Sports">
-          <button type="button" class="hub-card" id="hub-football" aria-label="Football" onclick="toggleHubEvents('FOOTBALL')"></button>
+          <button type="button" class="hub-card" id="hub-football" aria-label="Foot" onclick="toggleHubEvents('FOOTBALL')"></button>
           <button type="button" class="hub-card" id="hub-ufc" aria-label="UFC" onclick="toggleHubEvents('UFC')"></button>
           <button type="button" class="hub-card" id="hub-f1" aria-label="Formule 1" onclick="toggleHubEvents('F1')"></button>
-          <button type="button" class="hub-card" id="hub-cyclisme" aria-label="Cyclisme" onclick="toggleHubEvents('CYCLISME')"></button>
+          <button type="button" class="hub-card" id="hub-cyclisme" aria-label="Vélo" onclick="toggleHubEvents('CYCLISME')"></button>
           <button type="button" class="hub-card" id="hub-basket" aria-label="Basket" onclick="toggleHubEvents('BASKET')"></button>
         </section>
       </div>
