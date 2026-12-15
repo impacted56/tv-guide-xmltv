@@ -200,7 +200,7 @@
 
     .hub-card {
       position: relative;
-      height: 88px;
+      height: 102px;
       border: none;
       box-shadow: none;
       background-color: transparent;
@@ -212,16 +212,16 @@
       transition: transform 0.16s ease;
     }
 
-    /* Couche contour blanc hexagonal (visible uniquement en mode sombre) */
+    /* Contour blanc très fin (~1 px) autour de l'hexagone en mode sombre */
     .hub-card::before {
       content: "";
       position: absolute;
-      width: 78px;
-      height: 86px;
+      width: 92px;
+      height: 100px;
       background: rgba(255, 255, 255, 0.92);
       clip-path: polygon(50% 2%, 96% 26%, 96% 74%, 50% 98%, 4% 74%, 4% 26%);
       opacity: 0;
-      transform: scale(1.03);
+      transform: scale(1);
       transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
       pointer-events: none;
     }
@@ -230,13 +230,13 @@
     .hub-bg {
       position: relative;
       z-index: 1;
-      width: 78px;
-      height: 86px;
+      width: 92px;
+      height: 100px;
       background-size: cover;
       background-repeat: no-repeat;
       background-position: center;
       clip-path: polygon(50% 2%, 96% 26%, 96% 74%, 50% 98%, 4% 74%, 4% 26%);
-      transform: scale(1.03);
+      transform: scale(0.992);
       pointer-events: none;
       transition: transform 0.16s ease;
     }
@@ -248,15 +248,21 @@
     .hub-card.basket .hub-bg { background-image: url("./basket_background.png"); }
 
     .hub-card:hover .hub-bg,
-    .hub-card:hover::before,
-    .hub-card.active .hub-bg,
-    .hub-card.active::before {
-      transform: scale(1.08);
+    .hub-card.active .hub-bg {
+      transform: scale(1.04);
     }
 
-    .hub-card:active .hub-bg,
+    .hub-card:hover::before,
+    .hub-card.active::before {
+      transform: scale(1.048);
+    }
+
+    .hub-card:active .hub-bg {
+      transform: scale(0.95);
+    }
+
     .hub-card:active::before {
-      transform: scale(0.98);
+      transform: scale(0.958);
     }
 
     html:not([data-theme="light"]) .hub-card::before,
@@ -989,13 +995,13 @@
 
     @media (max-width: 640px) {
       .hub-card {
-        height: 76px;
+        height: 88px;
       }
 
       .hub-card::before,
       .hub-bg {
-        width: 64px;
-        height: 72px;
+        width: 76px;
+        height: 84px;
       }
 
       .channel-card {
