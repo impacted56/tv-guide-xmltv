@@ -200,7 +200,7 @@
 
     .hub-card {
       position: relative;
-      height: 102px;
+      height: 110px;
       border: none;
       box-shadow: none;
       background-color: transparent;
@@ -212,13 +212,13 @@
       transition: transform 0.16s ease;
     }
 
-    /* Contour blanc très fin (~1 px) autour de l'hexagone en mode sombre */
+    /* Filet blanc ultra-fin (~0.5 px) autour de l'hexagone en mode sombre */
     .hub-card::before {
       content: "";
       position: absolute;
-      width: 92px;
-      height: 100px;
-      background: rgba(255, 255, 255, 0.92);
+      width: 102px;
+      height: 110px;
+      background: rgba(255, 255, 255, 0.85);
       clip-path: polygon(50% 2%, 96% 26%, 96% 74%, 50% 98%, 4% 74%, 4% 26%);
       opacity: 0;
       transform: scale(1);
@@ -226,17 +226,17 @@
       pointer-events: none;
     }
 
-    /* Logo découpé en hexagone sans carré blanc autour */
+    /* Logo découpé en hexagone agrandi */
     .hub-bg {
       position: relative;
       z-index: 1;
-      width: 92px;
-      height: 100px;
+      width: 102px;
+      height: 110px;
       background-size: cover;
       background-repeat: no-repeat;
       background-position: center;
       clip-path: polygon(50% 2%, 96% 26%, 96% 74%, 50% 98%, 4% 74%, 4% 26%);
-      transform: scale(0.992);
+      transform: scale(0.996);
       pointer-events: none;
       transition: transform 0.16s ease;
     }
@@ -254,7 +254,7 @@
 
     .hub-card:hover::before,
     .hub-card.active::before {
-      transform: scale(1.048);
+      transform: scale(1.044);
     }
 
     .hub-card:active .hub-bg {
@@ -262,7 +262,7 @@
     }
 
     .hub-card:active::before {
-      transform: scale(0.958);
+      transform: scale(0.954);
     }
 
     html:not([data-theme="light"]) .hub-card::before,
@@ -995,13 +995,13 @@
 
     @media (max-width: 640px) {
       .hub-card {
-        height: 88px;
+        height: 94px;
       }
 
       .hub-card::before,
       .hub-bg {
-        width: 76px;
-        height: 84px;
+        width: 84px;
+        height: 92px;
       }
 
       .channel-card {
