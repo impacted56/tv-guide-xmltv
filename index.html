@@ -200,37 +200,55 @@
 
     .hub-card {
       position: relative;
-      height: 128px;
+      height: 124px;
       width: 100%;
       border: none;
       box-shadow: none;
-      background-color: transparent;
+      background: transparent;
       padding: 0;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-      overflow: hidden;
+      overflow: visible;
       transition: transform 0.16s ease;
     }
 
     .hub-card::before {
-      content: none;
+      content: "";
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      background: transparent;
+      clip-path: polygon(50% 10%, 84% 30%, 84% 70%, 50% 90%, 16% 70%, 16% 30%);
+      transform: scale(1.09);
+      z-index: 0;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+
+    html:not([data-theme="light"]) .hub-card::before,
+    html[data-theme="dark"] .hub-card::before {
+      background: #ffffff;
+    }
+
+    html:not([data-theme="light"]) .hub-card.active::before,
+    html[data-theme="dark"] .hub-card.active::before {
+      background: #7da9ff;
+      transform: scale(1.13);
     }
 
     .hub-bg {
       position: relative;
       z-index: 1;
-      width: 114px;
-      height: 126px;
+      width: 112px;
+      height: 112px;
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center center;
-      transform: scale(1);
-      filter: none;
+      clip-path: polygon(50% 10%, 84% 30%, 84% 70%, 50% 90%, 16% 70%, 16% 30%);
+      transform: scale(1.28);
       pointer-events: none;
-      transition: transform 0.16s ease, filter 0.18s ease;
+      transition: transform 0.16s ease;
     }
 
     .hub-card.football .hub-bg { background-image: url("./football_background.png"); }
@@ -239,23 +257,13 @@
     .hub-card.cyclisme .hub-bg { background-image: url("./cyclisme_background.png"); }
     .hub-card.basket .hub-bg { background-image: url("./basket_background.png"); }
 
-    html:not([data-theme="light"]) .hub-card .hub-bg,
-    html[data-theme="dark"] .hub-card .hub-bg {
-      filter: drop-shadow(0 0 0.8px rgba(255, 255, 255, 0.9));
-    }
-
-    html:not([data-theme="light"]) .hub-card.active .hub-bg,
-    html[data-theme="dark"] .hub-card.active .hub-bg {
-      filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 8px rgba(125, 169, 255, 0.75));
-    }
-
     .hub-card:hover .hub-bg,
     .hub-card.active .hub-bg {
-      transform: scale(1.05);
+      transform: scale(1.33);
     }
 
     .hub-card:active .hub-bg {
-      transform: scale(0.96);
+      transform: scale(1.23);
     }
 
     .settings-icon-btn {
@@ -977,12 +985,13 @@
 
     @media (max-width: 640px) {
       .hub-card {
-        height: 108px;
+        height: 102px;
       }
 
+      .hub-card::before,
       .hub-bg {
-        width: 96px;
-        height: 108px;
+        width: 92px;
+        height: 92px;
       }
 
       .channel-card {
