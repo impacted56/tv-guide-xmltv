@@ -1,12 +1,11 @@
-const CACHE_NAME = "guide-tv-v2";
+const CACHE_NAME = "guide-tv-v3";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
-  "./f1_background.png",
-  "./ufc_background.png"
+  "./sports-banner.png"
 ];
 
 self.addEventListener("install", (event) => {
