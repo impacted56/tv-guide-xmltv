@@ -125,7 +125,7 @@
       background-image: var(--bg-glow);
       background-attachment: fixed;
       color: var(--text-primary);
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 100px;
+      padding: 0 14px 100px;
       line-height: 1.45;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
@@ -141,6 +141,19 @@
     .app {
       max-width: 960px;
       margin: 0 auto;
+    }
+
+    .sticky-top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
     }
 
     .btn {
@@ -194,7 +207,7 @@
       box-shadow: var(--shadow-card);
       border-radius: 16px;
       padding: 16px 18px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .settings-panel.open {
@@ -224,7 +237,7 @@
 
     /* --- BANNIÈRE UNIQUE DES 5 SPORTS --- */
     .sports-top-bar {
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .sports-banner-wrap {
@@ -795,7 +808,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
 
     .filter-bar {
@@ -1349,38 +1362,44 @@
 </head>
 <body>
   <div class="app">
-    <div class="sports-top-bar">
-      <div class="sports-banner-wrap">
-        <img
-          src="./sports-banner-light.png"
-          alt="Sports : Foot, UFC, Formule 1, Vélo, NBA"
-          class="sports-banner-img"
-        />
-        <section class="hubs" aria-label="Sports">
-          <button type="button" class="hub-card" id="hub-football" aria-label="Foot" onclick="toggleHubEvents('FOOTBALL')"></button>
-          <button type="button" class="hub-card" id="hub-ufc" aria-label="UFC" onclick="toggleHubEvents('UFC')"></button>
-          <button type="button" class="hub-card" id="hub-f1" aria-label="Formule 1" onclick="toggleHubEvents('F1')"></button>
-          <button type="button" class="hub-card" id="hub-cyclisme" aria-label="Vélo" onclick="toggleHubEvents('CYCLISME')"></button>
-          <button type="button" class="hub-card" id="hub-basket" aria-label="Basket" onclick="toggleHubEvents('BASKET')"></button>
-        </section>
-      </div>
-    </div>
-
-    <div class="settings-panel" id="settingsPanel">
-      <div class="settings-row">
-        <div>
-          <div class="brand-font" style="font-weight: 700; font-size: 0.98rem;">Thème de l'interface</div>
-          <div style="font-size: 0.82rem; color: var(--text-secondary);">Basculer entre le mode clair et le mode sombre</div>
+    <div class="sticky-top-header">
+      <div class="sports-top-bar">
+        <div class="sports-banner-wrap">
+          <img
+            src="./sports-banner-light.png"
+            alt="Sports : Foot, UFC, Formule 1, Vélo, NBA"
+            class="sports-banner-img"
+          />
+          <section class="hubs" aria-label="Sports">
+            <button type="button" class="hub-card" id="hub-football" aria-label="Foot" onclick="toggleHubEvents('FOOTBALL')"></button>
+            <button type="button" class="hub-card" id="hub-ufc" aria-label="UFC" onclick="toggleHubEvents('UFC')"></button>
+            <button type="button" class="hub-card" id="hub-f1" aria-label="Formule 1" onclick="toggleHubEvents('F1')"></button>
+            <button type="button" class="hub-card" id="hub-cyclisme" aria-label="Vélo" onclick="toggleHubEvents('CYCLISME')"></button>
+            <button type="button" class="hub-card" id="hub-basket" aria-label="Basket" onclick="toggleHubEvents('BASKET')"></button>
+          </section>
         </div>
-        <button class="btn btn-primary" id="themeBtn" type="button" onclick="toggleTheme()">
-          🌙 Passer en mode sombre
-        </button>
       </div>
-      <div class="xmltv-status-bar">
-        <span id="xmltvStatus">Source : ./filtered_tv_guide.xml.gz</span>
-        <button class="btn" type="button" style="padding: 6px 12px; font-size: 0.78rem;" onclick="syncXmltvFeed(true)">
-          ↻ Actualiser les programmes
-        </button>
+
+      <div class="settings-panel" id="settingsPanel">
+        <div class="settings-row">
+          <div>
+            <div class="brand-font" style="font-weight: 700; font-size: 0.98rem;">Thème de l'interface</div>
+            <div style="font-size: 0.82rem; color: var(--text-secondary);">Basculer entre le mode clair et le mode sombre</div>
+          </div>
+          <button class="btn btn-primary" id="themeBtn" type="button" onclick="toggleTheme()">
+            🌙 Passer en mode sombre
+          </button>
+        </div>
+        <div class="xmltv-status-bar">
+          <span id="xmltvStatus">Source : ./filtered_tv_guide.xml.gz</span>
+          <button class="btn" type="button" style="padding: 6px 12px; font-size: 0.78rem;" onclick="syncXmltvFeed(true)">
+            ↻ Actualiser les programmes
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <nav class="filter-bar" id="categoriesBar"></nav>
       </div>
     </div>
 
@@ -1396,10 +1415,6 @@
         <div id="eventsList"></div>
       </div>
     </section>
-
-    <div class="toolbar">
-      <nav class="filter-bar" id="categoriesBar"></nav>
-    </div>
 
     <main class="channel-list" id="channelList"></main>
   </div>
