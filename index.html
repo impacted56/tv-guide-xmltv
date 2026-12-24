@@ -2166,8 +2166,25 @@
       render();
     }
 
+    const TV_DAY_START_HOUR = 6;
+
+    function getTvDayAnchor(baseDate = new Date()) {
+      // Une "journée TV" s'étend de 06:00 (inclus) à 06:00 le lendemain matin (exclus).
+      // Entre 00:00 et 05:59, on reste rattaché à la journée TV de la veille.
+      const shifted = new Date(baseDate.getTime() - TV_DAY_START_HOUR * 3600000);
+      return new Date(shifted.getFullYear(), shifted.getMonth(), shifted.getDate());
+    }
+
     function getDayDate(offsetDays = 0, baseDate = new Date()) {
-      return new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + offsetDays);
+      const anchor = getTvDayAnchor(baseDate);
+      return new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + offsetDays);
+    }
+
+    function getTvDayWindow(offsetDays = 0, baseDate = new Date()) {
+      const targetDay = getDayDate(offsetDays, baseDate);
+      const start = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), TV_DAY_START_HOUR, 0, 0, 0);
+      const end = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate() + 1, TV_DAY_START_HOUR, 0, 0, 0);
+      return { targetDay, start, end };
     }
 
     function isSameCalendarDay(dateA, dateB) {
@@ -2199,7 +2216,8 @@
     function formatFullDayLabel(offsetDays, baseDate = new Date()) {
       const d = getDayDate(offsetDays, baseDate);
       const label = d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-      return offsetDays === 0 ? `Aujourd'hui · ${label}` : label.charAt(0).toUpperCase() + label.slice(1);
+      const base = offsetDays === 0 ? `Aujourd'hui · ${label}` : label.charAt(0).toUpperCase() + label.slice(1);
+      return `${base} (06h–06h)`;
     }
 
     function buildFallbackDaySchedule(channel, dayOffset = 0, baseDate = new Date()) {
@@ -2259,11 +2277,11 @@
 
     function getChannelSchedule(channelId, dayOffset = state.dayOffset, now = new Date()) {
       const ch = channelsData.find((c) => c.id === channelId);
-      const targetDay = getDayDate(dayOffset, now);
+      const { start: winStart, end: winEnd } = getTvDayWindow(dayOffset, now);
       const allXmlSlots = xmltvScheduleByChannel[channelId] || [];
 
       const daySlots = allXmlSlots.filter(
-        (s) => isSameCalendarDay(s.start, targetDay) || (s.start < targetDay && s.end > targetDay)
+        (s) => s.end > winStart && s.start < winEnd
       );
 
       if (daySlots.length > 0) {
