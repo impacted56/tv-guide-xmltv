@@ -811,6 +811,41 @@
       margin-bottom: 4px;
     }
 
+    .time-slot-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+      margin-bottom: 2px;
+    }
+
+    .time-slot-btn {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      border-radius: 11px;
+      padding: 7px 8px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .time-slot-btn:hover {
+      color: var(--text-primary);
+      background: var(--surface-hover);
+    }
+
+    .time-slot-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
     .filter-bar {
       display: flex;
       gap: 6px;
@@ -1401,6 +1436,11 @@
       <div class="toolbar">
         <nav class="filter-bar" id="categoriesBar"></nav>
       </div>
+      <div class="time-slot-bar" id="timeSlotBar" aria-label="Créneau horaire">
+        <button type="button" class="time-slot-btn active" data-slot="NOW" onclick="selectTimeSlot('NOW')">Actuellement</button>
+        <button type="button" class="time-slot-btn" data-slot="PRIME" onclick="selectTimeSlot('PRIME')">Ce soir</button>
+        <button type="button" class="time-slot-btn" data-slot="LATE" onclick="selectTimeSlot('LATE')">2ème partie</button>
+      </div>
     </div>
 
     <section class="events-panel" id="eventsPanel" role="dialog" aria-modal="true" aria-labelledby="eventsTitle">
@@ -1458,57 +1498,109 @@
       F1: `${WORKER_BASE_URL}/f1`,
       BASKET: `${WORKER_BASE_URL}/basket`
     };
-    const FOOTBALL_LEAGUES = [
-      "Bundesliga",
-      "Premier League",
-      "La Liga",
-      "Ligue 1",
-      "Serie A",
-      "Ligue des Champions"
-    ];
-    const LEAGUE_META = {
-      "Ligue des Champions": {
-        code: "UCL",
-        country: "Europe",
+    const FOOTBALL_GROUPS = [
+      {
+        key: "Championnats nationaux",
+        label: "Championnats nationaux",
+        sub: "Top 5 européen",
+        emoji: "🏟️",
+        leagues: ["Ligue 1", "Premier League", "La Liga", "Serie A", "Bundesliga"]
+      },
+      {
+        key: "Coupes nationales",
+        label: "Coupes nationales",
+        sub: "Coupes & Supercoupes",
         emoji: "🏆",
-        flagCode: "",
-        gradient: "linear-gradient(135deg, #1d4ed8, #0f172a)"
+        leagues: [
+          "Coupe de France",
+          "Trophée des Champions",
+          "Copa del Rey",
+          "Supercoupe d'Espagne",
+          "FA Cup",
+          "EFL Cup",
+          "Community Shield",
+          "Coppa Italia",
+          "Supercoupe d'Italie",
+          "DFB-Pokal",
+          "DFL-Supercup"
+        ]
       },
-      "Premier League": {
-        code: "EPL",
-        country: "Angleterre",
-        emoji: "",
-        flagCode: "gb-eng",
-        gradient: "linear-gradient(135deg, #6d28d9, #3b0764)"
+      {
+        key: "Coupes d'Europe",
+        label: "Coupes d'Europe",
+        sub: "UEFA",
+        emoji: "⭐",
+        leagues: [
+          "Ligue des Champions",
+          "Ligue Europa",
+          "Ligue Conférence",
+          "Supercoupe de l'UEFA"
+        ]
       },
-      "Ligue 1": {
-        code: "L1",
-        country: "France",
-        emoji: "",
-        flagCode: "fr",
-        gradient: "linear-gradient(135deg, #0284c7, #0f172a)"
-      },
-      "La Liga": {
-        code: "LALIGA",
-        country: "Espagne",
-        emoji: "",
-        flagCode: "es",
-        gradient: "linear-gradient(135deg, #dc2626, #991b1b)"
-      },
-      "Serie A": {
-        code: "SERIE A",
-        country: "Italie",
-        emoji: "",
-        flagCode: "it",
-        gradient: "linear-gradient(135deg, #059669, #064e3b)"
-      },
-      "Bundesliga": {
-        code: "BUNDES",
-        country: "Allemagne",
-        emoji: "",
-        flagCode: "de",
-        gradient: "linear-gradient(135deg, #e11d48, #18181b)"
+      {
+        key: "International",
+        label: "International",
+        sub: "Sélections & Mondial des Clubs",
+        emoji: "🌍",
+        leagues: [
+          "Coupe du Monde",
+          "Championnat d'Europe",
+          "Coupe du Monde des Clubs",
+          "CAN",
+          "Copa América",
+          "Éliminatoires Euro",
+          "Éliminatoires CdM (Europe)",
+          "Éliminatoires CdM (Am. du Sud)",
+          "Éliminatoires CdM (Afrique)",
+          "Éliminatoires CdM (Asie)",
+          "Éliminatoires CdM (CONCACAF)",
+          "Éliminatoires CdM (Océanie)",
+          "Matchs amicaux"
+        ]
       }
+    ];
+    const FOOTBALL_LEAGUES = FOOTBALL_GROUPS.flatMap((g) => g.leagues);
+    const LEAGUE_META = {
+      // Championnats nationaux
+      "Ligue 1": { apiId: 61, code: "L1", country: "France", emoji: "", flagCode: "fr", gradient: "linear-gradient(135deg, #0284c7, #0f172a)" },
+      "Premier League": { apiId: 39, code: "EPL", country: "Angleterre", emoji: "", flagCode: "gb-eng", gradient: "linear-gradient(135deg, #6d28d9, #3b0764)" },
+      "La Liga": { apiId: 140, code: "LALIGA", country: "Espagne", emoji: "", flagCode: "es", gradient: "linear-gradient(135deg, #dc2626, #991b1b)" },
+      "Serie A": { apiId: 135, code: "SERIE A", country: "Italie", emoji: "", flagCode: "it", gradient: "linear-gradient(135deg, #059669, #064e3b)" },
+      "Bundesliga": { apiId: 78, code: "BUNDES", country: "Allemagne", emoji: "", flagCode: "de", gradient: "linear-gradient(135deg, #e11d48, #18181b)" },
+
+      // Coupes nationales & Supercoupes
+      "Coupe de France": { apiId: 66, code: "CDF", country: "France", emoji: "", flagCode: "fr", gradient: "linear-gradient(135deg, #0284c7, #0f172a)" },
+      "Trophée des Champions": { apiId: 526, code: "TDC", country: "France", emoji: "", flagCode: "fr", gradient: "linear-gradient(135deg, #0284c7, #0f172a)" },
+      "Copa del Rey": { apiId: 143, code: "CDR", country: "Espagne", emoji: "", flagCode: "es", gradient: "linear-gradient(135deg, #dc2626, #991b1b)" },
+      "Supercoupe d'Espagne": { apiId: 556, code: "SCE", country: "Espagne", emoji: "", flagCode: "es", gradient: "linear-gradient(135deg, #dc2626, #991b1b)" },
+      "FA Cup": { apiId: 45, code: "FAC", country: "Angleterre", emoji: "", flagCode: "gb-eng", gradient: "linear-gradient(135deg, #6d28d9, #3b0764)" },
+      "EFL Cup": { apiId: 48, code: "EFL", country: "Angleterre", emoji: "", flagCode: "gb-eng", gradient: "linear-gradient(135deg, #6d28d9, #3b0764)" },
+      "Community Shield": { apiId: 528, code: "CS", country: "Angleterre", emoji: "", flagCode: "gb-eng", gradient: "linear-gradient(135deg, #6d28d9, #3b0764)" },
+      "Coppa Italia": { apiId: 137, code: "CIT", country: "Italie", emoji: "", flagCode: "it", gradient: "linear-gradient(135deg, #059669, #064e3b)" },
+      "Supercoupe d'Italie": { apiId: 547, code: "SCI", country: "Italie", emoji: "", flagCode: "it", gradient: "linear-gradient(135deg, #059669, #064e3b)" },
+      "DFB-Pokal": { apiId: 81, code: "DFB", country: "Allemagne", emoji: "", flagCode: "de", gradient: "linear-gradient(135deg, #e11d48, #18181b)" },
+      "DFL-Supercup": { apiId: 529, code: "DFL", country: "Allemagne", emoji: "", flagCode: "de", gradient: "linear-gradient(135deg, #e11d48, #18181b)" },
+
+      // Coupes d'Europe
+      "Ligue des Champions": { apiId: 2, code: "UCL", country: "Europe", emoji: "🏆", flagCode: "", gradient: "linear-gradient(135deg, #1d4ed8, #0f172a)" },
+      "Ligue Europa": { apiId: 3, code: "UEL", country: "Europe", emoji: "🏆", flagCode: "", gradient: "linear-gradient(135deg, #ea580c, #0f172a)" },
+      "Ligue Conférence": { apiId: 848, code: "UECL", country: "Europe", emoji: "🏆", flagCode: "", gradient: "linear-gradient(135deg, #16a34a, #0f172a)" },
+      "Supercoupe de l'UEFA": { apiId: 531, code: "USC", country: "Europe", emoji: "🏆", flagCode: "", gradient: "linear-gradient(135deg, #1d4ed8, #0f172a)" },
+
+      // International
+      "Coupe du Monde": { apiId: 1, code: "WC", country: "Monde", emoji: "🌍", flagCode: "", gradient: "linear-gradient(135deg, #0f766e, #0f172a)" },
+      "Championnat d'Europe": { apiId: 4, code: "EURO", country: "Europe", emoji: "🇪🇺", flagCode: "", gradient: "linear-gradient(135deg, #1d4ed8, #0f172a)" },
+      "Coupe du Monde des Clubs": { apiId: 15, code: "CWC", country: "Monde", emoji: "🌐", flagCode: "", gradient: "linear-gradient(135deg, #7c2d12, #0f172a)" },
+      "CAN": { apiId: 6, code: "CAN", country: "Afrique", emoji: "🌍", flagCode: "", gradient: "linear-gradient(135deg, #15803d, #ca8a04)" },
+      "Copa América": { apiId: 9, code: "COPA", country: "Amérique du Sud", emoji: "🌎", flagCode: "", gradient: "linear-gradient(135deg, #0284c7, #15803d)" },
+      "Éliminatoires Euro": { apiId: 960, code: "EURO Q", country: "Europe", emoji: "🌍", flagCode: "", gradient: "linear-gradient(135deg, #1d4ed8, #0f172a)" },
+      "Éliminatoires CdM (Europe)": { apiId: 32, code: "WCQ EU", country: "Europe", emoji: "🌍", flagCode: "", gradient: "linear-gradient(135deg, #1d4ed8, #0f172a)" },
+      "Éliminatoires CdM (Am. du Sud)": { apiId: 34, code: "WCQ SA", country: "Amérique du Sud", emoji: "🌎", flagCode: "", gradient: "linear-gradient(135deg, #059669, #0f172a)" },
+      "Éliminatoires CdM (Afrique)": { apiId: 29, code: "WCQ AF", country: "Afrique", emoji: "🌍", flagCode: "", gradient: "linear-gradient(135deg, #15803d, #0f172a)" },
+      "Éliminatoires CdM (Asie)": { apiId: 30, code: "WCQ AS", country: "Asie", emoji: "🌏", flagCode: "", gradient: "linear-gradient(135deg, #dc2626, #0f172a)" },
+      "Éliminatoires CdM (CONCACAF)": { apiId: 31, code: "WCQ NA", country: "Amérique du Nord", emoji: "🌎", flagCode: "", gradient: "linear-gradient(135deg, #2563eb, #0f172a)" },
+      "Éliminatoires CdM (Océanie)": { apiId: 33, code: "WCQ OC", country: "Océanie", emoji: "🌏", flagCode: "", gradient: "linear-gradient(135deg, #0284c7, #0f172a)" },
+      "Matchs amicaux": { apiId: 10, code: "AM", country: "Monde", emoji: "🌐", flagCode: "", gradient: "linear-gradient(135deg, #334155, #0f172a)" }
     };
     const LEAGUE_DEFAULT_BROADCASTERS = {
       "La Liga": "DAZN / Disney+",
@@ -1775,6 +1867,7 @@
     const sportHubLoading = new Set();
     const revealedUfcFights = new Set();
     const revealedRaceResults = new Set();
+    const openGroupAccordions = new Set();
     const openLeagueAccordions = new Set();
 
     let renderTimerId = null;
@@ -1788,7 +1881,8 @@
       showFinishedToday: true,
       selectedChannelId: null,
       hidePast: true,
-      dayOffset: 0
+      dayOffset: 0,
+      timeSlot: "NOW"
     };
 
     function toggleUfcFightSpoiler(fightKey) {
@@ -1912,6 +2006,33 @@
         return `<span>${meta.emoji}</span>`;
       }
       return "";
+    }
+
+    function renderLeagueLogoHtml(leagueName) {
+      const meta = LEAGUE_META[leagueName];
+      const fallback = renderLeagueFlagHtml(leagueName);
+      if (!meta?.apiId) return fallback;
+      return `
+        <span class="club-crest-wrap" style="width:28px;height:28px;" title="${leagueName}">
+          <img
+            src="https://media.api-sports.io/football/leagues/${meta.apiId}.png"
+            alt="${leagueName}"
+            class="club-crest-img"
+            loading="lazy"
+            onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span style="display:none;align-items:center;justify-content:center;width:100%;height:100%;">${fallback || meta.code || "⚽"}</span>
+        </span>
+      `;
+    }
+
+    function toggleGroupAccordion(groupKey) {
+      if (openGroupAccordions.has(groupKey)) {
+        openGroupAccordions.delete(groupKey);
+      } else {
+        openGroupAccordions.add(groupKey);
+      }
+      renderEventsPanel();
     }
 
     function getMatchTimestamp(match) {
@@ -2363,12 +2484,58 @@
       render();
     }
 
+    function pickSlotInWindow(slots, targetDay, startH, startM, endH, endM, targetH, targetM) {
+      if (!slots.length) return null;
+      const winStart = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), startH, startM, 0);
+      const winEnd = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), endH, endM, 0);
+      const targetTime = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), targetH, targetM, 0);
+
+      const startingInWindow = slots.filter((s) => s.start >= winStart && s.start <= winEnd);
+      if (startingInWindow.length) {
+        startingInWindow.sort((a, b) => Math.abs(a.start - targetTime) - Math.abs(b.start - targetTime));
+        return startingInWindow[0];
+      }
+
+      const coveringTarget = slots.find((s) => s.start <= targetTime && s.end > targetTime);
+      if (coveringTarget) return coveringTarget;
+
+      const coveringWindow = slots.find((s) => s.start < winEnd && s.end > winStart);
+      if (coveringWindow) return coveringWindow;
+
+      return slots.find((s) => s.start >= winStart) || slots[slots.length - 1];
+    }
+
+    function selectTimeSlot(slotKey) {
+      state.timeSlot = slotKey;
+      render();
+    }
+
+    function renderTimeSlotBar() {
+      const bar = document.getElementById("timeSlotBar");
+      if (!bar) return;
+      bar.querySelectorAll(".time-slot-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.slot === state.timeSlot);
+      });
+    }
+
     function getProgramSummaryForDay(slots, dayOffset, now = new Date()) {
       if (!slots.length) {
         return {
           current: { title: "Programme indisponible", cat: "Direct", start: now, end: now },
           isLive: false
         };
+      }
+
+      const targetDay = getDayDate(dayOffset, now);
+
+      if (state.timeSlot === "PRIME") {
+        const primeSlot = pickSlotInWindow(slots, targetDay, 20, 30, 21, 20, 21, 0);
+        return { current: primeSlot, isLive: false };
+      }
+
+      if (state.timeSlot === "LATE") {
+        const lateSlot = pickSlotInWindow(slots, targetDay, 22, 45, 23, 30, 23, 0);
+        return { current: lateSlot, isLive: false };
       }
 
       if (dayOffset === 0) {
@@ -2380,7 +2547,6 @@
         return { current, isLive };
       }
 
-      const targetDay = getDayDate(dayOffset, now);
       const primeSlot = pickPrimeTimeSlot(slots, targetDay);
       return { current: primeSlot, isLive: false };
     }
@@ -2624,8 +2790,8 @@
 
     function renderFootballContent(listEl, subtitleEl) {
       const updatedTxt = footballPayload?.updatedAt
-        ? `6 championnats · Maj ${new Date(footballPayload.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
-        : `6 championnats · Horaires en heure de Paris`;
+        ? `4 catégories · Maj ${new Date(footballPayload.updatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
+        : `4 catégories · Horaires en heure de Paris`;
       subtitleEl.textContent = updatedTxt;
 
       if (!footballPayload) {
@@ -2646,7 +2812,7 @@
 
       let totalFinished = 0;
 
-      const leagueEntries = FOOTBALL_LEAGUES.map((league) => {
+      const buildLeagueEntry = (league) => {
         const rawMatches = (footballPayload?.competitions?.[league] || [])
           .map((m) => ({ ...m, league }));
 
@@ -2676,6 +2842,12 @@
           finishedMatches,
           visibleCount
         };
+      };
+
+      const groupEntries = FOOTBALL_GROUPS.map((group) => {
+        const entries = group.leagues.map(buildLeagueEntry);
+        const totalGroupMatches = entries.reduce((sum, e) => sum + e.visibleCount, 0);
+        return { group, entries, totalGroupMatches };
       });
 
       const finishedBtnHtml = totalFinished > 0
@@ -2686,7 +2858,7 @@
            </div>`
         : "";
 
-      const listHtml = leagueEntries.map(({ league, meta, liveMatches, upcomingMatches, finishedMatches, visibleCount }) => {
+      const renderLeagueAccordion = ({ league, meta, liveMatches, upcomingMatches, finishedMatches, visibleCount }) => {
         const isOpen = openLeagueAccordions.has(league);
         let matchesBodyHtml = "";
 
@@ -2718,10 +2890,10 @@
         }
 
         return `
-          <div class="fb-league-item">
-            <div class="fb-league-row" onclick="toggleLeagueAccordion('${league.replace(/'/g, "\\'")}')">
+          <div class="fb-league-item" style="background: var(--surface);">
+            <div class="fb-league-row" onclick="toggleLeagueAccordion('${league.replace(/'/g, "\'")}')">
               <div class="fb-league-left">
-                ${renderLeagueFlagHtml(league)}
+                ${renderLeagueLogoHtml(league)}
                 <div>
                   <div class="fb-league-title">${league}</div>
                   <div class="fb-league-sub">${meta.country || ""}</div>
@@ -2737,9 +2909,40 @@
             </div>
           </div>
         `;
+      };
+
+      const groupsHtml = groupEntries.map(({ group, entries, totalGroupMatches }) => {
+        const isGroupOpen = openGroupAccordions.has(group.key);
+        const leaguesToShow = group.key === "Championnats nationaux"
+          ? entries
+          : entries.filter((e) => e.visibleCount > 0);
+        const bodyHtml = leaguesToShow.length
+          ? `<div class="fb-leagues-list">${leaguesToShow.map(renderLeagueAccordion).join("")}</div>`
+          : `<div class="event-detail" style="padding: 4px 2px;">Aucun match prévu sur cette période.</div>`;
+
+        return `
+          <div class="fb-league-item">
+            <div class="fb-league-row" onclick="toggleGroupAccordion('${group.key.replace(/'/g, "\'")}')">
+              <div class="fb-league-left">
+                <span style="font-size:1.25rem;line-height:1;">${group.emoji}</span>
+                <div>
+                  <div class="fb-league-title">${group.label}</div>
+                  <div class="fb-league-sub">${group.sub}</div>
+                </div>
+              </div>
+              <div class="fb-league-right">
+                <span class="fb-league-count">${totalGroupMatches}</span>
+                <span class="chevron">${isGroupOpen ? "▾" : "›"}</span>
+              </div>
+            </div>
+            <div class="fb-league-matches ${isGroupOpen ? "open" : ""}">
+              ${bodyHtml}
+            </div>
+          </div>
+        `;
       }).join("");
 
-      listEl.innerHTML = `${finishedBtnHtml}<div class="fb-leagues-list">${listHtml}</div>`;
+      listEl.innerHTML = `${finishedBtnHtml}<div class="fb-leagues-list">${groupsHtml}</div>`;
     }
 
     function renderMatchUpSportList(hubKey, items, showCrests, isNba = false) {
@@ -3016,6 +3219,7 @@
     function render() {
       renderHubs();
       renderCategories();
+      renderTimeSlotBar();
       renderBottomDayBar();
 
       const now = new Date();
@@ -3039,7 +3243,9 @@
 
       filtered.forEach((ch) => {
         const slots = getChannelSchedule(ch.id, state.dayOffset, now);
-        const { current, isLive } = getProgramSummaryForDay(slots, state.dayOffset, now);
+        const summary = getProgramSummaryForDay(slots, state.dayOffset, now);
+        const current = summary.current;
+        const isLive = summary.isLive && state.timeSlot === "NOW";
         const isFav = favorites.includes(ch.id);
         const isSelected = state.selectedChannelId === ch.id;
 
